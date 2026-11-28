@@ -24,11 +24,11 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Trang chủ', headerTitle: () => null, tabBarIcon: icon('home-outline'), headerShown: false }} />
-      <Tabs.Screen name="tools" options={{ title: 'Công cụ', tabBarIcon: icon('calculator-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Trang chủ', tabBarIcon: icon('home-outline'), headerShown: false }} />
+      <Tabs.Screen name="learn" options={{ title: 'Học', tabBarIcon: icon('school-outline') }} />
       <Tabs.Screen name="calendar" options={{ title: 'Lịch tin', tabBarIcon: icon('calendar-outline') }} />
+      <Tabs.Screen name="tools" options={{ title: 'Công cụ', tabBarIcon: icon('calculator-outline') }} />
       <Tabs.Screen name="journal" options={{ title: 'Nhật ký', tabBarIcon: icon('book-outline') }} />
-      <Tabs.Screen name="forum" options={{ title: 'Diễn đàn', tabBarIcon: icon('chatbubbles-outline') }} />
     </Tabs>
   );
 }

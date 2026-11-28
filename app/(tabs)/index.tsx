@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
-import { Card, Chip, Disclaimer, H, Muted, Row } from '../../src/components/ui';
+import { router } from 'expo-router';
+import { Button, Card, Chip, Disclaimer, H, Muted, Row } from '../../src/components/ui';
 import { Screen } from '../../src/components/Screen';
 import { LINKS, Post, Quote, fetchGold, fetchPosts } from '../../src/lib/api';
 import { formatDuration, overlapVN, sessionStates, vnClock } from '../../src/lib/sessions';
@@ -135,6 +136,8 @@ export default function Home() {
           <PostsCard />
           <Card>
             <H>Cộng đồng</H>
+            <Muted>Hỏi đáp, nhật ký lệnh, thảo luận XAUUSD với anh em trader.</Muted>
+            <Button label="Vào Diễn đàn FrogVu" onPress={() => router.push('/forum')} />
             <Row>
               <Chip label="Telegram" onPress={() => Linking.openURL(LINKS.telegram)} />
               <Chip label="YouTube" onPress={() => Linking.openURL(LINKS.youtube)} />

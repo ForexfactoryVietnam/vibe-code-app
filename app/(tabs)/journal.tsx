@@ -3,7 +3,7 @@ import { Alert, Platform, Pressable, Switch, Text, TextInput, View } from 'react
 import { Button, Card, Chip, Field, H, Muted, Row } from '../../src/components/ui';
 import { Screen } from '../../src/components/Screen';
 import { parseNum } from '../../src/lib/calc';
-import { Trade, loadTrades, saveTrades, stats } from '../../src/lib/journal';
+import { Trade, bySymbol, loadTrades, saveTrades, stats } from '../../src/lib/journal';
 import { mono, useTheme } from '../../src/theme';
 
 const money = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(2)} $`;
@@ -63,6 +63,18 @@ export default function Journal() {
           <Muted>
             Lãi TB {money(st.avgWin)} · Lỗ TB {money(st.avgLoss)}. {Math.abs(st.avgLoss) > st.avgWin ? 'Lỗ trung bình đang lớn hơn lãi trung bình: xem lại chỗ cắt lỗ.' : 'Giữ kỷ luật cắt lỗ như hiện tại.'}
           </Muted>
+        )}
+        {bySymbol(rows).length > 1 && (
+          <View style={{ marginTop: 4 }}>
+            <Muted style={{ fontWeight: '700' }}>Theo mã</Muted>
+            {bySymbol(rows).map((b) => (
+              <Row key={b.symbol} style={{ justifyContent: 'space-between', paddingVertical: 4 }}>
+                <Text style={{ color: t.ink, fontWeight: '600', width: 80 }}>{b.symbol}</Text>
+                <Text style={[{ color: t.muted, flex: 1 }, mono]}>{b.count} lệnh · thắng {b.winRate.toFixed(0)}%</Text>
+                <Text style={[{ color: b.net >= 0 ? t.bull : t.bear, fontWeight: '700' }, mono]}>{money(b.net)}</Text>
+              </Row>
+            ))}
+          </View>
         )}
       </Card>
 

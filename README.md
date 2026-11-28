@@ -6,13 +6,14 @@
 
 ## Tính năng
 
-| Tab | Nội dung | Gốc (native) hay web |
+| Màn hình | Nội dung | Gốc (native) hay web |
 |---|---|---|
-| Trang chủ | Giá XAU/USD tự làm mới 30 giây, đồng hồ phiên Sydney/Tokyo/London/New York theo giờ VN (tự tính giờ mùa hè), giờ giao phiên London–NY, bài mới từ frogvu.com (WordPress REST API), lối tắt Telegram/YouTube/TikTok/Thư viện MT4/Bot | Native |
-| Công cụ | Tính lot theo % rủi ro (XAUUSD, EURUSD, GBPUSD, AUDUSD; làm tròn xuống để không vượt rủi ro), tính R:R và tỷ lệ thắng hoà vốn | Native |
+| Trang chủ | Giá XAU/USD tự làm mới 30 giây, đồng hồ phiên Sydney/Tokyo/London/New York theo giờ VN (tự tính giờ mùa hè), giờ giao phiên London–NY, bài mới từ frogvu.com (WordPress REST API), nút vào Diễn đàn, lối tắt Telegram/YouTube/TikTok/Thư viện MT4/Bot | Native |
+| Học | Học kiểu game với chú ếch FrogVu: 10 bài ngắn (pip/lot, spread, quy tắc 1%, stop loss, R:R, tin đỏ, phiên, đòn bẩy, FOMO, nhật ký), mỗi bài 3 câu quiz có giải thích, XP, cấp ếch, chuỗi ngày học, nhắc học 20:00 hằng ngày | Native |
 | Lịch tin | Lịch kinh tế tuần theo giờ VN, lọc USD / tác động cao, **bấm chuông để nhắc 15 phút trước giờ ra tin** (thông báo cục bộ, không cần máy chủ) | Native |
-| Nhật ký | Ghi lệnh, thống kê tỷ lệ thắng, lãi/lỗ ròng, % lệnh đúng kế hoạch. Chỉ lưu trên máy | Native |
-| Diễn đàn | Diễn đàn frogvu.com trong WebView, giữ đăng nhập; link ngoài mở bằng app tương ứng | Web |
+| Công cụ | Tính lot theo % rủi ro (XAUUSD, EURUSD, GBPUSD, AUDUSD; làm tròn xuống để không vượt rủi ro), tính R:R và tỷ lệ thắng hoà vốn | Native |
+| Nhật ký | Ghi lệnh, thống kê tỷ lệ thắng, lãi/lỗ ròng, % lệnh đúng kế hoạch, thống kê theo từng mã. Chỉ lưu trên máy | Native |
+| Diễn đàn | Diễn đàn frogvu.com trong WebView (mở từ Trang chủ), giữ đăng nhập; link ngoài mở bằng app tương ứng | Web |
 
 Phần lớn tính năng là native nên app ít rủi ro bị Apple từ chối theo mục 4.2 (app chỉ bọc website) và Google Play theo chính sách "Chức năng tối thiểu", điểm yếu của bản Android WebView hiện tại (`frogvu-android`).
 
@@ -27,6 +28,8 @@ Phần lớn tính năng là native nên app ít rủi ro bị Apple từ chối
 | `DanielAlongE/wordpress-app-react-expo`, `mkhaledche/rnwp-template-lite` | Đọc bài WordPress qua REST API bằng Expo → "Bài mới trên FrogVu" |
 | `abol4dp/PricyApp`, `ashikrahmanr24/Flutter_GoldPrice_App` | Thẻ giá vàng thời gian thực |
 | `PuneetShivaay/Convert-Website-Into-React-Mobile-Mobile-App` | WebView cho diễn đàn, giữ cookie đăng nhập |
+
+Bộ khung tham khảo thêm: `dkhamsing/open-source-ios-apps` (danh sách app mã nguồn mở), `infinitered/ignite`, `obytes/react-native-template-obytes`, `roninoss/create-expo-stack`. Kho này đã dựng sẵn bằng Expo + expo-router nên không cần đổi khung; nếu cần đăng nhập/đồng bộ dữ liệu về sau có thể thêm Supabase như `create-expo-stack` gợi ý.
 
 Mã trong kho này viết mới, chỉ lấy ý tưởng, không chép mã từ các kho trên.
 
@@ -65,21 +68,29 @@ npm run typecheck
 ```
 app/                 màn hình (expo-router)
   (tabs)/index.tsx   Trang chủ
-  (tabs)/tools.tsx   Công cụ
+  (tabs)/learn.tsx   Học (quiz, XP, chuỗi ngày)
   (tabs)/calendar.tsx Lịch tin
+  (tabs)/tools.tsx   Công cụ
   (tabs)/journal.tsx Nhật ký
-  (tabs)/forum.tsx   Diễn đàn
-src/lib/             logic thuần: calc, sessions, api, notify, journal (+ test)
+  forum.tsx          Diễn đàn (WebView)
+src/content/lessons.ts  nội dung 10 bài học + quiz (thêm bài mới ở đây)
+src/lib/             logic thuần: calc, sessions, learn, api, notify, journal (+ test)
 src/components/      thành phần giao diện, SiteView (WebView / iframe trên web)
 src/theme.ts         màu thương hiệu, chế độ sáng/tối
 ```
 
 ## Việc tiếp theo gợi ý
 
+- Lịch tin lấy từ chính frogvu.com: thêm một endpoint JSON (mu-plugin WordPress) rồi đổi `fetchCalendar()` sang endpoint đó.
+- Nhật ký: đính kèm ảnh chụp chart (expo-image-picker).
+- Thêm bài học: chỉ cần thêm phần tử vào `src/content/lessons.ts` (test tự kiểm tra cấu trúc).
+
 - Thông báo đẩy từ máy chủ (Expo Push) khi có bài mới hoặc tin CPI/NFP, kèm tuỳ chọn trong app.
 - Widget màn hình chính (iOS WidgetKit / Android Glance) hiện giá vàng và phiên đang mở.
 - Đăng nhập diễn đàn bằng tài khoản frogvu.com để đồng bộ nhật ký lên máy chủ (cần API riêng).
 - Icon và ảnh splash con ếch theo `BRAND.md` (hiện dùng ảnh mặc định của Expo).
+
+Không làm: hiển thị tín hiệu mua/bán từ bot. Quy tắc của FrogVu là không phát tín hiệu giao dịch, và hồ sơ cửa hàng đã cam kết điều đó; app tài chính phát tín hiệu cũng bị Apple/Google xét duyệt khắt khe hơn. Có thể thay bằng trạng thái bot và kết quả backtest đã công bố.
 
 ## Lưu ý rủi ro
 

@@ -61,3 +61,26 @@ export async function toggleReminder(ev: CalEvent): Promise<boolean> {
   await AsyncStorage.setItem(KEY, JSON.stringify(store));
   return true;
 }
+
+// ---- Daily study reminder (tab Học) ---------------------------------------
+
+const DAILY_KEY = 'frogvu.dailyStudy';
+
+export async function dailyStudyEnabled(): Promise<boolean> {
+  return !!(await AsyncStorage.getItem(DAILY_KEY));
+}
+
+/** Turn the 20:00 daily reminder on/off; returns the resulting state. */
+export async function setDailyStudy(on: boolean): Promise<boolean> {
+  if (!supported) return false;
+  const old = await AsyncStorage.getItem(DAILY_KEY);
+  if (old) await Notifications.cancelScheduledNotificationAsync(old).catch(() => {});
+  await AsyncStorage.removeItem(DAILY_KEY);
+  if (!on || !(await ensurePermission())) return false;
+  const id = await Notifications.scheduleNotificationAsync({
+    content: { title: 'Ếch FrogVu đang chờ bạn 🐸', body: 'Học 2 phút hôm nay để giữ chuỗi ngày.' },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: 20, minute: 0, channelId: 'news' },
+  });
+  await AsyncStorage.setItem(DAILY_KEY, id);
+  return true;
+}

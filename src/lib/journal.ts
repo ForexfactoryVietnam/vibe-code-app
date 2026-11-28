@@ -43,3 +43,15 @@ export function stats(rows: Trade[]): Stats {
     avgLoss: losses.length ? sum(losses) / losses.length : 0,
   };
 }
+
+export type SymbolStats = { symbol: string; count: number; winRate: number; net: number };
+
+/** Per-symbol breakdown, most traded first. */
+export function bySymbol(rows: Trade[]): SymbolStats[] {
+  const m = new Map<string, Trade[]>();
+  for (const r of rows) m.set(r.symbol, [...(m.get(r.symbol) ?? []), r]);
+  return [...m].map(([symbol, rs]) => {
+    const s = stats(rs);
+    return { symbol, count: s.count, winRate: s.winRate, net: s.net };
+  }).sort((a, b) => b.count - a.count);
+}
