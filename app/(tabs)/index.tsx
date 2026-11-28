@@ -136,7 +136,7 @@ export default function Home() {
           <PostsCard />
           <Card>
             <H>Cộng đồng</H>
-            <Muted>Hỏi đáp, nhật ký lệnh, thảo luận XAUUSD với anh em trader.</Muted>
+            <Muted>Hỏi đáp, nhật ký lệnh, thảo luận XAUUSD với anh em trader. Bài viết đồng bộ hai chiều với frogvu.com.</Muted>
             <Button label="Vào Diễn đàn FrogVu" onPress={() => router.push('/forum')} />
             <Row>
               <Chip label="Telegram" onPress={() => Linking.openURL(LINKS.telegram)} />

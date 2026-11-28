@@ -7,6 +7,7 @@ import { Frog } from '../../src/components/Frog';
 import { LESSONS, Lesson } from '../../src/content/lessons';
 import { EMPTY, Progress, XP_PER_CORRECT, completeLesson, dayKey, level, nextLesson, streak } from '../../src/lib/learn';
 import { loadProgress, saveProgress } from '../../src/lib/learnStore';
+import { onSynced, syncSoon } from '../../src/lib/cloud';
 import { dailyStudyEnabled, setDailyStudy, supported } from '../../src/lib/notify';
 import { mono, useTheme } from '../../src/theme';
 
@@ -20,7 +21,9 @@ export default function Learn() {
 
   useEffect(() => {
     loadProgress().then(setP);
+    const off = onSynced(() => loadProgress().then(setP));
     if (supported) dailyStudyEnabled().then(setDaily);
+    return off;
   }, []);
 
   const today = dayKey();
@@ -64,7 +67,7 @@ export default function Learn() {
       const total = correct;
       const r = completeLesson(p, lesson.id, total, today);
       setP(r.next);
-      saveProgress(r.next);
+      saveProgress(r.next).then(syncSoon);
       setMode({ kind: 'done', lesson, correct: total, gained: r.gained });
     };
     return (

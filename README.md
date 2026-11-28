@@ -6,16 +6,16 @@
 
 ## Tính năng
 
-| Màn hình | Nội dung | Gốc (native) hay web |
+| Màn hình | Nội dung | Dữ liệu |
 |---|---|---|
-| Trang chủ | Giá XAU/USD tự làm mới 30 giây, đồng hồ phiên Sydney/Tokyo/London/New York theo giờ VN (tự tính giờ mùa hè), giờ giao phiên London–NY, bài mới từ frogvu.com (WordPress REST API), nút vào Diễn đàn, lối tắt Telegram/YouTube/TikTok/Thư viện MT4/Bot | Native |
-| Học | Học kiểu game với chú ếch FrogVu: 10 bài ngắn (pip/lot, spread, quy tắc 1%, stop loss, R:R, tin đỏ, phiên, đòn bẩy, FOMO, nhật ký), mỗi bài 3 câu quiz có giải thích, XP, cấp ếch, chuỗi ngày học, nhắc học 20:00 hằng ngày | Native |
-| Lịch tin | Lịch kinh tế tuần theo giờ VN, lọc USD / tác động cao, **bấm chuông để nhắc 15 phút trước giờ ra tin** (thông báo cục bộ, không cần máy chủ) | Native |
-| Công cụ | Tính lot theo % rủi ro (XAUUSD, EURUSD, GBPUSD, AUDUSD; làm tròn xuống để không vượt rủi ro), tính R:R và tỷ lệ thắng hoà vốn | Native |
-| Nhật ký | Ghi lệnh, thống kê tỷ lệ thắng, lãi/lỗ ròng, % lệnh đúng kế hoạch, thống kê theo từng mã. Chỉ lưu trên máy | Native |
-| Diễn đàn | Diễn đàn frogvu.com trong WebView (mở từ Trang chủ), giữ đăng nhập; link ngoài mở bằng app tương ứng | Web |
+| Trang chủ | Giá XAU/USD tự làm mới 30 giây, đồng hồ phiên theo giờ VN, bài mới từ frogvu.com, lối tắt Telegram/YouTube/TikTok/Thư viện MT4/Bot | frogvu.com + gold-api |
+| **Diễn đàn** | Diễn đàn bbPress của frogvu.com dạng native: lọc theo chuyên mục, đọc chủ đề, **trả lời kiểu chat** (tự làm mới 15 giây), đăng chủ đề mới. Bài đăng từ app hiện ngay trên web và ngược lại | frogvu.com (plugin `frogvu-app-api`) |
+| Tài khoản | Đăng nhập bằng tài khoản frogvu.com (mật khẩu, Google, X) qua trình duyệt; đồng bộ tiến độ học + nhật ký; đăng xuất; link xoá dữ liệu | frogvu.com |
+| Học | Học kiểu game với chú ếch FrogVu: 10 bài, quiz, XP, cấp ếch, chuỗi ngày, nhắc học 20:00 | Máy + đồng bộ tài khoản |
+| Lịch tin | Lịch kinh tế tuần theo giờ VN, lọc USD / tác động cao, nhắc 15 phút trước giờ ra tin | frogvu.com (đệm), dự phòng nguồn gốc |
+| Công cụ | Tính lot theo % rủi ro, R:R; mở Nhật ký giao dịch (thống kê theo mã) | Máy + đồng bộ tài khoản |
 
-Phần lớn tính năng là native nên app ít rủi ro bị Apple từ chối theo mục 4.2 (app chỉ bọc website) và Google Play theo chính sách "Chức năng tối thiểu", điểm yếu của bản Android WebView hiện tại (`frogvu-android`).
+Toàn bộ màn hình là native (không còn WebView) nên app ít rủi ro bị Apple từ chối theo mục 4.2 (app chỉ bọc website) và Google Play theo chính sách "Chức năng tối thiểu", điểm yếu của bản Android WebView hiện tại (`frogvu-android`).
 
 ## Ý tưởng lấy từ GitHub
 
@@ -33,11 +33,12 @@ Bộ khung tham khảo thêm: `dkhamsing/open-source-ios-apps` (danh sách app m
 
 Mã trong kho này viết mới, chỉ lấy ý tưởng, không chép mã từ các kho trên.
 
-## Nguồn dữ liệu (công khai, không cần khoá API)
+## Nguồn dữ liệu
 
-- Giá vàng: `https://api.gold-api.com/price/XAU`
+- Diễn đàn, tài khoản, đồng bộ, lịch: `https://frogvu.com/wp-json/frogvu/v1/` — plugin trong [`server/wordpress/`](server/wordpress/README.md), **cần cài lên frogvu.com** thì diễn đàn trong app mới chạy.
 - Bài viết: `https://frogvu.com/wp-json/wp/v2/posts`
-- Lịch kinh tế: `https://nfs.faireconomy.media/ff_calendar_thisweek.json`
+- Giá vàng: `https://api.gold-api.com/price/XAU`
+- Lịch kinh tế gốc (dự phòng): `https://nfs.faireconomy.media/ff_calendar_thisweek.json`
 
 Nếu một nguồn lỗi, app báo rõ và cho thử lại; Lịch tin có nút mở bản trên frogvu.com.
 
@@ -68,26 +69,30 @@ npm run typecheck
 ```
 app/                 màn hình (expo-router)
   (tabs)/index.tsx   Trang chủ
+  (tabs)/forum.tsx   Diễn đàn: danh sách chủ đề
   (tabs)/learn.tsx   Học (quiz, XP, chuỗi ngày)
   (tabs)/calendar.tsx Lịch tin
   (tabs)/tools.tsx   Công cụ
-  (tabs)/journal.tsx Nhật ký
-  forum.tsx          Diễn đàn (WebView)
+  topic/[id].tsx     Chủ đề + trả lời kiểu chat
+  new-topic.tsx      Đăng chủ đề
+  account.tsx        Đăng nhập, đồng bộ
+  journal.tsx        Nhật ký giao dịch
+server/wordpress/    plugin REST API cho frogvu.com
 src/content/lessons.ts  nội dung 10 bài học + quiz (thêm bài mới ở đây)
-src/lib/             logic thuần: calc, sessions, learn, api, notify, journal (+ test)
-src/components/      thành phần giao diện, SiteView (WebView / iframe trên web)
+src/lib/             calc, sessions, learn, sync (gộp dữ liệu), frogvu (API web), cloud (đồng bộ), notify, journal (+ test)
+src/components/      thành phần giao diện, chú ếch, avatar
 src/theme.ts         màu thương hiệu, chế độ sáng/tối
 ```
 
 ## Việc tiếp theo gợi ý
 
-- Lịch tin lấy từ chính frogvu.com: thêm một endpoint JSON (mu-plugin WordPress) rồi đổi `fetchCalendar()` sang endpoint đó.
 - Nhật ký: đính kèm ảnh chụp chart (expo-image-picker).
 - Thêm bài học: chỉ cần thêm phần tử vào `src/content/lessons.ts` (test tự kiểm tra cấu trúc).
 
 - Thông báo đẩy từ máy chủ (Expo Push) khi có bài mới hoặc tin CPI/NFP, kèm tuỳ chọn trong app.
 - Widget màn hình chính (iOS WidgetKit / Android Glance) hiện giá vàng và phiên đang mở.
-- Đăng nhập diễn đàn bằng tài khoản frogvu.com để đồng bộ nhật ký lên máy chủ (cần API riêng).
+- Thông báo khi có người trả lời chủ đề của mình (Expo Push + hook `bbp_new_reply` trong plugin).
+- Đính kèm ảnh vào bài diễn đàn.
 - Icon và ảnh splash con ếch theo `BRAND.md` (hiện dùng ảnh mặc định của Expo).
 
 Không làm: hiển thị tín hiệu mua/bán từ bot. Quy tắc của FrogVu là không phát tín hiệu giao dịch, và hồ sơ cửa hàng đã cam kết điều đó; app tài chính phát tín hiệu cũng bị Apple/Google xét duyệt khắt khe hơn. Có thể thay bằng trạng thái bot và kết quả backtest đã công bố.

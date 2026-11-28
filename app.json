@@ -36,7 +36,8 @@
         {
           "color": "#157A55"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "scheme": "frogvu",
     "splash": {

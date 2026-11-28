@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Card, Chip, Disclaimer, Field, H, Muted, Row } from '../../src/components/ui';
+import { router } from 'expo-router';
+import { Button, Card, Chip, Disclaimer, Field, H, Muted, Row } from '../../src/components/ui';
 import { Screen } from '../../src/components/Screen';
 import { INSTRUMENTS, lotSize, parseNum, pipValuePerLot, pipsBetween, riskReward } from '../../src/lib/calc';
 import { mono, useTheme } from '../../src/theme';
@@ -89,6 +90,11 @@ export default function Tools() {
     <Screen>
       <LotCalculator />
       <RRCalculator />
+      <Card>
+        <H>Nhật ký giao dịch</H>
+        <Muted>Ghi lệnh, xem tỷ lệ thắng theo từng mã. Đồng bộ với tài khoản frogvu.com khi đăng nhập.</Muted>
+        <Button label="Mở nhật ký" kind="ghost" onPress={() => router.push('/journal')} />
+      </Card>
       <Disclaimer />
     </Screen>
   );

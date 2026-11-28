@@ -70,7 +70,14 @@ export type CalEvent = {
 type RawEvent = Omit<CalEvent, 'id'>;
 
 export async function fetchCalendar(): Promise<CalEvent[]> {
-  const rows = await getJson<RawEvent[]>('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
+  // Ưu tiên bản frogvu.com (đã đệm 30 phút, plugin frogvu-app-api); lỗi thì lấy thẳng nguồn gốc.
+  let rows: RawEvent[];
+  try {
+    rows = await getJson<RawEvent[]>(`${SITE}/wp-json/frogvu/v1/calendar`);
+    if (!Array.isArray(rows) || rows.length === 0) throw new Error('empty');
+  } catch {
+    rows = await getJson<RawEvent[]>('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
+  }
   return rows
     .map((r) => ({ ...r, id: `${r.date}|${r.country}|${r.title}` }))
     .sort((a, b) => a.date.localeCompare(b.date));

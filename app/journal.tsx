@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, Switch, Text, TextInput, View } from 'react-native';
-import { Button, Card, Chip, Field, H, Muted, Row } from '../../src/components/ui';
-import { Screen } from '../../src/components/Screen';
-import { parseNum } from '../../src/lib/calc';
-import { Trade, bySymbol, loadTrades, saveTrades, stats } from '../../src/lib/journal';
-import { mono, useTheme } from '../../src/theme';
+import { Button, Card, Chip, Field, H, Muted, Row } from '../src/components/ui';
+import { Screen } from '../src/components/Screen';
+import { parseNum } from '../src/lib/calc';
+import { Trade, bySymbol, loadTrades, markDeleted, saveTrades, stats } from '../src/lib/journal';
+import { onSynced, syncSoon } from '../src/lib/cloud';
+import { mono, useTheme } from '../src/theme';
 
 const money = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(2)} $`;
 
@@ -18,11 +19,14 @@ export default function Journal() {
   const [followed, setFollowed] = useState(true);
   const [note, setNote] = useState('');
 
-  useEffect(() => { loadTrades().then(setRows); }, []);
+  useEffect(() => {
+    loadTrades().then(setRows);
+    return onSynced(() => loadTrades().then(setRows));
+  }, []);
 
   const update = (next: Trade[]) => {
     setRows(next);
-    saveTrades(next);
+    saveTrades(next).then(syncSoon);
   };
 
   const add = () => {
@@ -102,13 +106,13 @@ export default function Journal() {
           style={{ borderWidth: 1, borderColor: t.line, borderRadius: 10, padding: 12, minHeight: 70, color: t.ink, backgroundColor: t.bg, textAlignVertical: 'top' }}
         />
         <Button label="Lưu lệnh" onPress={add} />
-        <Muted style={{ fontSize: 12 }}>Nhật ký chỉ lưu trên máy của bạn, không gửi lên máy chủ.</Muted>
+        <Muted style={{ fontSize: 12 }}>Nhật ký lưu trên máy. Khi đăng nhập tài khoản frogvu.com, nhật ký được đồng bộ riêng tư với tài khoản của bạn (người khác không xem được).</Muted>
       </Card>
 
       {rows.map((r) => (
         <Pressable
           key={r.id}
-          onLongPress={() => confirm('Xoá lệnh này?', () => update(rows.filter((x) => x.id !== r.id)))}
+          onLongPress={() => confirm('Xoá lệnh này?', () => markDeleted(r.id).then(() => update(rows.filter((x) => x.id !== r.id))))}
           accessibilityHint="Nhấn giữ để xoá"
         >
           <Card style={{ gap: 4 }}>

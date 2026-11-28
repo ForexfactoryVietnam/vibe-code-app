@@ -13,6 +13,7 @@ export type Trade = {
 };
 
 const KEY = 'frogvu.journal.v1';
+const DELETED_KEY = 'frogvu.journal.deleted.v1';
 
 export async function loadTrades(): Promise<Trade[]> {
   try {
@@ -25,6 +26,24 @@ export async function loadTrades(): Promise<Trade[]> {
 
 export async function saveTrades(rows: Trade[]): Promise<void> {
   await AsyncStorage.setItem(KEY, JSON.stringify(rows));
+}
+
+/** Ghi nhớ id đã xoá để lần đồng bộ sau không kéo lại từ web. */
+export async function markDeleted(id: string): Promise<void> {
+  const ids = await loadDeleted();
+  await AsyncStorage.setItem(DELETED_KEY, JSON.stringify([...ids, id].slice(-500)));
+}
+
+export async function loadDeleted(): Promise<string[]> {
+  try {
+    return JSON.parse((await AsyncStorage.getItem(DELETED_KEY)) ?? '[]');
+  } catch {
+    return [];
+  }
+}
+
+export async function saveDeleted(ids: string[]): Promise<void> {
+  await AsyncStorage.setItem(DELETED_KEY, JSON.stringify(ids));
 }
 
 export type Stats = { count: number; winRate: number; net: number; planRate: number; avgWin: number; avgLoss: number };
