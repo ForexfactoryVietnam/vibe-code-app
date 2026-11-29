@@ -3,15 +3,15 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
-import { Screen } from '../../src/components/Screen';
-import { Card, H, Muted } from '../../src/components/ui';
-import { Frog } from '../../src/components/Frog';
-import { Avatar } from '../../src/components/forum';
-import { TIERS, tierOf } from '../../src/game/engine';
-import { loadGame, useGame } from '../../src/game/store';
-import { LeaderRow, leaderboard, useAuth } from '../../src/lib/frogvu';
-import { dayKey } from '../../src/lib/learn';
-import { mono, useTheme } from '../../src/theme';
+import { Screen } from '../src/components/Screen';
+import { Card, H, Muted } from '../src/components/ui';
+import { Frog } from '../src/components/Frog';
+import { Avatar } from '../src/components/forum';
+import { TIERS, tierOf } from '../src/game/engine';
+import { loadGame, useGame } from '../src/game/store';
+import { LeaderRow, leaderboard, useAuth } from '../src/lib/frogvu';
+import { dayKey } from '../src/lib/learn';
+import { mono, useTheme } from '../src/theme';
 
 export default function Arena() {
   const t = useTheme();

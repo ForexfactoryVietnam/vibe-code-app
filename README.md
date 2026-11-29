@@ -2,6 +2,8 @@
 
 Ứng dụng di động cho cộng đồng trader vàng **FrogVu** (frogvu.com), viết bằng **Expo / React Native**: một mã nguồn chạy cả iOS và Android.
 
+**Mở app là vào game:** sảnh **Đấu Trường Đầm Lầy** dựng 3D (three.js + React Three Fiber trên expo-gl) với chú ếch FrogVu, Cá Sấu Thị Trường, lá sen, xu vàng, hiệu ứng nổ xu / nước bắn / mưa chớp khi ra tin. Mọi mục học giao dịch (Bài học, Diễn đàn, Lịch tin, Thị trường, Tính lot, Nhật ký, Mời bạn) nằm trong **thanh menu nhỏ "Học giao dịch"** ở đáy sảnh.
+
 > Kiên nhẫn chờ. Nhảy đúng lúc.
 
 ## Tính năng
@@ -75,7 +77,9 @@ npm run typecheck
 ## Cấu trúc
 
 ```
-app/                 màn hình (expo-router)
+app/                 màn hình (expo-router, dạng stack; index.tsx = sảnh game 3D)
+src/three/Pond.tsx   cảnh 3D: ếch, cá sấu, nước, lá sen, xu, hiệu ứng (dự phòng 2D nếu máy không có WebGL)
+src/game/            bộ máy game, biểu đồ nến, lưu tiến độ
   (tabs)/index.tsx   Trang chủ
   (tabs)/forum.tsx   Diễn đàn: danh sách chủ đề
   (tabs)/learn.tsx   Học (quiz, XP, chuỗi ngày)

@@ -32,7 +32,7 @@ export default function Terms() {
       </Card>
       <Card>
         <H>Kiểm duyệt</H>
-        <Muted>• Mỗi bài có nút "…" để Báo cáo nội dung hoặc Chặn người đăng.</Muted>
+        <Muted>• Mỗi bài có nút “…” để Báo cáo nội dung hoặc Chặn người đăng.</Muted>
         <Muted>• Ban quản trị xem báo cáo trong vòng 24 giờ, gỡ nội dung vi phạm và khoá tài khoản tái phạm.</Muted>
         <Muted>• Bài bị nhiều người báo cáo sẽ tự ẩn chờ duyệt.</Muted>
         <Muted>• Liên hệ: lienhe@frogvu.com</Muted>

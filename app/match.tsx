@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Animated, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chart } from '../src/game/Chart';
+import { Pond, PondEvent } from '../src/three/Pond';
 import { Frog } from '../src/components/Frog';
 import {
   Action,
@@ -51,7 +52,9 @@ export default function MatchScreen() {
   const [rr, setRr] = useState(2);
   const [saved, setSaved] = useState<{ before: number; after: number } | null>(null);
   const game = useGame();
-  const flash = useRef(new Animated.Value(0)).current;
+  const [flash] = useState(() => new Animated.Value(0));
+  const [scene, setScene] = useState<PondEvent>({ type: 'idle', id: 0 });
+  const fire = (type: PondEvent['type']) => setScene((e) => ({ type, id: e.id + 1 }));
 
   const doAct = (a: Action) => {
     const before = m.logs.length;
@@ -61,6 +64,13 @@ export default function MatchScreen() {
     if (fresh.some((l) => l.tone === 'bad')) buzz('bad');
     else if (fresh.some((l) => l.tone === 'good')) buzz('good');
     else buzz('tap');
+    // Hiệu ứng 3D: thua > thắng > tin > vào lệnh
+    const txt = fresh.map((l) => l.text).join(' | ');
+    if (next.over && next.result === 'win') fire('celebrate');
+    else if (/Chạm SL(?! hoà)|trượt giá|Cháy/.test(txt) || fresh.some((l) => l.tone === 'bad' && /xu \(/.test(l.text))) fire('lose');
+    else if (fresh.some((l) => l.tone === 'good' && /xu/.test(l.text))) fire('win');
+    else if (txt.includes('⚡ Tin') || upcomingNews(next)) fire('news');
+    else if (/^(Mua|Bán) /.test(txt)) fire('trade');
     if (fresh.length) {
       flash.setValue(1);
       Animated.timing(flash, { toValue: 0, duration: 900, useNativeDriver: false }).start();
@@ -123,7 +133,10 @@ export default function MatchScreen() {
           </View>
         ) : null}
 
-        <Chart m={m} />
+        <View style={{ height: 170, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: t.line }}>
+          <Pond event={scene} mode="battle" height={170} fallback={<View style={{ flex: 1, backgroundColor: '#BFE6D3', alignItems: 'center', justifyContent: 'center' }}><Frog size={90} mood={mood} /></View>} />
+        </View>
+        <Chart m={m} height={230} />
 
         {/* Ếch bình luận */}
         <Animated.View style={{ flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: flash.interpolate({ inputRange: [0, 1], outputRange: [t.card, t.jadeSoft] }), borderRadius: 14, padding: 10, borderWidth: 1, borderColor: t.line }}>

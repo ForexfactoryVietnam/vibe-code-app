@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mergeJournal, mergeLearn, parseAuthRedirect, timeAgo, toB64Url } from './sync.ts';
+import { EMPTY_GAME, mergeGame, mergeJournal, mergeLearn, parseAuthRedirect, timeAgo, toB64Url } from './sync.ts';
 
 const trade = (id: string, date: string) => ({ id, date, symbol: 'XAUUSD', side: 'Mua' as const, lots: 0.01, resultUsd: 1, followedPlan: true, note: '' });
 
@@ -47,7 +47,6 @@ test('timeAgo', () => {
   assert.equal(timeAgo('2026-11-26T12:00:00Z', now), '2 ngày trước');
 });
 
-import { EMPTY_GAME, mergeGame } from './sync.ts';
 
 test('mergeGame keeps the side with more matches, best score and best daily', () => {
   const a = { ...EMPTY_GAME, rankPoints: 80, matches: 5, best: 120, daily: { date: '2026-11-29', score: 40, stars: 1 } };

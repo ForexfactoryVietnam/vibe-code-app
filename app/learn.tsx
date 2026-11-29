@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Button, Card, H, Muted, Row } from '../../src/components/ui';
-import { Screen } from '../../src/components/Screen';
-import { Frog } from '../../src/components/Frog';
-import { LESSONS, Lesson } from '../../src/content/lessons';
-import { EMPTY, Progress, XP_PER_CORRECT, completeLesson, dayKey, level, nextLesson, streak } from '../../src/lib/learn';
-import { loadProgress, saveProgress } from '../../src/lib/learnStore';
-import { onSynced, syncSoon } from '../../src/lib/cloud';
-import { dailyStudyEnabled, setDailyStudy, supported } from '../../src/lib/notify';
-import { mono, useTheme } from '../../src/theme';
+import { Button, Card, H, Muted, Row } from '../src/components/ui';
+import { Screen } from '../src/components/Screen';
+import { Frog } from '../src/components/Frog';
+import { LESSONS, Lesson } from '../src/content/lessons';
+import { EMPTY, Progress, XP_PER_CORRECT, completeLesson, dayKey, level, nextLesson, streak } from '../src/lib/learn';
+import { loadProgress, saveProgress } from '../src/lib/learnStore';
+import { onSynced, syncSoon } from '../src/lib/cloud';
+import { dailyStudyEnabled, setDailyStudy, supported } from '../src/lib/notify';
+import { mono, useTheme } from '../src/theme';
 
 type Mode = { kind: 'home' } | { kind: 'read'; lesson: Lesson } | { kind: 'quiz'; lesson: Lesson; i: number; correct: number; picked: number | null } | { kind: 'done'; lesson: Lesson; correct: number; gained: number };
 

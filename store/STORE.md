@@ -1,6 +1,6 @@
 # Hồ sơ nộp App Store & Google Play — FrogVu 1.0.0
 
-> Cập nhật 29/11: thêm Đấu Trường (game) và Mời bạn bè; plugin web cần bản **1.2**.
+> Cập nhật 29/11: app mở vào sảnh game 3D; các mục học nằm trong menu "Học giao dịch"; thêm Mời bạn bè; plugin web cần bản **1.2**.
 
 Ảnh: `store/ios/` (1320×2868, iPhone 6.9") và `store/android/` (1080×2400 + feature graphic 1024×500). Icon 1024: `store/ios/app-icon-1024.png`.
 Ảnh được dựng từ app với dữ liệu minh hoạ; khi đã có bản TestFlight/Internal testing, nên chụp lại trên máy thật bằng dữ liệu thật của diễn đàn.
@@ -65,7 +65,8 @@ DIỄN ĐÀN TRADER VÀNG
 • Trả lời kiểu chat, đăng chủ đề mới ngay trên điện thoại.
 • Dùng chung tài khoản và bài viết với frogvu.com.
 
-ĐẤU TRƯỜNG ĐẦM LẦY (GAME CHIẾN THUẬT)
+ĐẤU TRƯỜNG ĐẦM LẦY (GAME CHIẾN THUẬT 3D)
+• Sảnh 3D với chú ếch FrogVu và Cá Sấu Thị Trường: chốt lời là nổ xu vàng, dính stop loss là bị cá sấu đớp, tin đỏ là mưa giông chớp giật.
 • Giao dịch vàng bằng xu ảo trên biểu đồ giả lập: chọn % rủi ro, stop loss, tỷ lệ R:R.
 • Tin đỏ bất ngờ làm giá giật, spread giãn — học cách đứng ngoài đúng lúc.
 • Kỹ năng Lá sen (dời SL về hoà vốn) và Nhảy (chốt nửa lệnh) có thời gian hồi.

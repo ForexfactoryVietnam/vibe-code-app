@@ -33,6 +33,7 @@ async function ensurePermission(): Promise<boolean> {
   if (cur.granted) return true;
   const req = await Notifications.requestPermissionsAsync();
   if (Platform.OS === 'android') {
+    // eslint-disable-next-line import/namespace -- re-exported via `export *`, TypeScript resolves it
     await Notifications.setNotificationChannelAsync('news', { name: 'Tin kinh tế', importance: Notifications.AndroidImportance.HIGH });
   }
   return req.granted;

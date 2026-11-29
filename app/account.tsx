@@ -96,7 +96,7 @@ export default function Account() {
       <Card>
         <H>Xoá tài khoản</H>
         <Muted>
-          Xoá vĩnh viễn tài khoản frogvu.com cùng dữ liệu đồng bộ (tiến độ học, nhật ký). Bài diễn đàn của bạn được giữ lại dưới tên "Thành viên đã xoá" để không làm đứt mạch thảo luận. Không thể hoàn tác.
+          Xoá vĩnh viễn tài khoản frogvu.com cùng dữ liệu đồng bộ (tiến độ học, nhật ký). Bài diễn đàn của bạn được giữ lại dưới tên “Thành viên đã xoá” để không làm đứt mạch thảo luận. Không thể hoàn tác.
         </Muted>
         <Button
           label="Xoá tài khoản"

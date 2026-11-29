@@ -20,8 +20,8 @@ export function Chart({ m, height = 260 }: { m: Match; height?: number }) {
   const slot = 100 / WINDOW;
   const last = cs[cs.length - 1];
 
-  const Line = ({ v, color, label }: { v: number; color: string; label: string }) => (
-    <View style={{ position: 'absolute', left: 0, right: 0, top: y(v), borderTopWidth: 1, borderColor: color, borderStyle: 'dashed' }}>
+  const line = (v: number, color: string, label: string) => (
+    <View key={label} style={{ position: 'absolute', left: 0, right: 0, top: y(v), borderTopWidth: 1, borderColor: color, borderStyle: 'dashed' }}>
       <Text style={{ position: 'absolute', right: 2, top: -15, fontSize: 10, fontWeight: '800', color, backgroundColor: t.card, paddingHorizontal: 3, borderRadius: 3 }}>
         {label} {v.toFixed(1)}
       </Text>
@@ -48,9 +48,9 @@ export function Chart({ m, height = 260 }: { m: Match; height?: number }) {
           </View>
         );
       })}
-      {p && <Line v={p.tp} color={t.bull} label="TP" />}
-      {p && <Line v={p.sl} color={t.bear} label={p.sl === p.entry ? 'SL=Vào' : 'SL'} />}
-      {p && p.sl !== p.entry && <Line v={p.entry} color={t.muted} label={p.side === 1 ? 'Mua' : 'Bán'} />}
+      {p && line(p.tp, t.bull, 'TP')}
+      {p && line(p.sl, t.bear, p.sl === p.entry ? 'SL=Vào' : 'SL')}
+      {p && p.sl !== p.entry && line(p.entry, t.muted, p.side === 1 ? 'Mua' : 'Bán')}
       <View style={{ position: 'absolute', left: 0, right: 0, top: y(last.c), borderTopWidth: 1, borderColor: t.gold }}>
         <Text style={{ position: 'absolute', left: 4, top: -9, fontSize: 11, fontWeight: '800', color: '#0F1F18', backgroundColor: t.gold, paddingHorizontal: 5, borderRadius: 4 }}>{last.c.toFixed(2)}</Text>
       </View>

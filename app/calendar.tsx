@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
-import { Card, Chip, Disclaimer, Muted, Row } from '../../src/components/ui';
-import { Screen } from '../../src/components/Screen';
-import { CalEvent, Impact, LINKS, fetchCalendar } from '../../src/lib/api';
-import { VN_TZ } from '../../src/lib/sessions';
-import { LEAD_MIN, reminderIds, supported, toggleReminder } from '../../src/lib/notify';
-import { mono, useTheme } from '../../src/theme';
+import { Card, Chip, Disclaimer, Muted, Row } from '../src/components/ui';
+import { Screen } from '../src/components/Screen';
+import { CalEvent, Impact, LINKS, fetchCalendar } from '../src/lib/api';
+import { VN_TZ } from '../src/lib/sessions';
+import { LEAD_MIN, reminderIds, supported, toggleReminder } from '../src/lib/notify';
+import { mono, useTheme } from '../src/theme';
 
 const IMPACT_VN: Record<Impact, string> = { High: 'Cao', Medium: 'Vừa', Low: 'Thấp', Holiday: 'Nghỉ lễ' };
 
@@ -46,7 +46,7 @@ export default function Calendar() {
   }, [events, usdOnly, highOnly]);
 
   const impactColor = (i: Impact) => (i === 'High' ? t.bear : i === 'Medium' ? t.gold : t.line);
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
 
   return (
     <Screen refreshing={loading} onRefresh={load}>

@@ -3,13 +3,13 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, Tex
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Button, Chip, Muted } from '../../src/components/ui';
-import { Avatar } from '../../src/components/forum';
-import { Forum, Topic, forum, useAuth } from '../../src/lib/frogvu';
-import { LINKS } from '../../src/lib/api';
-import { timeAgo } from '../../src/lib/sync';
-import { isBlocked, useModeration } from '../../src/lib/moderation';
-import { radius, useTheme } from '../../src/theme';
+import { Button, Chip, Muted } from '../src/components/ui';
+import { Avatar } from '../src/components/forum';
+import { Forum, Topic, forum, useAuth } from '../src/lib/frogvu';
+import { LINKS } from '../src/lib/api';
+import { timeAgo } from '../src/lib/sync';
+import { isBlocked, useModeration } from '../src/lib/moderation';
+import { radius, useTheme } from '../src/theme';
 
 export default function ForumHome() {
   const t = useTheme();

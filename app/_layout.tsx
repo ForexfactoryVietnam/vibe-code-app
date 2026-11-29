@@ -8,6 +8,7 @@ import { syncSoon } from '../src/lib/cloud';
 import { initModeration } from '../src/lib/moderation';
 import { loadGame } from '../src/game/store';
 import { ScreenError } from '../src/components/ScreenError';
+import { AccountButton } from '../src/components/forum';
 import { useTheme } from '../src/theme';
 
 export default function RootLayout() {
@@ -32,7 +33,12 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: t.bg },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="index" options={{ headerShown: false, title: 'Sảnh' }} />
+        <Stack.Screen name="arena" options={{ title: 'Xếp hạng & luật chơi' }} />
+        <Stack.Screen name="learn" options={{ title: 'Bài học' }} />
+        <Stack.Screen name="forum" options={{ title: 'Diễn đàn', headerRight: () => <AccountButton /> }} />
+        <Stack.Screen name="calendar" options={{ title: 'Lịch tin' }} />
+        <Stack.Screen name="market" options={{ title: 'Thị trường' }} />
         <Stack.Screen name="topic/[id]" options={{ title: 'Chủ đề' }} />
         <Stack.Screen name="new-topic" options={{ title: 'Chủ đề mới', presentation: 'modal' }} />
         <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />

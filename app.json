@@ -120,7 +120,8 @@
           "color": "#157A55"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-asset"
     ],
     "scheme": "frogvu",
     "splash": {
