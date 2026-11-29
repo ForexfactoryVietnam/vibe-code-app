@@ -5,12 +5,15 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initAuth } from '../src/lib/frogvu';
 import { syncSoon } from '../src/lib/cloud';
+import { initModeration } from '../src/lib/moderation';
+import { ScreenError } from '../src/components/ScreenError';
 import { useTheme } from '../src/theme';
 
 export default function RootLayout() {
   const t = useTheme();
   useEffect(() => {
     initAuth().then(syncSoon);
+    initModeration();
     // Mở lại app -> kéo dữ liệu mới từ web.
     const sub = AppState.addEventListener('change', (s) => s === 'active' && syncSoon());
     return () => sub.remove();
@@ -32,7 +35,12 @@ export default function RootLayout() {
         <Stack.Screen name="new-topic" options={{ title: 'Chủ đề mới', presentation: 'modal' }} />
         <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />
         <Stack.Screen name="journal" options={{ title: 'Nhật ký giao dịch' }} />
+        <Stack.Screen name="terms" options={{ title: 'Nội quy cộng đồng' }} />
+        <Stack.Screen name="about" options={{ title: 'Giới thiệu' }} />
       </Stack>
     </SafeAreaProvider>
   );
 }
+
+// Lỗi bất ngờ ở một màn hình: hiện thông báo + nút thử lại thay vì văng app.
+export const ErrorBoundary = ScreenError;

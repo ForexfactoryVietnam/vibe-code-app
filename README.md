@@ -17,6 +17,12 @@
 
 Toàn bộ màn hình là native (không còn WebView) nên app ít rủi ro bị Apple từ chối theo mục 4.2 (app chỉ bọc website) và Google Play theo chính sách "Chức năng tối thiểu", điểm yếu của bản Android WebView hiện tại (`frogvu-android`).
 
+## Nộp App Store / Google Play
+
+Xem [`store/STORE.md`](store/STORE.md): việc chủ cần làm, lệnh `eas build`/`eas submit`, mô tả cửa hàng, khai báo quyền riêng tư, ghi chú cho người duyệt. Ảnh cửa hàng ở `store/ios/` và `store/android/`.
+
+Đáp ứng quy định app có nội dung người dùng: nội quy phải đồng ý trước khi đăng, nút **…** trên mỗi bài để Báo cáo / Chặn, xoá tài khoản ngay trong app, trang Giới thiệu có liên hệ hỗ trợ.
+
 ## Ý tưởng lấy từ GitHub
 
 | Kho | Ý tưởng dùng trong app |

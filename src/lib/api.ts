@@ -7,7 +7,6 @@ export const LINKS = {
   calendarPage: `${SITE}/lich-kinh-te-tuan/`,
   video: `${SITE}/video/`,
   mt4Library: `${SITE}/thu-vien-mt4/`,
-  botStore: `${SITE}/cua-hang-bot/`,
   telegram: 'https://t.me/Forexfactoryvietnam',
   youtube: 'https://www.youtube.com/@Frogvu',
   tiktok: 'https://www.tiktok.com/@frogvufx',

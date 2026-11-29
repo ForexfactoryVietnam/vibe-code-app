@@ -8,11 +8,13 @@ import { Avatar } from '../../src/components/forum';
 import { Forum, Topic, forum, useAuth } from '../../src/lib/frogvu';
 import { LINKS } from '../../src/lib/api';
 import { timeAgo } from '../../src/lib/sync';
+import { isBlocked, useModeration } from '../../src/lib/moderation';
 import { radius, useTheme } from '../../src/theme';
 
 export default function ForumHome() {
   const t = useTheme();
   const { user } = useAuth();
+  const { blocked, termsAccepted } = useModeration();
   const [forums, setForums] = useState<Forum[]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
@@ -73,7 +75,7 @@ export default function ForumHome() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <FlatList
-        data={topics}
+        data={topics.filter((x) => !isBlocked(blocked, x.author.id))}
         keyExtractor={(x) => String(x.id)}
         contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 96, maxWidth: 720, width: '100%', alignSelf: 'center' }}
         ListHeaderComponent={header}
@@ -111,7 +113,7 @@ export default function ForumHome() {
         )}
       />
       <Pressable
-        onPress={() => router.push(user ? { pathname: '/new-topic', params: sel ? { forum: String(sel) } : {} } : '/account')}
+        onPress={() => router.push(!user ? '/account' : !termsAccepted ? { pathname: '/terms', params: { accept: '1' } } : { pathname: '/new-topic', params: sel ? { forum: String(sel) } : {} })}
         accessibilityLabel="Đăng chủ đề mới"
         style={{ position: 'absolute', right: 20, bottom: 20, backgroundColor: t.jade, borderRadius: 28, paddingHorizontal: 18, height: 52, flexDirection: 'row', alignItems: 'center', gap: 6, elevation: 4, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 6, shadowOffset: { width: 0, height: 3 } }}
       >

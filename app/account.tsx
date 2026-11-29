@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Linking, Platform, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import { Button, Card, H, Muted } from '../src/components/ui';
 import { Screen } from '../src/components/Screen';
 import { Avatar } from '../src/components/forum';
 import { Frog } from '../src/components/Frog';
-import { login, logout, useAuth } from '../src/lib/frogvu';
+import { deleteAccount, login, logout, useAuth } from '../src/lib/frogvu';
+import { unblockUser, useModeration } from '../src/lib/moderation';
 import { lastSyncedAt, onSynced, syncNow } from '../src/lib/cloud';
 import { LINKS } from '../src/lib/api';
 import { useTheme } from '../src/theme';
@@ -12,6 +14,7 @@ import { useTheme } from '../src/theme';
 export default function Account() {
   const t = useTheme();
   const { user } = useAuth();
+  const { blocked } = useModeration();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [synced, setSynced] = useState(lastSyncedAt());
@@ -60,6 +63,8 @@ export default function Account() {
           <Muted>• Đồng bộ tiến độ học, XP, chuỗi ngày và nhật ký giao dịch giữa điện thoại và tài khoản.</Muted>
           <Muted>• App không bao giờ hỏi mật khẩu MT4 hay tài khoản sàn.</Muted>
         </Card>
+        <BlockedList blocked={blocked} />
+        <Button label="Giới thiệu, nội quy & liên hệ" kind="ghost" onPress={() => router.push('/about')} />
       </Screen>
     );
   }
@@ -81,11 +86,66 @@ export default function Account() {
         <Button label={busy ? 'Đang đồng bộ…' : 'Đồng bộ ngay'} onPress={() => run(syncNow, 'Đã đồng bộ.')} />
         {msg && <Muted>{msg}</Muted>}
       </Card>
+      <BlockedList blocked={blocked} />
       <Card>
         <Button label="Hồ sơ diễn đàn trên web" kind="ghost" onPress={() => Linking.openURL(user.profile)} />
-        <Button label="Xoá dữ liệu / tài khoản" kind="ghost" onPress={() => Linking.openURL(`${LINKS.privacy}#xoa-du-lieu`)} />
+        <Button label="Giới thiệu, nội quy & liên hệ" kind="ghost" onPress={() => router.push('/about')} />
         <Button label="Đăng xuất" kind="ghost" onPress={() => run(logout)} />
       </Card>
+      <Card>
+        <H>Xoá tài khoản</H>
+        <Muted>
+          Xoá vĩnh viễn tài khoản frogvu.com cùng dữ liệu đồng bộ (tiến độ học, nhật ký). Bài diễn đàn của bạn được giữ lại dưới tên "Thành viên đã xoá" để không làm đứt mạch thảo luận. Không thể hoàn tác.
+        </Muted>
+        <Button
+          label="Xoá tài khoản"
+          kind="ghost"
+          onPress={() =>
+            confirmDelete(() =>
+              run(async () => {
+                await deleteAccount();
+              }, 'Đã xoá tài khoản.'),
+            )
+          }
+        />
+        <Muted style={{ fontSize: 12 }}>
+          Hoặc xem hướng dẫn tại{' '}
+          <Text style={{ color: t.jade }} onPress={() => Linking.openURL(`${LINKS.privacy}#xoa-du-lieu`)}>
+            frogvu.com/chinh-sach-quyen-rieng-tu
+          </Text>
+        </Muted>
+      </Card>
     </Screen>
+  );
+}
+
+function confirmDelete(onYes: () => void) {
+  const msg = 'Xoá vĩnh viễn tài khoản frogvu.com? Không thể hoàn tác.';
+  if (Platform.OS === 'web') {
+    if (window.confirm(msg)) onYes();
+    return;
+  }
+  Alert.alert('Xoá tài khoản', msg, [
+    { text: 'Huỷ', style: 'cancel' },
+    { text: 'Xoá vĩnh viễn', style: 'destructive', onPress: onYes },
+  ]);
+}
+
+function BlockedList({ blocked }: { blocked: Record<string, string> }) {
+  const t = useTheme();
+  const ids = Object.keys(blocked);
+  if (!ids.length) return null;
+  return (
+    <Card>
+      <H>Người đã chặn</H>
+      {ids.map((id) => (
+        <View key={id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Text style={{ color: t.ink }}>{blocked[id]}</Text>
+          <Pressable onPress={() => unblockUser(id)} hitSlop={8}>
+            <Text style={{ color: t.jade, fontWeight: '700' }}>Bỏ chặn</Text>
+          </Pressable>
+        </View>
+      ))}
+    </Card>
   );
 }

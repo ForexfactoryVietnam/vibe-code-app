@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
@@ -8,6 +8,8 @@ import { Avatar } from '../../src/components/forum';
 import { Button, Muted } from '../../src/components/ui';
 import { Reply, Topic, forum, useAuth } from '../../src/lib/frogvu';
 import { timeAgo } from '../../src/lib/sync';
+import { ContentMenu } from '../../src/components/ActionSheet';
+import { isBlocked, useModeration } from '../../src/lib/moderation';
 import { radius, useTheme } from '../../src/theme';
 
 const POLL_MS = 15000; // làm mới trả lời mới như phòng chat
@@ -18,6 +20,7 @@ export default function TopicScreen() {
   const { id, title } = useLocalSearchParams<{ id: string; title?: string }>();
   const topicId = Number(id);
   const { user } = useAuth();
+  const { blocked, termsAccepted } = useModeration();
   const [topic, setTopic] = useState<Topic | null>(null);
   const [replies, setReplies] = useState<Reply[]>([]);
   const [page, setPage] = useState(1);
@@ -69,6 +72,10 @@ export default function TopicScreen() {
   const send = async () => {
     const body = text.trim();
     if (!body || sending) return;
+    if (!termsAccepted) {
+      router.push({ pathname: '/terms', params: { accept: '1' } });
+      return;
+    }
     setSending(true);
     setNote(null);
     try {
@@ -104,7 +111,7 @@ export default function TopicScreen() {
           topic ? (
             <View style={{ backgroundColor: t.card, borderColor: t.line, borderWidth: 1, borderRadius: radius.md, padding: 14, gap: 10, marginBottom: 6 }}>
               <Text style={{ color: t.ink, fontSize: 19, fontWeight: '800' }}>{topic.title}</Text>
-              <Row author={topic.author} date={topic.date} extra={topic.forum} />
+              <Row author={topic.author} date={topic.date} extra={topic.forum} menu={<ContentMenu postId={topic.id} author={topic.author} onMessage={setNote} />} />
               <Text selectable style={{ color: t.ink, fontSize: 15, lineHeight: 22 }}>{topic.content}</Text>
               <Pressable onPress={() => WebBrowser.openBrowserAsync(topic.link)}>
                 <Muted style={{ fontSize: 12 }}>Xem trên frogvu.com ↗</Muted>
@@ -119,9 +126,12 @@ export default function TopicScreen() {
         }
         renderItem={({ item }) => {
           const mine = user && item.author.id === user.id;
+          if (isBlocked(blocked, item.author.id)) {
+            return <Muted style={{ fontSize: 12, fontStyle: 'italic' }}>Đã ẩn trả lời của người bạn đã chặn.</Muted>;
+          }
           return (
             <View style={{ backgroundColor: mine ? t.jadeSoft : t.card, borderColor: t.line, borderWidth: 1, borderRadius: radius.md, padding: 12, gap: 8 }}>
-              <Row author={item.author} date={item.date} />
+              <Row author={item.author} date={item.date} menu={<ContentMenu postId={item.id} author={item.author} onMessage={setNote} />} />
               <Text selectable style={{ color: t.ink, fontSize: 15, lineHeight: 22 }}>{item.content}</Text>
             </View>
           );
@@ -160,7 +170,7 @@ export default function TopicScreen() {
   );
 }
 
-function Row({ author, date, extra }: { author: Reply['author']; date: string; extra?: string }) {
+function Row({ author, date, extra, menu }: { author: Reply['author']; date: string; extra?: string; menu?: React.ReactNode }) {
   const t = useTheme();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -172,6 +182,7 @@ function Row({ author, date, extra }: { author: Reply['author']; date: string; e
           {extra ? ` · ${extra}` : ''}
         </Muted>
       </View>
+      {menu}
     </View>
   );
 }

@@ -5,6 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { router } from 'expo-router';
 import { Button, Card, Chip, Disclaimer, H, Muted, Row } from '../../src/components/ui';
 import { Screen } from '../../src/components/Screen';
+import { AccountButton } from '../../src/components/forum';
 import { LINKS, Post, Quote, fetchGold, fetchPosts } from '../../src/lib/api';
 import { formatDuration, overlapVN, sessionStates, vnClock } from '../../src/lib/sessions';
 import { mono, useTheme } from '../../src/theme';
@@ -128,6 +129,9 @@ export default function Home() {
           Frog<Text style={{ color: t.gold }}>Vu</Text>
         </Text>
         <Text style={{ color: '#A3C4B2', marginTop: 2 }}>Kiên nhẫn chờ. Nhảy đúng lúc.</Text>
+        <View style={{ position: 'absolute', right: 2, top: insets.top + 14 }}>
+          <AccountButton />
+        </View>
       </View>
       <Screen refreshing={false} onRefresh={() => setK((x) => x + 1)}>
         <View key={k} style={{ gap: 14 }}>
@@ -143,7 +147,6 @@ export default function Home() {
               <Chip label="YouTube" onPress={() => Linking.openURL(LINKS.youtube)} />
               <Chip label="TikTok" onPress={() => Linking.openURL(LINKS.tiktok)} />
               <Chip label="Thư viện MT4" onPress={() => WebBrowser.openBrowserAsync(LINKS.mt4Library)} />
-              <Chip label="Bot MT4" onPress={() => WebBrowser.openBrowserAsync(LINKS.botStore)} />
             </Row>
           </Card>
           <Disclaimer />

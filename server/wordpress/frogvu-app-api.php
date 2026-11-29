@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrogVu App API
  * Description: REST API cho app FrogVu (iOS/Android): diễn đàn bbPress (đọc, đăng chủ đề, trả lời), đăng nhập app bằng tài khoản frogvu.com (kể cả Google/X qua Loginizer), đồng bộ tiến độ học + nhật ký, lịch kinh tế có bộ nhớ đệm.
- * Version: 1.0
+ * Version: 1.1
  *
  * Cài đặt: chép file này vào wp-content/mu-plugins/ (cạnh frogvu-tweaks.php).
  * Namespace: /wp-json/frogvu/v1/
@@ -36,7 +36,8 @@ function frogvu_app_login_page() {
 		wp_die( 'Yêu cầu đăng nhập không hợp lệ. Hãy mở lại từ ứng dụng FrogVu.', 'FrogVu', array( 'response' => 400 ) );
 	}
 
-	$self = add_query_arg( array( 'frogvu_app_login' => 1, 'challenge' => $challenge, 'state' => $state ), home_url( '/' ) );
+	$platform = ( isset( $_GET['platform'] ) && 'ios' === $_GET['platform'] ) ? 'ios' : '';
+	$self     = add_query_arg( array_filter( array( 'frogvu_app_login' => 1, 'challenge' => $challenge, 'state' => $state, 'platform' => $platform ) ), home_url( '/' ) );
 	if ( ! is_user_logged_in() ) {
 		wp_safe_redirect( wp_login_url( $self ) );
 		exit;
@@ -74,6 +75,16 @@ function frogvu_app_login_page() {
 		array( 'response' => 200 )
 	);
 }
+
+/**
+ * App Store 4.8: khi đăng nhập từ app iOS chỉ dùng tài khoản FrogVu (email/mật khẩu),
+ * ẩn nút Google/X của Loginizer/Nextend trên wp-login.php.
+ */
+add_action( 'login_head', function () {
+	$to = isset( $_REQUEST['redirect_to'] ) ? rawurldecode( wp_unslash( $_REQUEST['redirect_to'] ) ) : '';
+	if ( false === strpos( $to, 'frogvu_app_login' ) || false === strpos( $to, 'platform=ios' ) ) { return; }
+	echo '<style id="frogvu-app-ios">#loginform [class*="social"],#registerform [class*="social"],.login [class*="lz-social"],.login [class*="nsl-container"],.login .loginizer-social,.login [class*="social-login"]{display:none!important}</style>';
+} );
 
 function frogvu_app_redirect_to_app( $args ) {
 	// wp_safe_redirect chặn scheme frogvu://, nên tự gửi header.
@@ -154,7 +165,11 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'POST', 'callback' => 'frogvu_app_exchange_code', 'permission_callback' => $public ),
 		array( 'methods' => 'DELETE', 'callback' => 'frogvu_app_revoke_token', 'permission_callback' => $authed ),
 	) );
-	register_rest_route( $ns, '/me', array( 'methods' => 'GET', 'callback' => 'frogvu_app_me', 'permission_callback' => $authed ) );
+	register_rest_route( $ns, '/me', array(
+		array( 'methods' => 'GET', 'callback' => 'frogvu_app_me', 'permission_callback' => $authed ),
+		array( 'methods' => 'DELETE', 'callback' => 'frogvu_app_delete_account', 'permission_callback' => $authed ),
+	) );
+	register_rest_route( $ns, '/report', array( 'methods' => 'POST', 'callback' => 'frogvu_app_report', 'permission_callback' => $authed ) );
 	register_rest_route( $ns, '/me/sync', array(
 		array( 'methods' => 'GET', 'callback' => 'frogvu_app_sync_get', 'permission_callback' => $authed ),
 		array( 'methods' => 'PUT', 'callback' => 'frogvu_app_sync_put', 'permission_callback' => $authed ),
@@ -528,4 +543,77 @@ function frogvu_app_new_reply( WP_REST_Request $r ) {
 		'content' => frogvu_app_text( $p->post_content ),
 		'pending' => bbp_get_pending_status_id() === $status,
 	);
+}
+
+/* ---- Báo cáo nội dung (App Store 1.2 / Google Play UGC) ------------------ */
+
+define( 'FROGVU_APP_REPORT_HIDE_AT', 3 ); // số người báo cáo khác nhau thì tự ẩn chờ duyệt
+
+function frogvu_app_report( WP_REST_Request $r ) {
+	if ( $e = frogvu_app_need_bbp() ) { return $e; }
+	$id     = absint( $r->get_param( 'id' ) );
+	$reason = sanitize_text_field( mb_substr( (string) $r->get_param( 'reason' ), 0, 300 ) );
+	$post   = get_post( $id );
+	if ( ! $post || ! in_array( $post->post_type, array( bbp_get_topic_post_type(), bbp_get_reply_post_type() ), true ) ) {
+		return new WP_Error( 'frogvu_not_found', 'Không tìm thấy nội dung.', array( 'status' => 404 ) );
+	}
+	$uid     = get_current_user_id();
+	$reports = (array) get_post_meta( $id, '_frogvu_reports', true );
+	$reports = array_filter( $reports, 'is_array' );
+	if ( ! isset( $reports[ $uid ] ) ) {
+		$reports[ $uid ] = array( 'reason' => $reason, 'time' => time() );
+		update_post_meta( $id, '_frogvu_reports', $reports );
+
+		$hidden = false;
+		if ( count( $reports ) >= FROGVU_APP_REPORT_HIDE_AT ) {
+			if ( bbp_get_topic_post_type() === $post->post_type && function_exists( 'bbp_unapprove_topic' ) ) {
+				$hidden = (bool) bbp_unapprove_topic( $id );
+			} elseif ( function_exists( 'bbp_unapprove_reply' ) ) {
+				$hidden = (bool) bbp_unapprove_reply( $id );
+			}
+		}
+		$reporter = wp_get_current_user();
+		wp_mail(
+			get_option( 'admin_email' ),
+			'[FrogVu] Báo cáo nội dung diễn đàn #' . $id,
+			"Người báo cáo: {$reporter->display_name} (#{$uid})\n"
+			. 'Lý do: ' . ( $reason ?: '(không ghi)' ) . "\n"
+			. 'Nội dung: ' . get_permalink( $id ) . "\n"
+			. 'Tổng số người báo cáo: ' . count( $reports ) . ( $hidden ? ' — đã tự ẩn, chờ duyệt.' : '' ) . "\n"
+			. 'Xử lý: ' . admin_url( 'post.php?post=' . $id . '&action=edit' ) . "\n\n"
+			. 'Cam kết với Apple/Google: xem và xử lý báo cáo trong vòng 24 giờ.'
+		);
+	}
+	return array( 'ok' => true );
+}
+
+/* ---- Xoá tài khoản ngay trong app (App Store 5.1.1(v)) ------------------ */
+
+function frogvu_app_delete_account( WP_REST_Request $r ) {
+	if ( 'XOA' !== (string) $r->get_param( 'confirm' ) ) {
+		return new WP_Error( 'frogvu_confirm', 'Thiếu xác nhận xoá tài khoản.', array( 'status' => 400 ) );
+	}
+	$uid = get_current_user_id();
+	if ( user_can( $uid, 'manage_options' ) || user_can( $uid, 'keep_gate' ) ) {
+		return new WP_Error( 'frogvu_admin', 'Tài khoản quản trị không xoá được từ app.', array( 'status' => 403 ) );
+	}
+	global $wpdb;
+	// Giữ mạch thảo luận: bài diễn đàn chuyển thành ẩn danh "Thành viên đã xoá".
+	if ( function_exists( 'bbp_get_topic_post_type' ) ) {
+		$ids = get_posts( array(
+			'post_type'      => array( bbp_get_topic_post_type(), bbp_get_reply_post_type() ),
+			'post_status'    => 'any',
+			'author'         => $uid,
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+		) );
+		foreach ( $ids as $pid ) {
+			$wpdb->update( $wpdb->posts, array( 'post_author' => 0 ), array( 'ID' => $pid ) );
+			update_post_meta( $pid, '_bbp_anonymous_name', 'Thành viên đã xoá' );
+			clean_post_cache( $pid );
+		}
+	}
+	require_once ABSPATH . 'wp-admin/includes/user.php';
+	wp_delete_user( $uid ); // xoá luôn user meta: token app, dữ liệu đồng bộ
+	return array( 'ok' => true );
 }

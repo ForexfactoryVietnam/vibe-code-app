@@ -3,11 +3,13 @@ import { ScrollView, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Button, Card, Chip, Muted, Row } from '../src/components/ui';
 import { Forum, forum, useAuth } from '../src/lib/frogvu';
+import { useModeration } from '../src/lib/moderation';
 import { useTheme } from '../src/theme';
 
 export default function NewTopic() {
   const t = useTheme();
   const { user } = useAuth();
+  const { termsAccepted } = useModeration();
   const params = useLocalSearchParams<{ forum?: string }>();
   const [forums, setForums] = useState<Forum[]>([]);
   const [sel, setSel] = useState<number | null>(params.forum ? Number(params.forum) : null);
@@ -21,6 +23,7 @@ export default function NewTopic() {
   }, []);
 
   const submit = async () => {
+    if (!termsAccepted) return router.push({ pathname: '/terms', params: { accept: '1' } });
     if (!sel) return setMsg('Chọn chuyên mục.');
     if (title.trim().length < 5 || content.trim().length < 5) return setMsg('Tiêu đề và nội dung cần ít nhất 5 ký tự.');
     setBusy(true);
@@ -69,7 +72,10 @@ export default function NewTopic() {
         <Button label={busy ? 'Đang đăng…' : 'Đăng chủ đề'} onPress={submit} />
       </Card>
       <View style={{ gap: 4 }}>
-        <Muted style={{ fontSize: 12 }}>Nội quy: không phát tín hiệu mua/bán, không quảng cáo sàn, không hứa lợi nhuận, tôn trọng nhau. Bài vi phạm sẽ bị gỡ.</Muted>
+        <Muted style={{ fontSize: 12 }}>
+          Nội quy: không phát tín hiệu mua/bán, không quảng cáo sàn, không hứa lợi nhuận, tôn trọng nhau. Bài vi phạm sẽ bị gỡ.{' '}
+          <Text style={{ color: t.jade }} onPress={() => router.push('/terms')}>Xem nội quy</Text>
+        </Muted>
       </View>
     </ScrollView>
   );

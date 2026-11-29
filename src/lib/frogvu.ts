@@ -100,7 +100,9 @@ export async function login(): Promise<User | null> {
   const verifier = rand() + rand(); // 64 ký tự [0-9a-f]
   const state = rand();
   const challenge = toB64Url(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }));
-  const url = `${SITE}/?frogvu_app_login=1&challenge=${challenge}&state=${state}`;
+  // iOS: chỉ đăng nhập bằng tài khoản FrogVu (App Store 4.8), plugin ẩn nút Google/X.
+  const platform = Platform.OS === 'ios' ? '&platform=ios' : '';
+  const url = `${SITE}/?frogvu_app_login=1&challenge=${challenge}&state=${state}${platform}`;
   const res = await WebBrowser.openAuthSessionAsync(url, 'frogvu://auth');
   if (res.type !== 'success') return null;
   const r = parseAuthRedirect(res.url);
@@ -125,6 +127,12 @@ export async function refreshMe(): Promise<void> {
 async function clearLogin() {
   await Promise.all([store.del(TOKEN_KEY), store.del(USER_KEY)]);
   setAuth({ ready: true, token: null, user: null });
+}
+
+/** Xoá vĩnh viễn tài khoản frogvu.com (bài diễn đàn chuyển thành ẩn danh). */
+export async function deleteAccount(): Promise<void> {
+  await api('/me', { method: 'DELETE', body: { confirm: 'XOA' } });
+  await clearLogin();
 }
 
 export async function logout(): Promise<void> {
@@ -163,4 +171,5 @@ export const forum = {
   newerReplies: (id: number, afterId: number) => api<Page<Reply>>(`/topics/${id}/replies?after=${afterId}`),
   newTopic: (forumId: number, title: string, content: string) => api<Topic>('/topics', { method: 'POST', body: { forum: forumId, title, content } }),
   reply: (topicId: number, content: string) => api<Reply>(`/topics/${topicId}/replies`, { method: 'POST', body: { content } }),
+  report: (id: number, reason: string) => api<{ ok: boolean }>('/report', { method: 'POST', body: { id, reason } }),
 };
