@@ -1,0 +1,163 @@
+// Học viện FrogVu: 10 chương × 10 cấp = 100 cấp.
+// Câu hỏi lý thuyết viết tay + bài tập tính toán sinh tự động (generators.ts).
+// Quy ước: 1 lot XAUUSD = 100 oz; 1 pip vàng = 0,1 USD; giờ Việt Nam UTC+7.
+
+export type MCQ = { q: string; options: string[]; answer: number; explain: string };
+export type Chapter = { id: number; name: string; title: string; icon: string; drills: string[]; questions: MCQ[] };
+
+export const CHAPTERS: Chapter[] = [
+  {
+    id: 1,
+    name: 'Nhập môn vàng',
+    title: 'Nòng nọc tập bơi',
+    icon: 'water',
+    drills: ['profit', 'pipValue'],
+    questions: [
+      { q: 'XAUUSD là gì?', options: ['Giá 1 ounce vàng tính bằng USD', 'Giá 1 lượng vàng SJC', 'Chỉ số đồng USD'], answer: 0, explain: 'XAU là mã vàng, USD là đồng định giá: giá 1 ounce vàng theo USD.' },
+      { q: '1 ounce (troy) vàng xấp xỉ bao nhiêu gram?', options: ['28,3 g', '31,1 g', '37,5 g'], answer: 1, explain: '1 troy ounce ≈ 31,1 g. 1 lượng (cây) vàng Việt Nam là 37,5 g.' },
+      { q: '1 lot XAUUSD tiêu chuẩn là bao nhiêu ounce?', options: ['1 oz', '100 oz', '1.000 oz'], answer: 1, explain: '1 lot = 100 oz, 0,1 lot = 10 oz, 0,01 lot = 1 oz.' },
+      { q: 'Lệnh Mua (Buy) có lãi khi nào?', options: ['Giá tăng', 'Giá giảm', 'Giá đứng yên'], answer: 0, explain: 'Mua thấp bán cao: lệnh Mua lãi khi giá tăng sau khi vào lệnh.' },
+      { q: 'Lệnh Bán (Sell) trong forex nghĩa là?', options: ['Phải có vàng mới bán được', 'Kiếm lời khi giá giảm', 'Đóng tài khoản'], answer: 1, explain: 'Bán khống: vào lệnh Bán, giá giảm thì có lãi, không cần sở hữu vàng.' },
+      { q: 'Thị trường vàng giao ngay quốc tế mở cửa thế nào?', options: ['24 giờ/ngày, 5 ngày/tuần', 'Chỉ giờ hành chính VN', '7 ngày/tuần'], answer: 0, explain: 'Gần như liên tục từ sáng thứ Hai đến rạng sáng thứ Bảy giờ VN, nghỉ cuối tuần.' },
+      { q: 'Vì sao giá vàng thường biến động ngược chiều đồng USD?', options: ['Vàng được định giá bằng USD', 'Do sàn quy định', 'Không có liên hệ gì'], answer: 0, explain: 'USD mạnh lên thì cần ít USD hơn để mua 1 oz, giá vàng thường giảm (không phải lúc nào cũng vậy).' },
+      { q: 'Sàn giao dịch (broker) kiếm tiền chủ yếu từ đâu?', options: ['Spread và phí', 'Lãi của trader', 'Bán vàng vật chất'], answer: 0, explain: 'Spread, phí hoa hồng, phí qua đêm. Hãy chọn sàn được cấp phép, minh bạch.' },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Pip & lot',
+    title: 'Ếch đếm pip',
+    icon: 'calculator',
+    drills: ['profit', 'pipValue', 'pipsBetween', 'spreadCost'],
+    questions: [
+      { q: 'Với vàng, trader Việt thường gọi 1 pip là bao nhiêu?', options: ['0,01 USD', '0,1 USD', '1 USD'], answer: 1, explain: 'Quy ước phổ biến: 1 pip = 0,1 USD; giá đi 1 USD = 10 pip.' },
+      { q: 'Giá vàng từ 2650,0 lên 2652,5 là bao nhiêu pip?', options: ['2,5 pip', '25 pip', '250 pip'], answer: 1, explain: '2,5 USD ÷ 0,1 = 25 pip.' },
+      { q: '1 pip vàng đáng giá bao nhiêu với 1 lot?', options: ['1 USD', '10 USD', '100 USD'], answer: 1, explain: '100 oz × 0,1 USD = 10 USD mỗi pip.' },
+      { q: 'Spread là gì?', options: ['Chênh lệch giá Mua và giá Bán', 'Phí rút tiền', 'Đòn bẩy'], answer: 0, explain: 'Spread = Ask − Bid. Mỗi lệnh mở ra đã âm một khoản spread.' },
+      { q: 'Lệnh Mua đóng ở giá nào?', options: ['Ask', 'Bid', 'Giá trung bình'], answer: 1, explain: 'Mua khớp ở Ask, đóng (bán ra) ở Bid. Lệnh Bán thì ngược lại.' },
+      { q: 'Swap (phí qua đêm) phát sinh khi nào?', options: ['Giữ lệnh qua thời điểm chuyển ngày của sàn', 'Mỗi lần mở lệnh', 'Khi nạp tiền'], answer: 0, explain: 'Giữ lệnh qua giờ chốt ngày (thường khoảng 4–5h sáng VN) sẽ bị tính/nhận swap.' },
+      { q: '0,05 lot vàng tương đương bao nhiêu ounce?', options: ['0,5 oz', '5 oz', '50 oz'], answer: 1, explain: '0,05 × 100 = 5 oz.' },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Quản lý vốn',
+    title: 'Ếch giữ ví',
+    icon: 'wallet',
+    drills: ['riskAmount', 'lotSize', 'lossStreak', 'recovery'],
+    questions: [
+      { q: 'Quy tắc 1% nghĩa là?', options: ['Mỗi lệnh mất tối đa ~1% vốn nếu chạm SL', 'Mỗi ngày lãi 1%', 'Dùng 1% đòn bẩy'], answer: 0, explain: 'Giới hạn rủi ro mỗi lệnh để sống sót qua chuỗi thua.' },
+      { q: 'Tính khối lượng lot đúng cách là?', options: ['Từ số tiền rủi ro và khoảng cách SL', 'Theo cảm giác', 'Luôn 1 lot'], answer: 0, explain: 'Lot = Tiền rủi ro ÷ (số pip SL × giá trị pip/lot).' },
+      { q: 'Sụt 50% vốn thì cần lãi bao nhiêu % để về lại vốn cũ?', options: ['50%', '75%', '100%'], answer: 2, explain: 'Còn 50, cần thêm 50 = lãi 100% trên số còn lại.' },
+      { q: 'Vì sao không nên "all-in" một lệnh?', options: ['Một lần sai có thể mất gần hết vốn', 'Sàn cấm', 'Vì phí cao hơn'], answer: 0, explain: 'Chuỗi thua luôn tới; dồn vốn một lệnh là đánh cược sống còn.' },
+      { q: 'Giới hạn lỗ ngày (daily loss limit) dùng để?', options: ['Dừng giao dịch khi đã lỗ đủ mức đặt trước', 'Tăng lot', 'Tính swap'], answer: 0, explain: 'Ví dụ lỗ 3% trong ngày thì nghỉ, tránh trạng thái cay cú.' },
+      { q: 'Tăng gấp đôi lot sau mỗi lệnh thua (martingale) có rủi ro gì?', options: ['Chuỗi thua dài có thể cháy tài khoản', 'Không rủi ro', 'Chắc chắn gỡ lại'], answer: 0, explain: 'Khối lượng tăng theo cấp số nhân, chỉ cần 6–8 lệnh thua liên tiếp là cạn vốn.' },
+    ],
+  },
+  {
+    id: 4,
+    name: 'SL, TP & R:R',
+    title: 'Ếch đặt bẫy',
+    icon: 'shield-checkmark',
+    drills: ['rr', 'breakeven', 'lotSize', 'atrStop'],
+    questions: [
+      { q: 'Stop loss nên đặt ở đâu?', options: ['Nơi ý tưởng vào lệnh bị sai (sau đỉnh/đáy gần)', 'Thật sát để lỗ ít', 'Không cần đặt'], answer: 0, explain: 'SL theo cấu trúc giá; quá sát dễ bị quét bởi nhiễu và spread.' },
+      { q: 'R:R 1:3 nghĩa là?', options: ['Rủi ro 1 phần, mục tiêu lãi 3 phần', 'Thắng 3 lần mới thua 1', 'Đòn bẩy 1:3'], answer: 0, explain: 'R là số tiền rủi ro; mục tiêu gấp 3 lần.' },
+      { q: 'Dời SL xa hơn khi giá đi ngược sẽ?', options: ['Làm khoản lỗ lớn hơn kế hoạch', 'Giảm rủi ro', 'Tăng R:R'], answer: 0, explain: 'Chỉ dời SL theo hướng giảm rủi ro (về hoà vốn, trailing), không nới ra.' },
+      { q: 'Trailing stop là gì?', options: ['SL tự dời theo giá khi lệnh có lãi', 'SL cố định', 'Lệnh chờ'], answer: 0, explain: 'Giúp khoá lãi dần khi xu hướng tiếp diễn.' },
+      { q: 'Dời SL về hoà vốn (breakeven) nên làm khi?', options: ['Lệnh đã lãi đủ xa, ví dụ ≥1R', 'Ngay khi vào lệnh', 'Khi đang lỗ'], answer: 0, explain: 'Dời quá sớm dễ bị quét trước khi giá chạy.' },
+      { q: 'Trượt giá (slippage) qua SL hay xảy ra khi?', options: ['Ra tin mạnh hoặc giá mở cách quãng (gap)', 'Giữa phiên yên tĩnh', 'Không bao giờ'], answer: 0, explain: 'Thanh khoản mỏng làm lệnh khớp ở giá xấu hơn SL.' },
+    ],
+  },
+  {
+    id: 5,
+    name: 'Phiên giao dịch',
+    title: 'Ếch canh giờ',
+    icon: 'time',
+    drills: ['session', 'session', 'pipsBetween'],
+    questions: [
+      { q: 'Phiên nào vàng thường biến động mạnh nhất?', options: ['Giao phiên London – New York', 'Giữa phiên Á', 'Cuối tuần'], answer: 0, explain: 'Hai thị trường lớn cùng mở, thanh khoản và biến động cao.' },
+      { q: 'Việt Nam có đổi giờ mùa hè không?', options: ['Không, luôn UTC+7', 'Có', 'Tuỳ năm'], answer: 0, explain: 'Giờ VN cố định; London và New York đổi giờ nên giờ mở phiên theo giờ VN thay đổi.' },
+      { q: 'Mỹ dùng giờ mùa hè (EDT) khoảng thời gian nào?', options: ['Từ tháng 3 đến đầu tháng 11', 'Tháng 6 đến tháng 8', 'Cả năm'], answer: 0, explain: 'Chủ nhật thứ hai tháng 3 đến Chủ nhật đầu tiên tháng 11.' },
+      { q: 'Lúc chuyển ngày của sàn (khoảng 4–5h sáng VN) thường có gì?', options: ['Spread giãn rộng', 'Spread bằng 0', 'Sàn đóng cửa 3 tiếng'], answer: 0, explain: 'Thanh khoản thấp; tránh để SL quá sát lúc này.' },
+      { q: 'Phiên Á (Tokyo) với vàng thường?', options: ['Biên độ nhỏ hơn', 'Biến động mạnh nhất ngày', 'Không giao dịch'], answer: 0, explain: 'Thường đi ngang tích luỹ, hay tạo vùng cho phiên Âu phá vỡ.' },
+    ],
+  },
+  {
+    id: 6,
+    name: 'Tin kinh tế',
+    title: 'Ếch nghe sấm',
+    icon: 'flash',
+    drills: ['newsTime', 'newsTime', 'spreadCost'],
+    questions: [
+      { q: 'NFP là tin gì?', options: ['Bảng lương phi nông nghiệp Mỹ', 'Lạm phát Mỹ', 'Lãi suất Fed'], answer: 0, explain: 'Non-Farm Payrolls, thường ra thứ Sáu đầu tháng.' },
+      { q: 'CPI đo lường điều gì?', options: ['Lạm phát giá tiêu dùng', 'Số việc làm', 'Sản lượng công nghiệp'], answer: 0, explain: 'CPI cao hơn dự báo thường làm USD mạnh, gây áp lực lên vàng.' },
+      { q: 'FOMC công bố gì?', options: ['Quyết định lãi suất của Fed', 'Dữ liệu GDP', 'Giá dầu'], answer: 0, explain: 'Kèm họp báo của Chủ tịch Fed; vàng có thể giật mạnh hai chiều.' },
+      { q: 'Lãi suất Mỹ tăng thường tác động lên vàng thế nào?', options: ['Gây áp lực giảm', 'Luôn làm vàng tăng', 'Không ảnh hưởng'], answer: 0, explain: 'Vàng không trả lãi; lãi suất thực cao làm giữ vàng kém hấp dẫn (xu hướng chung).' },
+      { q: 'Trước tin đỏ, người mới nên?', options: ['Giảm lot hoặc đứng ngoài', 'Vào lot lớn đón tin', 'Bỏ stop loss'], answer: 0, explain: 'Spread giãn, trượt giá, giá quét hai chiều.' },
+      { q: 'Số liệu "Actual" tốt hơn "Forecast" nhiều thì?', options: ['Thường gây biến động mạnh theo hướng bất ngờ', 'Giá đứng yên', 'Sàn huỷ lệnh'], answer: 0, explain: 'Thị trường phản ứng với chênh lệch so với kỳ vọng, không phải con số tuyệt đối.' },
+    ],
+  },
+  {
+    id: 7,
+    name: 'Đọc biểu đồ',
+    title: 'Ếch soi nến',
+    icon: 'stats-chart',
+    drills: ['candle', 'candle', 'trend'],
+    questions: [
+      { q: 'Nến tăng (xanh) cho biết?', options: ['Giá đóng cửa cao hơn giá mở cửa', 'Giá mở cửa cao hơn đóng cửa', 'Khối lượng lớn'], answer: 0, explain: 'Thân nến từ Open lên Close.' },
+      { q: 'Bóng nến (râu) trên dài thể hiện?', options: ['Giá từng lên cao nhưng bị đẩy xuống', 'Lực mua áp đảo đến cuối', 'Không ý nghĩa'], answer: 0, explain: 'Bên bán phản công từ vùng giá cao.' },
+      { q: 'Xu hướng tăng được xác định bởi?', options: ['Đỉnh sau cao hơn đỉnh trước, đáy sau cao hơn đáy trước', 'Một nến xanh dài', 'Giá trên 2000'], answer: 0, explain: 'Cấu trúc đỉnh – đáy cao dần (higher highs, higher lows).' },
+      { q: 'Vùng hỗ trợ là?', options: ['Vùng giá từng chặn đà giảm', 'Vùng giá từng chặn đà tăng', 'Giá mở cửa ngày'], answer: 0, explain: 'Nơi lực mua từng xuất hiện; phá vỡ có thể đảo vai thành kháng cự.' },
+      { q: 'Nến Doji cho biết?', options: ['Lưỡng lự, giá đóng ≈ giá mở', 'Chắc chắn đảo chiều', 'Xu hướng rất mạnh'], answer: 0, explain: 'Cần xác nhận thêm; một mình Doji không phải tín hiệu.' },
+      { q: 'Khung thời gian lớn (H4, D1) so với khung nhỏ (M5)?', options: ['Cho bức tranh xu hướng đáng tin hơn', 'Luôn kém chính xác', 'Không liên quan'], answer: 0, explain: 'Thường xác định xu hướng ở khung lớn, tìm điểm vào ở khung nhỏ.' },
+    ],
+  },
+  {
+    id: 8,
+    name: 'Chỉ báo',
+    title: 'Ếch dùng kính',
+    icon: 'analytics',
+    drills: ['atrStop', 'rsi', 'ema'],
+    questions: [
+      { q: 'RSI trên 70 thường được hiểu là?', options: ['Vùng quá mua', 'Vùng quá bán', 'Tín hiệu mua chắc chắn'], answer: 0, explain: 'Trong xu hướng mạnh RSI có thể ở trên 70 rất lâu; không tự động là tín hiệu bán.' },
+      { q: 'ATR đo lường điều gì?', options: ['Biên độ dao động trung bình', 'Xu hướng tăng/giảm', 'Khối lượng'], answer: 0, explain: 'Hay dùng để đặt SL theo biến động, ví dụ 1,5 × ATR.' },
+      { q: 'Giá nằm trên EMA200 thường gợi ý?', options: ['Ưu tiên xu hướng tăng', 'Ưu tiên xu hướng giảm', 'Thị trường đóng cửa'], answer: 0, explain: 'Bộ lọc xu hướng dài hạn phổ biến.' },
+      { q: 'MACD cắt lên đường tín hiệu thường được xem là?', options: ['Động lượng tăng', 'Động lượng giảm', 'Hết phiên'], answer: 0, explain: 'Chỉ báo trễ; nên kết hợp cấu trúc giá và quản lý rủi ro.' },
+      { q: 'Dải Bollinger co hẹp (squeeze) thường báo hiệu?', options: ['Biến động sắp tăng mạnh', 'Giá sẽ đứng yên mãi', 'Xu hướng kết thúc chắc chắn'], answer: 0, explain: 'Sau giai đoạn nén thường là pha bung, nhưng không biết trước hướng.' },
+      { q: 'Dùng quá nhiều chỉ báo cùng lúc dễ dẫn đến?', options: ['Tín hiệu mâu thuẫn, "tê liệt phân tích"', 'Thắng 100%', 'Sàn khoá tài khoản'], answer: 0, explain: 'Ít mà hiểu rõ tốt hơn nhiều mà rối.' },
+    ],
+  },
+  {
+    id: 9,
+    name: 'Tâm lý',
+    title: 'Ếch thiền',
+    icon: 'leaf',
+    drills: ['lossStreak', 'expectancy', 'recovery'],
+    questions: [
+      { q: 'FOMO là?', options: ['Sợ lỡ cơ hội nên vào lệnh vội', 'Một chỉ báo', 'Loại lệnh chờ'], answer: 0, explain: 'Như ếch nhảy khi mồi chưa tới tầm: thường hụt.' },
+      { q: 'Revenge trading (gỡ lệnh) là?', options: ['Vào lệnh lớn hơn ngay sau thua để gỡ', 'Giao dịch theo tin', 'Dời SL về hoà vốn'], answer: 0, explain: 'Hay biến một lệnh thua nhỏ thành ngày thua lớn.' },
+      { q: 'Lệnh thua nhưng đúng kế hoạch là?', options: ['Lệnh chấp nhận được', 'Lệnh tệ', 'Lỗi của sàn'], answer: 0, explain: 'Kết quả từng lệnh có may rủi; kỷ luật mới lặp lại được.' },
+      { q: 'Sau 3 lệnh thua liên tiếp, việc nên làm là?', options: ['Nghỉ, xem lại nhật ký', 'Nhân đôi lot', 'Bỏ stop loss'], answer: 0, explain: 'Bảo vệ trạng thái tâm lý quan trọng như bảo vệ vốn.' },
+      { q: 'Thiên kiến xác nhận (confirmation bias) là?', options: ['Chỉ tìm thông tin ủng hộ lệnh mình đang giữ', 'Xác nhận lệnh với sàn', 'Đọc lịch kinh tế'], answer: 0, explain: 'Hãy tự hỏi: điều gì sẽ chứng minh mình sai?' },
+      { q: 'Nhật ký giao dịch giúp gì nhất?', options: ['Tìm lỗi lặp lại và điểm mạnh', 'Tăng đòn bẩy', 'Giảm spread'], answer: 0, explain: 'Ghi lý do vào lệnh, cảm xúc, có đúng kế hoạch không.' },
+    ],
+  },
+  {
+    id: 10,
+    name: 'Kế hoạch',
+    title: 'Ếch chúa',
+    icon: 'trophy',
+    drills: ['expectancy', 'margin', 'lotSize', 'breakeven'],
+    questions: [
+      { q: 'Kỳ vọng (expectancy) dương nghĩa là?', options: ['Trung bình mỗi lệnh có lãi trong dài hạn', 'Lệnh nào cũng thắng', 'Không bao giờ thua'], answer: 0, explain: 'E = Tỷ lệ thắng × Lãi TB − Tỷ lệ thua × Lỗ TB.' },
+      { q: 'Kế hoạch giao dịch cần có?', options: ['Điều kiện vào/ra, rủi ro, giờ giao dịch, quy tắc dừng', 'Chỉ mục tiêu lãi', 'Tên sàn'], answer: 0, explain: 'Viết ra trước, làm theo khi thị trường chạy.' },
+      { q: 'Backtest là?', options: ['Kiểm thử chiến lược trên dữ liệu quá khứ', 'Giao dịch thật', 'Nạp tiền thử'], answer: 0, explain: 'Quá khứ không đảm bảo tương lai, nhưng loại được chiến lược tệ.' },
+      { q: 'Đòn bẩy cao nguy hiểm nhất khi?', options: ['Dùng nó để mở khối lượng quá lớn', 'Tính lot theo % rủi ro', 'Có đặt SL'], answer: 0, explain: 'Rủi ro nằm ở khối lượng, không phải con số đòn bẩy.' },
+      { q: 'Margin call / stop out xảy ra khi?', options: ['Ký quỹ không đủ duy trì lệnh', 'Lệnh chạm TP', 'Rút tiền'], answer: 0, explain: 'Sàn cảnh báo rồi tự đóng lệnh lỗ khi mức ký quỹ dưới ngưỡng.' },
+      { q: 'Cam kết của FrogVu về tín hiệu là?', options: ['Không phát tín hiệu, chỉ dạy kỷ luật và kiến thức', 'Phát tín hiệu chắc thắng', 'Gồng lỗ hộ'], answer: 0, explain: 'Kiên nhẫn chờ. Nhảy đúng lúc. Tự chịu trách nhiệm quyết định của mình.' },
+    ],
+  },
+];
+
+export const TOTAL_LEVELS = CHAPTERS.length * 10;

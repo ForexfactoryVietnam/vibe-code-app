@@ -1,4 +1,4 @@
-# Plugin `frogvu-app-api.php` cho frogvu.com (bản 1.2)
+# Plugin `frogvu-app-api.php` cho frogvu.com (bản 1.3)
 
 Cầu nối giữa app FrogVu và website. Không tạo bảng mới, chỉ dùng dữ liệu bbPress và user meta có sẵn.
 
@@ -50,3 +50,10 @@ Môi trường dựng app không tải được WordPress/bbPress, nên plugin m
 - Lưu ở user meta `_frogvu_points`; `/me` trả `points`, `ref_code`, `ref_count`, `can_claim`, `rank_points`.
 - Nếu GamiPress có loại điểm slug `exp` (kế hoạch Học viện FrogVu), điểm mời bạn được cộng luôn vào GamiPress. Đổi slug bằng filter `frogvu_app_gamipress_points_type`.
 - Điểm là điểm ảo của cộng đồng, không quy đổi tiền (quan trọng với Apple/Google).
+
+## Học viện FrogVu 100 cấp (bản 1.3)
+
+- Shortcode **`[frogvu_hoc_vien]`**: chèn Học viện (bản đồ 100 lá sen, 10 chương, bài tập tính giờ, sao, XP, bảng xếp hạng) vào trang bất kỳ. Trang nháp **/hoc-vien/ (ID 310)** đã có sẵn shortcode — chỉ cần duyệt và Đăng.
+- Khách chưa đăng nhập: tiến độ lưu trên trình duyệt + nút "Đăng nhập để lưu & xếp hạng". Đã đăng nhập: tiến độ lưu ở user meta `_frogvu_academy`, dùng chung với app FrogVu.
+- REST: `GET/PUT /me/academy` (gộp lấy kết quả tốt hơn, chặn nhảy > 15 cấp mỗi lần gửi), `GET /academy/leaderboard` (top 20 theo cấp rồi số sao).
+- Mã JS của widget được sinh từ `src/academy/web.ts` bằng `npm run build:academy` và nhúng vào file PHP giữa hai dấu `FROGVU_ACADEMY_BUNDLE_START/END` — **không sửa tay đoạn đó**.

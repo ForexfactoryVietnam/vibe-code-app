@@ -35,6 +35,8 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ headerShown: false, title: 'Sảnh' }} />
         <Stack.Screen name="arena" options={{ title: 'Xếp hạng & luật chơi' }} />
+        <Stack.Screen name="academy" options={{ title: 'Học viện 100 cấp' }} />
+        <Stack.Screen name="academy-play" options={{ title: 'Học viện', gestureEnabled: false }} />
         <Stack.Screen name="learn" options={{ title: 'Bài học' }} />
         <Stack.Screen name="forum" options={{ title: 'Diễn đàn', headerRight: () => <AccountButton /> }} />
         <Stack.Screen name="calendar" options={{ title: 'Lịch tin' }} />

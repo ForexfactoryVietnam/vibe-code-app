@@ -14,10 +14,13 @@ import { loadGame, useGame } from '../src/game/store';
 import { EMPTY, Progress, dayKey, level, streak } from '../src/lib/learn';
 import { loadProgress } from '../src/lib/learnStore';
 import { useAuth } from '../src/lib/frogvu';
+import { currentLevel } from '../src/academy/engine';
+import { loadAcademy, useAcademy } from '../src/academy/store';
 import { mono, shadow } from '../src/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 const MENU: { icon: IconName; label: string; href: string }[] = [
+  { icon: 'ribbon', label: 'Học viện', href: '/academy' },
   { icon: 'school', label: 'Bài học', href: '/learn' },
   { icon: 'chatbubbles', label: 'Diễn đàn', href: '/forum' },
   { icon: 'calendar', label: 'Lịch tin', href: '/calendar' },
@@ -40,6 +43,7 @@ export default function Hub() {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const game = useGame();
+  const academy = useAcademy();
   const [learn, setLearn] = useState<Progress>(EMPTY);
   const [event, setEvent] = useState<PondEvent>({ type: 'idle', id: 0 });
   const [tip, setTip] = useState(0);
@@ -51,6 +55,7 @@ export default function Hub() {
     useCallback(() => {
       loadProgress().then(setLearn);
       loadGame();
+      loadAcademy();
       setEvent((e) => ({ type: 'celebrate', id: e.id + 1 })); // ếch chào khi quay lại sảnh
     }, []),
   );
@@ -71,6 +76,7 @@ export default function Hub() {
   const tier = tierOf(game.rankPoints);
   const pct = tier.next ? (game.rankPoints - tier.min) / (tier.next - tier.min) : 1;
   const doneToday = game.daily?.date === dayKey();
+  const academyLv = currentLevel(academy);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#BFE6D3' }}>
@@ -146,7 +152,8 @@ export default function Hub() {
           </Pressable>
         </Animated.View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Secondary icon="calendar" label={doneToday ? `Thử thách ngày ${'★'.repeat(game.daily!.stars)}` : 'Thử thách ngày'} onPress={() => router.push({ pathname: '/match', params: { mode: 'daily' } })} />
+          <Secondary icon="calendar" label={doneToday ? `Thử thách ${'★'.repeat(game.daily!.stars)}` : 'Thử thách'} onPress={() => router.push({ pathname: '/match', params: { mode: 'daily' } })} />
+          <Secondary icon="ribbon" label={`Học viện Lv ${academyLv}`} onPress={() => router.push('/academy')} />
           <Secondary icon="podium" label="Xếp hạng" onPress={() => router.push('/arena')} />
         </View>
 

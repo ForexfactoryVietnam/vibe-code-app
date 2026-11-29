@@ -17,6 +17,8 @@ jobs:
       - run: npm run typecheck
       - run: npx expo lint
       - run: npm test
+      # Học viện web phải khớp mã nguồn (bundle trong plugin được commit sẵn)
+      - run: npm run build:academy && git diff --exit-code -- server/wordpress web
 
   android:
     needs: check
