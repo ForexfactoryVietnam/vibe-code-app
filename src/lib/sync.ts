@@ -52,3 +52,30 @@ export function timeAgo(iso: string, now: number = Date.now()): string {
   if (s < 7 * 86400) return `${Math.floor(s / 86400)} ngày trước`;
   return new Date(t).toLocaleDateString('vi-VN');
 }
+
+// ---- Tiến độ Đấu Trường --------------------------------------------------
+
+export type GameProgress = {
+  rankPoints: number;
+  matches: number;
+  wins: number;
+  blown: number;
+  best: number; // điểm trận cao nhất
+  daily: { date: string; score: number; stars: number } | null;
+  recent: { date: string; result: 'win' | 'lose' | 'blown'; score: number; rankDelta: number }[];
+};
+
+export const EMPTY_GAME: GameProgress = { rankPoints: 0, matches: 0, wins: 0, blown: 0, best: 0, daily: null, recent: [] };
+
+/** Bên nào đã chơi nhiều trận hơn là bản mới hơn; điểm cao nhất và thử thách ngày lấy tốt nhất. */
+export function mergeGame(a: GameProgress | null | undefined, b: GameProgress | null | undefined): GameProgress {
+  const x = { ...EMPTY_GAME, ...(a ?? {}) };
+  const y = { ...EMPTY_GAME, ...(b ?? {}) };
+  const base = x.matches >= y.matches ? x : y;
+  let daily = base.daily;
+  for (const d of [x.daily, y.daily]) {
+    if (!d) continue;
+    if (!daily || d.date > daily.date || (d.date === daily.date && d.score > daily.score)) daily = d;
+  }
+  return { ...base, best: Math.max(x.best, y.best), daily };
+}

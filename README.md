@@ -8,6 +8,8 @@
 
 | Màn hình | Nội dung | Dữ liệu |
 |---|---|---|
+| **Đấu trường** | Game chiến thuật "Đấu Trường Đầm Lầy": giao dịch vàng bằng xu ảo trên biểu đồ giả lập 40 nến, tin đỏ bất ngờ, kỹ năng Lá sen (SL về hoà vốn) và Nhảy (chốt nửa), chấm điểm lợi nhuận + kỷ luật, 6 hạng ếch, thử thách ngày, bảng xếp hạng | Máy + đồng bộ, bảng xếp hạng qua frogvu.com |
+| Mời bạn bè | Mã mời riêng, chia sẻ link; bạn mới +50 điểm, người mời +100 | frogvu.com (plugin 1.2) |
 | Trang chủ | Giá XAU/USD tự làm mới 30 giây, đồng hồ phiên theo giờ VN, bài mới từ frogvu.com, lối tắt Telegram/YouTube/TikTok/Thư viện MT4/Bot | frogvu.com + gold-api |
 | **Diễn đàn** | Diễn đàn bbPress của frogvu.com dạng native: lọc theo chuyên mục, đọc chủ đề, **trả lời kiểu chat** (tự làm mới 15 giây), đăng chủ đề mới. Bài đăng từ app hiện ngay trên web và ngược lại | frogvu.com (plugin `frogvu-app-api`) |
 | Tài khoản | Đăng nhập bằng tài khoản frogvu.com (mật khẩu, Google, X) qua trình duyệt; đồng bộ tiến độ học + nhật ký; đăng xuất; link xoá dữ liệu | frogvu.com |

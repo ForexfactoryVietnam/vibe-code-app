@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrogVu App API
  * Description: REST API cho app FrogVu (iOS/Android): diễn đàn bbPress (đọc, đăng chủ đề, trả lời), đăng nhập app bằng tài khoản frogvu.com (kể cả Google/X qua Loginizer), đồng bộ tiến độ học + nhật ký, lịch kinh tế có bộ nhớ đệm.
- * Version: 1.1
+ * Version: 1.2
  *
  * Cài đặt: chép file này vào wp-content/mu-plugins/ (cạnh frogvu-tweaks.php).
  * Namespace: /wp-json/frogvu/v1/
@@ -170,6 +170,9 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'DELETE', 'callback' => 'frogvu_app_delete_account', 'permission_callback' => $authed ),
 	) );
 	register_rest_route( $ns, '/report', array( 'methods' => 'POST', 'callback' => 'frogvu_app_report', 'permission_callback' => $authed ) );
+	register_rest_route( $ns, '/referral/claim', array( 'methods' => 'POST', 'callback' => 'frogvu_app_referral_claim', 'permission_callback' => $authed ) );
+	register_rest_route( $ns, '/game/score', array( 'methods' => 'POST', 'callback' => 'frogvu_app_game_score', 'permission_callback' => $authed ) );
+	register_rest_route( $ns, '/leaderboard', array( 'methods' => 'GET', 'callback' => 'frogvu_app_leaderboard', 'permission_callback' => $public ) );
 	register_rest_route( $ns, '/me/sync', array(
 		array( 'methods' => 'GET', 'callback' => 'frogvu_app_sync_get', 'permission_callback' => $authed ),
 		array( 'methods' => 'PUT', 'callback' => 'frogvu_app_sync_put', 'permission_callback' => $authed ),
@@ -228,6 +231,12 @@ function frogvu_app_me() {
 	$me  = frogvu_app_user( $uid );
 	$me['can_post'] = current_user_can( 'publish_topics' );
 	$me['can_reply'] = current_user_can( 'publish_replies' );
+	$me['points']    = frogvu_app_points( $uid );
+	$me['ref_code']  = frogvu_app_ref_code( $uid );
+	$me['ref_count'] = (int) get_user_meta( $uid, '_frogvu_ref_count', true );
+	$me['referred']  = (bool) get_user_meta( $uid, '_frogvu_referred_by', true );
+	$me['can_claim'] = frogvu_app_can_claim( $uid );
+	$me['rank_points'] = (int) get_user_meta( $uid, '_frogvu_rank_points', true );
 	return $me;
 }
 
@@ -246,6 +255,7 @@ function frogvu_app_sync_put( WP_REST_Request $r ) {
 	$data = array(
 		'learn'   => isset( $body['learn'] ) && is_array( $body['learn'] ) ? $body['learn'] : null,
 		'journal' => isset( $body['journal'] ) && is_array( $body['journal'] ) ? $body['journal'] : null,
+		'game'    => isset( $body['game'] ) && is_array( $body['game'] ) ? $body['game'] : null,
 		'updated' => time(),
 	);
 	if ( strlen( wp_json_encode( $data ) ) > FROGVU_APP_SYNC_MAX_BYTES ) {
@@ -616,4 +626,135 @@ function frogvu_app_delete_account( WP_REST_Request $r ) {
 	require_once ABSPATH . 'wp-admin/includes/user.php';
 	wp_delete_user( $uid ); // xoá luôn user meta: token app, dữ liệu đồng bộ
 	return array( 'ok' => true );
+}
+
+/* ---- Mời bạn bè nhận điểm ------------------------------------------------
+ * Mỗi thành viên có mã mời 6 ký tự. Bạn mới (tài khoản ≤ 7 ngày, chưa từng nhập mã)
+ * nhập mã trong app hoặc mở frogvu.com/?ref=MA rồi đăng ký: người mời +100, người được mời +50.
+ * Điểm là điểm ảo trong cộng đồng, không quy đổi tiền.
+ */
+define( 'FROGVU_REF_BONUS_INVITER', 100 );
+define( 'FROGVU_REF_BONUS_INVITEE', 50 );
+define( 'FROGVU_REF_MAX', 50 );           // tối đa số người mỗi tài khoản được thưởng
+define( 'FROGVU_REF_WINDOW_DAYS', 7 );
+
+function frogvu_app_points( $uid ) {
+	return (int) get_user_meta( $uid, '_frogvu_points', true );
+}
+
+function frogvu_app_add_points( $uid, $pts, $why ) {
+	update_user_meta( $uid, '_frogvu_points', frogvu_app_points( $uid ) + (int) $pts );
+	// Nếu GamiPress đã có loại điểm "exp" thì cộng luôn vào đó (Học viện FrogVu).
+	$type = apply_filters( 'frogvu_app_gamipress_points_type', 'exp' );
+	if ( function_exists( 'gamipress_award_points_to_user' ) && function_exists( 'gamipress_get_points_types_slugs' ) && in_array( $type, (array) gamipress_get_points_types_slugs(), true ) ) {
+		gamipress_award_points_to_user( $uid, (int) $pts, $type, array( 'reason' => $why ) );
+	}
+}
+
+function frogvu_app_ref_code( $uid ) {
+	$code = get_user_meta( $uid, '_frogvu_ref_code', true );
+	if ( $code ) { return $code; }
+	$alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+	for ( $try = 0; $try < 20; $try++ ) {
+		$code = '';
+		for ( $k = 0; $k < 6; $k++ ) { $code .= $alphabet[ random_int( 0, strlen( $alphabet ) - 1 ) ]; }
+		if ( ! frogvu_app_user_by_code( $code ) ) {
+			update_user_meta( $uid, '_frogvu_ref_code', $code );
+			return $code;
+		}
+	}
+	return '';
+}
+
+function frogvu_app_user_by_code( $code ) {
+	$code = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', (string) $code ) );
+	if ( strlen( $code ) !== 6 ) { return 0; }
+	$ids = get_users( array( 'meta_key' => '_frogvu_ref_code', 'meta_value' => $code, 'number' => 1, 'fields' => 'ID' ) );
+	return $ids ? (int) $ids[0] : 0;
+}
+
+function frogvu_app_can_claim( $uid ) {
+	if ( get_user_meta( $uid, '_frogvu_referred_by', true ) ) { return false; }
+	$u = get_userdata( $uid );
+	return $u && ( time() - strtotime( $u->user_registered . ' UTC' ) ) <= FROGVU_REF_WINDOW_DAYS * DAY_IN_SECONDS;
+}
+
+/** Trả về WP_Error hoặc mảng kết quả. */
+function frogvu_app_do_claim( $uid, $code ) {
+	if ( get_user_meta( $uid, '_frogvu_referred_by', true ) ) {
+		return new WP_Error( 'frogvu_ref_used', 'Tài khoản đã nhập mã mời trước đó.', array( 'status' => 400 ) );
+	}
+	if ( ! frogvu_app_can_claim( $uid ) ) {
+		return new WP_Error( 'frogvu_ref_late', 'Mã mời chỉ dùng cho tài khoản mới trong ' . FROGVU_REF_WINDOW_DAYS . ' ngày đầu.', array( 'status' => 400 ) );
+	}
+	$inviter = frogvu_app_user_by_code( $code );
+	if ( ! $inviter ) {
+		return new WP_Error( 'frogvu_ref_bad', 'Mã mời không đúng.', array( 'status' => 404 ) );
+	}
+	if ( $inviter === (int) $uid ) {
+		return new WP_Error( 'frogvu_ref_self', 'Không dùng được mã của chính bạn.', array( 'status' => 400 ) );
+	}
+	update_user_meta( $uid, '_frogvu_referred_by', $inviter );
+	frogvu_app_add_points( $uid, FROGVU_REF_BONUS_INVITEE, 'Nhập mã mời' );
+	$count = (int) get_user_meta( $inviter, '_frogvu_ref_count', true ) + 1;
+	update_user_meta( $inviter, '_frogvu_ref_count', $count );
+	if ( $count <= FROGVU_REF_MAX ) {
+		frogvu_app_add_points( $inviter, FROGVU_REF_BONUS_INVITER, 'Mời bạn tham gia' );
+	}
+	return array( 'ok' => true, 'points' => frogvu_app_points( $uid ), 'bonus' => FROGVU_REF_BONUS_INVITEE );
+}
+
+function frogvu_app_referral_claim( WP_REST_Request $r ) {
+	return frogvu_app_do_claim( get_current_user_id(), (string) $r->get_param( 'code' ) );
+}
+
+// Link mời trên web: frogvu.com/?ref=MA -> nhớ 30 ngày, tự áp dụng khi đăng ký.
+add_action( 'init', function () {
+	if ( empty( $_GET['ref'] ) ) { return; }
+	$code = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', wp_unslash( $_GET['ref'] ) ) );
+	if ( strlen( $code ) === 6 && ! headers_sent() ) {
+		setcookie( 'frogvu_ref', $code, time() + 30 * DAY_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true );
+	}
+} );
+add_action( 'user_register', function ( $uid ) {
+	if ( empty( $_COOKIE['frogvu_ref'] ) ) { return; }
+	frogvu_app_do_claim( $uid, wp_unslash( $_COOKIE['frogvu_ref'] ) );
+}, 20 );
+
+/* ---- Đấu Trường Đầm Lầy: điểm hạng + bảng xếp hạng ---------------------- */
+
+function frogvu_app_game_score( WP_REST_Request $r ) {
+	$uid  = get_current_user_id();
+	$old  = (int) get_user_meta( $uid, '_frogvu_rank_points', true );
+	$new  = max( 0, (int) $r->get_param( 'rank_points' ) );
+	$last = (int) get_user_meta( $uid, '_frogvu_rank_updated', true );
+	if ( time() - $last < 20 ) {
+		return new WP_Error( 'frogvu_slow_down', 'Gửi điểm quá nhanh.', array( 'status' => 429 ) );
+	}
+	// Chặn nhảy điểm bất thường: mỗi lần gửi tăng tối đa 300 điểm hạng.
+	$new = min( $new, $old + 300 );
+	update_user_meta( $uid, '_frogvu_rank_points', $new );
+	update_user_meta( $uid, '_frogvu_rank_updated', time() );
+	delete_transient( 'frogvu_app_leaderboard' );
+	return array( 'rank_points' => $new );
+}
+
+function frogvu_app_leaderboard() {
+	$rows = get_transient( 'frogvu_app_leaderboard' );
+	if ( false === $rows ) {
+		$users = get_users( array(
+			'meta_key' => '_frogvu_rank_points',
+			'orderby'  => 'meta_value_num',
+			'order'    => 'DESC',
+			'number'   => 20,
+		) );
+		$rows = array();
+		foreach ( $users as $u ) {
+			$pts = (int) get_user_meta( $u->ID, '_frogvu_rank_points', true );
+			if ( $pts <= 0 ) { continue; }
+			$rows[] = array( 'id' => $u->ID, 'name' => $u->display_name, 'avatar' => get_avatar_url( $u->ID, array( 'size' => 64 ) ), 'rank_points' => $pts );
+		}
+		set_transient( 'frogvu_app_leaderboard', $rows, 5 * MINUTE_IN_SECONDS );
+	}
+	return $rows;
 }

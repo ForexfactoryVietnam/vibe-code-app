@@ -37,5 +37,14 @@ export function useTheme(): Theme {
   return useColorScheme() === 'dark' ? dark : light;
 }
 
-export const radius = { md: 12, lg: 18 };
+export const radius = { md: 16, lg: 22 };
+
+/** Bóng đổ mềm một mức (BRAND: shadow-lift). */
+export const shadow = {
+  shadowColor: '#0E3B2D',
+  shadowOpacity: 0.08,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 2,
+} as const;
 export const mono = { fontVariant: ['tabular-nums' as const] };

@@ -88,6 +88,7 @@ export default function Account() {
       </Card>
       <BlockedList blocked={blocked} />
       <Card>
+        <Button label={`Mời bạn bè · ${user.points ?? 0} điểm thưởng`} onPress={() => router.push('/invite')} />
         <Button label="Hồ sơ diễn đàn trên web" kind="ghost" onPress={() => Linking.openURL(user.profile)} />
         <Button label="Giới thiệu, nội quy & liên hệ" kind="ghost" onPress={() => router.push('/about')} />
         <Button label="Đăng xuất" kind="ghost" onPress={() => run(logout)} />

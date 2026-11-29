@@ -1,10 +1,10 @@
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
-import { radius, useTheme } from '../theme';
+import { radius, shadow, useTheme } from '../theme';
 
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   const t = useTheme();
-  return <View style={[s.card, { backgroundColor: t.card, borderColor: t.line }, style]}>{children}</View>;
+  return <View style={[s.card, shadow, { backgroundColor: t.card, borderColor: t.line }, style]}>{children}</View>;
 }
 
 export function H({ children }: { children: ReactNode }) {

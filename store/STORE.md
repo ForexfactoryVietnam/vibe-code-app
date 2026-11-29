@@ -1,5 +1,7 @@
 # Hồ sơ nộp App Store & Google Play — FrogVu 1.0.0
 
+> Cập nhật 29/11: thêm Đấu Trường (game) và Mời bạn bè; plugin web cần bản **1.2**.
+
 Ảnh: `store/ios/` (1320×2868, iPhone 6.9") và `store/android/` (1080×2400 + feature graphic 1024×500). Icon 1024: `store/ios/app-icon-1024.png`.
 Ảnh được dựng từ app với dữ liệu minh hoạ; khi đã có bản TestFlight/Internal testing, nên chụp lại trên máy thật bằng dữ liệu thật của diễn đàn.
 
@@ -9,7 +11,7 @@
 
 | # | Việc | Ghi chú |
 |---|---|---|
-| 1 | **Cài plugin web bản 1.1** (`server/wordpress/frogvu-app-api.php`) | Bản 1.1 thêm Báo cáo, Xoá tài khoản (bắt buộc để được duyệt). File `.php` đặt thẳng trong `wp-content/mu-plugins/` (không zip, không thư mục con). Kiểm tra: `https://frogvu.com/wp-json/frogvu/v1/forums` ra JSON. |
+| 1 | **Cài plugin web bản 1.2** (`server/wordpress/frogvu-app-api.php`) | Bản 1.1 thêm Báo cáo, Xoá tài khoản (bắt buộc để được duyệt); 1.2 thêm mời bạn, điểm thưởng, bảng xếp hạng. File `.php` đặt thẳng trong `wp-content/mu-plugins/` (không zip, không thư mục con). Kiểm tra: `https://frogvu.com/wp-json/frogvu/v1/forums` ra JSON. |
 | 2 | Tài khoản **Apple Developer** (99 USD/năm) | Nếu có pháp nhân (công ty/hộ kinh doanh) nên đăng ký dạng **Organization**: Apple 5.1.1(ix) yêu cầu app lĩnh vực tài chính do pháp nhân nộp; FrogVu là giáo dục/cộng đồng nhưng có nội dung forex nên có thể bị hỏi. |
 | 3 | Tài khoản **Google Play Console** (25 USD một lần) | Tài khoản cá nhân mới: phải **chạy thử kín ≥12 người trong 14 ngày** trước khi phát hành công khai. |
 | 4 | Tài khoản **Expo** (miễn phí) | `npm i -g eas-cli && eas login && eas init` (ghi `owner` + `projectId` vào app.json). |
@@ -63,6 +65,16 @@ DIỄN ĐÀN TRADER VÀNG
 • Trả lời kiểu chat, đăng chủ đề mới ngay trên điện thoại.
 • Dùng chung tài khoản và bài viết với frogvu.com.
 
+ĐẤU TRƯỜNG ĐẦM LẦY (GAME CHIẾN THUẬT)
+• Giao dịch vàng bằng xu ảo trên biểu đồ giả lập: chọn % rủi ro, stop loss, tỷ lệ R:R.
+• Tin đỏ bất ngờ làm giá giật, spread giãn — học cách đứng ngoài đúng lúc.
+• Kỹ năng Lá sen (dời SL về hoà vốn) và Nhảy (chốt nửa lệnh) có thời gian hồi.
+• Chấm điểm lợi nhuận và kỷ luật, leo 6 hạng từ Nòng nọc tới Ếch chúa.
+• Thử thách ngày: cả cộng đồng chơi cùng một biểu đồ, có bảng xếp hạng.
+
+MỜI BẠN BÈ
+• Mã mời riêng: bạn bè đăng ký được 50 điểm, bạn được 100 điểm (điểm ảo của cộng đồng).
+
 HỌC FOREX KIỂU GAME
 • Mỗi ngày một bài ngắn 2 phút cùng chú ếch FrogVu: pip và lot vàng, spread, quy tắc 1% vốn, stop loss, R:R, tin NFP/CPI/FOMC, đòn bẩy, tâm lý FOMO.
 • Quiz có giải thích, điểm XP, cấp độ, chuỗi ngày học, nhắc học 20:00.
@@ -84,7 +96,7 @@ LƯU Ý RỦI RO
 Giao dịch vàng và ngoại hối có đòn bẩy, có thể mất toàn bộ vốn. Nội dung trên FrogVu không phải lời khuyên đầu tư.
 ```
 
-**Xếp hạng độ tuổi (bảng câu hỏi):** Nội dung do người dùng tạo: **Có**. Trò chuyện/nhắn tin không kiểm soát: **Không** (diễn đàn công khai có kiểm duyệt). Cờ bạc: **Không**. Truy cập web không giới hạn: **Không**. Nội dung y tế, bạo lực, khiêu dâm: **Không**. Apple sẽ tự tính hạng (dự kiến 16+/18+ do nội dung người dùng + chủ đề tài chính).
+**Xếp hạng độ tuổi (bảng câu hỏi):** Nội dung do người dùng tạo: **Có**. Cờ bạc mô phỏng: **Không** (game luyện kỷ luật giao dịch bằng xu ảo, không cược, không giải thưởng). Trò chuyện/nhắn tin không kiểm soát: **Không** (diễn đàn công khai có kiểm duyệt). Cờ bạc: **Không**. Truy cập web không giới hạn: **Không**. Nội dung y tế, bạo lực, khiêu dâm: **Không**. Apple sẽ tự tính hạng (dự kiến 16+/18+ do nội dung người dùng + chủ đề tài chính).
 
 **Quyền riêng tư (App Privacy):** Không theo dõi (no tracking). Dữ liệu thu thập, đều **gắn với danh tính**, mục đích **Chức năng app**:
 - Thông tin liên hệ: Tên, Địa chỉ email (khi đăng nhập tài khoản frogvu.com).
@@ -109,6 +121,10 @@ User-generated content (guideline 1.2):
 - Reports email the moderators, who act within 24 hours; content reported by 3 users is hidden automatically.
 
 Account deletion (5.1.1(v)): Account → "Xoá tài khoản" deletes the account in-app.
+
+Game ("Đấu trường" tab): a trading-discipline simulator using virtual coins on generated charts.
+No real money, no real market data, no prizes. Points from the game and from inviting friends are
+community points with no cash value and cannot be bought or exchanged.
 
 Notifications are local reminders only (economic calendar events and a daily study reminder).
 ```
@@ -155,6 +171,7 @@ Notifications are local reminders only (economic calendar events and a daily stu
 | Apple 1.2 / Play UGC | Nội quy phải đồng ý trước khi đăng; Báo cáo; Chặn; tự ẩn khi 3 báo cáo; email cho quản trị |
 | Apple 5.1.1(v) | Xoá tài khoản ngay trong app (API `DELETE /me`) |
 | Apple 4.8 | Trên iOS chỉ hiện đăng nhập bằng tài khoản FrogVu; plugin ẩn nút Google/X khi đăng nhập từ app iOS |
+| Apple 3.2.2 / Play "Real-money gambling" | Game dùng xu ảo, không mua được, không đổi thưởng; điểm mời bạn không quy đổi tiền |
 | Apple 3.1.1 / Play Payments | Bỏ link cửa hàng bot / gói VIP trong app (không dẫn người dùng đi mua hàng số bên ngoài) |
 | Apple privacy manifest | `app.json` → `ios.privacyManifests` khai báo API dùng (UserDefaults…) và dữ liệu thu thập |
 | Quyền Android | Chỉ INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, VIBRATE; chặn camera/micro/bộ nhớ |

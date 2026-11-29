@@ -46,3 +46,15 @@ test('timeAgo', () => {
   assert.equal(timeAgo('2026-11-28T09:00:00Z', now), '3 giờ trước');
   assert.equal(timeAgo('2026-11-26T12:00:00Z', now), '2 ngày trước');
 });
+
+import { EMPTY_GAME, mergeGame } from './sync.ts';
+
+test('mergeGame keeps the side with more matches, best score and best daily', () => {
+  const a = { ...EMPTY_GAME, rankPoints: 80, matches: 5, best: 120, daily: { date: '2026-11-29', score: 40, stars: 1 } };
+  const b = { ...EMPTY_GAME, rankPoints: 60, matches: 3, best: 200, daily: { date: '2026-11-29', score: 90, stars: 2 } };
+  const m = mergeGame(a, b);
+  assert.equal(m.rankPoints, 80);
+  assert.equal(m.best, 200);
+  assert.equal(m.daily?.score, 90);
+  assert.deepEqual(mergeGame(null, undefined), EMPTY_GAME);
+});

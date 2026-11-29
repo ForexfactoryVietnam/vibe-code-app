@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { ColorValue, Text } from 'react-native';
-import { useTheme } from '../../src/theme';
+import { ColorValue, Platform, Text, View } from 'react-native';
+import { shadow, useTheme } from '../../src/theme';
 import { AccountButton } from '../../src/components/forum';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -23,14 +23,25 @@ export default function TabsLayout() {
         headerRight: () => <AccountButton />,
         tabBarActiveTintColor: t.jade,
         tabBarInactiveTintColor: t.muted,
-        tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line },
+        tabBarStyle: { backgroundColor: t.card, borderTopWidth: 0, height: Platform.OS === 'ios' ? 86 : 66, paddingTop: 6, ...shadow, shadowOffset: { width: 0, height: -4 } },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', marginBottom: Platform.OS === 'ios' ? 0 : 6 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Trang chủ', tabBarIcon: icon('home-outline'), headerShown: false }} />
-      <Tabs.Screen name="forum" options={{ title: 'Diễn đàn', tabBarIcon: icon('chatbubbles-outline') }} />
-      <Tabs.Screen name="learn" options={{ title: 'Học', tabBarIcon: icon('school-outline') }} />
-      <Tabs.Screen name="calendar" options={{ title: 'Lịch tin', tabBarIcon: icon('calendar-outline') }} />
-      <Tabs.Screen name="tools" options={{ title: 'Công cụ', tabBarIcon: icon('calculator-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Trang chủ', tabBarIcon: icon('home'), headerShown: false }} />
+      <Tabs.Screen name="forum" options={{ title: 'Diễn đàn', tabBarIcon: icon('chatbubbles') }} />
+      <Tabs.Screen
+        name="arena"
+        options={{
+          title: 'Đấu trường',
+          tabBarIcon: ({ focused }) => (
+            <View style={{ width: 54, height: 54, borderRadius: 27, marginTop: -22, backgroundColor: focused ? t.gold : t.jade, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: t.card, ...shadow }}>
+              <Ionicons name="game-controller" size={26} color={focused ? '#0F1F18' : '#FFFFFF'} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen name="learn" options={{ title: 'Học', tabBarIcon: icon('school') }} />
+      <Tabs.Screen name="calendar" options={{ title: 'Lịch tin', tabBarIcon: icon('calendar') }} />
     </Tabs>
   );
 }

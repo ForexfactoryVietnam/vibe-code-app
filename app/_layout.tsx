@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initAuth } from '../src/lib/frogvu';
 import { syncSoon } from '../src/lib/cloud';
 import { initModeration } from '../src/lib/moderation';
+import { loadGame } from '../src/game/store';
 import { ScreenError } from '../src/components/ScreenError';
 import { useTheme } from '../src/theme';
 
@@ -14,6 +15,7 @@ export default function RootLayout() {
   useEffect(() => {
     initAuth().then(syncSoon);
     initModeration();
+    loadGame();
     // Mở lại app -> kéo dữ liệu mới từ web.
     const sub = AppState.addEventListener('change', (s) => s === 'active' && syncSoon());
     return () => sub.remove();
@@ -37,6 +39,9 @@ export default function RootLayout() {
         <Stack.Screen name="journal" options={{ title: 'Nhật ký giao dịch' }} />
         <Stack.Screen name="terms" options={{ title: 'Nội quy cộng đồng' }} />
         <Stack.Screen name="about" options={{ title: 'Giới thiệu' }} />
+        <Stack.Screen name="tools" options={{ title: 'Công cụ' }} />
+        <Stack.Screen name="invite" options={{ title: 'Mời bạn bè' }} />
+        <Stack.Screen name="match" options={{ title: 'Đấu trường', gestureEnabled: false }} />
       </Stack>
     </SafeAreaProvider>
   );

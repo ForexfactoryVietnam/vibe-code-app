@@ -1,4 +1,4 @@
-# Plugin `frogvu-app-api.php` cho frogvu.com (bản 1.1)
+# Plugin `frogvu-app-api.php` cho frogvu.com (bản 1.2)
 
 Cầu nối giữa app FrogVu và website. Không tạo bảng mới, chỉ dùng dữ liệu bbPress và user meta có sẵn.
 
@@ -24,6 +24,9 @@ Gỡ: xoá file. Token app và dữ liệu đồng bộ nằm trong user meta `_
 | POST | `/topics/{id}/replies` `{content}` | ✓ | Trả lời |
 | GET | `/me` | ✓ | Thông tin tài khoản |
 | DELETE | `/me` `{confirm:"XOA"}` | ✓ | Xoá tài khoản (bài diễn đàn chuyển thành "Thành viên đã xoá"); không xoá được tài khoản quản trị |
+| POST | `/referral/claim` `{code}` | ✓ | Nhập mã mời (tài khoản ≤ 7 ngày, 1 lần): người được mời +50, người mời +100 (tối đa 50 lượt). Link `frogvu.com/?ref=MA` lưu cookie 30 ngày, tự áp dụng khi đăng ký trên web |
+| POST | `/game/score` `{rank_points}` | ✓ | Điểm hạng Đấu Trường (tối đa +300/lần, 20 giây/lần) |
+| GET | `/leaderboard` | | Top 20 điểm hạng (tên hiển thị, avatar) |
 | POST | `/report` `{id,reason}` | ✓ | Báo cáo chủ đề/trả lời: email cho admin, 3 người báo cáo thì tự ẩn chờ duyệt |
 | GET/PUT/DELETE | `/me/sync` | ✓ | Đồng bộ tiến độ học + nhật ký (riêng tư) |
 | GET | `/calendar` | | Lịch kinh tế tuần, đệm 30 phút |
@@ -41,3 +44,9 @@ Gỡ: xoá file. Token app và dữ liệu đồng bộ nằm trong user meta `_
 ## Chưa kiểm thử trên WordPress thật
 
 Môi trường dựng app không tải được WordPress/bbPress, nên plugin mới được kiểm tra cú pháp (`php -l`) và đối chiếu PKCE với app. Nên thử trên bản staging hoặc kiểm tra kỹ ngay sau khi cài: đọc diễn đàn, đăng nhập app, đăng 1 chủ đề thử rồi xoá.
+
+## Điểm thưởng
+
+- Lưu ở user meta `_frogvu_points`; `/me` trả `points`, `ref_code`, `ref_count`, `can_claim`, `rank_points`.
+- Nếu GamiPress có loại điểm slug `exp` (kế hoạch Học viện FrogVu), điểm mời bạn được cộng luôn vào GamiPress. Đổi slug bằng filter `frogvu_app_gamipress_points_type`.
+- Điểm là điểm ảo của cộng đồng, không quy đổi tiền (quan trọng với Apple/Google).

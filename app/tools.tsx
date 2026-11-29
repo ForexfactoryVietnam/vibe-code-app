@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Button, Card, Chip, Disclaimer, Field, H, Muted, Row } from '../../src/components/ui';
-import { Screen } from '../../src/components/Screen';
-import { INSTRUMENTS, lotSize, parseNum, pipValuePerLot, pipsBetween, riskReward } from '../../src/lib/calc';
-import { mono, useTheme } from '../../src/theme';
+import { Button, Card, Chip, Disclaimer, Field, H, Muted, Row } from '../src/components/ui';
+import { Screen } from '../src/components/Screen';
+import { INSTRUMENTS, lotSize, parseNum, pipValuePerLot, pipsBetween, riskReward } from '../src/lib/calc';
+import { mono, useTheme } from '../src/theme';
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   const t = useTheme();

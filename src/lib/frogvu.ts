@@ -12,7 +12,20 @@ const API = `${SITE}/wp-json/frogvu/v1`;
 const TOKEN_KEY = 'frogvu.token';
 const USER_KEY = 'frogvu.user';
 
-export type User = { id: number; name: string; avatar: string; profile: string; can_post?: boolean; can_reply?: boolean };
+export type User = {
+  id: number;
+  name: string;
+  avatar: string;
+  profile: string;
+  can_post?: boolean;
+  can_reply?: boolean;
+  points?: number;
+  ref_code?: string;
+  ref_count?: number;
+  referred?: boolean;
+  can_claim?: boolean;
+  rank_points?: number;
+};
 
 // ---- Lưu token: SecureStore (Keychain/Keystore) trên điện thoại --------------
 
@@ -173,3 +186,14 @@ export const forum = {
   reply: (topicId: number, content: string) => api<Reply>(`/topics/${topicId}/replies`, { method: 'POST', body: { content } }),
   report: (id: number, reason: string) => api<{ ok: boolean }>('/report', { method: 'POST', body: { id, reason } }),
 };
+
+// ---- Mời bạn bè & bảng xếp hạng --------------------------------------------
+
+export const inviteLink = (code: string) => `${SITE}/?ref=${encodeURIComponent(code)}`;
+
+export const referral = {
+  claim: (code: string) => api<{ ok: boolean; points: number; bonus: number }>('/referral/claim', { method: 'POST', body: { code: code.trim().toUpperCase() } }),
+};
+
+export type LeaderRow = { id: number; name: string; avatar: string; rank_points: number };
+export const leaderboard = () => api<LeaderRow[]>('/leaderboard');

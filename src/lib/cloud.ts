@@ -2,10 +2,11 @@
 import { api, currentToken } from './frogvu';
 import { loadProgress, saveProgress } from './learnStore';
 import { loadDeleted, loadTrades, saveDeleted, saveTrades } from './journal';
-import { JournalData, mergeJournal, mergeLearn } from './sync';
+import { GameProgress, JournalData, mergeGame, mergeJournal, mergeLearn } from './sync';
+import { loadGame, saveGame } from '../game/store';
 import type { Progress } from './learn';
 
-type Remote = { learn: Progress | null; journal: JournalData | null; updated: number };
+type Remote = { learn: Progress | null; journal: JournalData | null; game: GameProgress | null; updated: number };
 
 let running: Promise<number | null> | null = null;
 let lastSync = 0;
@@ -25,11 +26,14 @@ export function syncNow(): Promise<number | null> {
   if (running) return running;
   running = (async () => {
     try {
-      const [remote, learn, trades, deleted] = await Promise.all([api<Remote>('/me/sync'), loadProgress(), loadTrades(), loadDeleted()]);
+      const [remote, learn, trades, deleted, game] = await Promise.all([api<Remote>('/me/sync'), loadProgress(), loadTrades(), loadDeleted(), loadGame()]);
       const mergedLearn = mergeLearn(learn, remote?.learn);
       const mergedJournal = mergeJournal({ trades, deleted }, remote?.journal);
-      await Promise.all([saveProgress(mergedLearn), saveTrades(mergedJournal.trades), saveDeleted(mergedJournal.deleted)]);
-      await api('/me/sync', { method: 'PUT', body: { learn: mergedLearn, journal: mergedJournal } });
+      const mergedGame = mergeGame(game, remote?.game);
+      await Promise.all([saveProgress(mergedLearn), saveTrades(mergedJournal.trades), saveDeleted(mergedJournal.deleted), saveGame(mergedGame)]);
+      await api('/me/sync', { method: 'PUT', body: { learn: mergedLearn, journal: mergedJournal, game: mergedGame } });
+      // Điểm hạng công khai cho bảng xếp hạng (máy chủ giới hạn tốc độ, lỗi thì bỏ qua).
+      api('/game/score', { method: 'POST', body: { rank_points: mergedGame.rankPoints } }).catch(() => {});
       lastSync = Date.now();
       listeners.forEach((l) => l());
       return lastSync;
