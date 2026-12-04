@@ -80,7 +80,7 @@ footer a{color:var(--muted)}
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">'
 ICON = "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b37e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E\">"
 
-NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/huong-dan/", "Hướng dẫn"), ("/tao-ma-qr/", "Tạo mã QR"), ("/lien-he/", "Liên hệ")]
+NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/cong-cu-ai/", "Công cụ AI"), ("/huong-dan/", "Hướng dẫn"), ("/lien-he/", "Liên hệ")]
 
 
 def zalo_link():
@@ -99,7 +99,7 @@ def contact_buttons(extra=""):
 
 def page(path, title, desc, body, active="", ld=None, crumb=None):
     url = SITE + path
-    nav = "".join('<a href="%s"%s>%s</a>' % (h, (' class="' + " ".join(c for c in ["on" if h == active else "", "hide-m" if h in ("/tao-ma-qr/", "/lien-he/") else ""] if c) + '"') if (h == active or h in ("/tao-ma-qr/", "/lien-he/")) else "", t) for h, t in NAV)
+    nav = "".join('<a href="%s"%s>%s</a>' % (h, (' class="' + " ".join(c for c in ["on" if h == active else "", "hide-m" if h in ("/huong-dan/", "/lien-he/") else ""] if c) + '"') if (h == active or h in ("/huong-dan/", "/lien-he/")) else "", t) for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     cr = f'<nav class="crumb" aria-label="breadcrumb"><a href="/">Trang chủ</a> › {html.escape(crumb)}</nav>' if crumb else ""
     float_btn = f'<div class="float">{f"<a class=btn href={zalo_link()} rel=noopener target=_blank>Zalo</a>" if ZALO else ""}<a class="btn or" href="{MSG}" rel="noopener" target="_blank">Nhắn tư vấn</a></div>' if path == "/thiet-ke-web/" else ""
@@ -133,7 +133,7 @@ def page(path, title, desc, body, active="", ld=None, crumb=None):
 </main>
 <footer><div class="wrap">
 <p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
-<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
+<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/cong-cu-ai/">Công cụ AI</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
 <p>Giao dịch vàng cùng @tradecungfrogvu: <a href="/exness/">Mở tài khoản Exness</a> (rủi ro cao, có thể mất vốn)</p>
 <p>Theo dõi: <a href="{YT}" rel="noopener" target="_blank">YouTube</a> · <a href="{TT}" rel="noopener" target="_blank">TikTok</a> · <a href="{TG}" rel="noopener" target="_blank">Telegram</a> · <a href="{FB}" rel="noopener" target="_blank">Facebook</a></p>
 <p>© 2026 frogvu.com</p>
@@ -151,6 +151,14 @@ DEMOS = [
     ("/cokhisongcong/", "Xưởng sản xuất: Cơ khí Sông Công", "Giới thiệu năng lực, danh mục máy, ảnh xưởng, nhận báo giá."),
     ("/tra-thai-nguyen/", "Đặc sản: Chè Thái Nguyên", "Bán hàng online, hộp quà biếu, đặt hàng qua Zalo."),
     ("/mercedes/", "Tư vấn bán xe: Mercedes-Benz", "Bảng giá, giá lăn bánh, trả góp, so sánh dòng xe."),
+]
+APPS = [
+    ("/hen-ho-thai-nguyen/", "Ứng dụng hẹn hò: TN Kết Nối", "Hồ sơ, xác minh qua Zalo và selfie, điểm hẹn công khai, mã check-in."),
+    ("/thai-nguyen-ve-dem/", "Cổng thông tin địa phương: Thái Nguyên về đêm", "Tính cước Xanh SM, bản đồ quán ăn đêm, phòng trọ, đăng tin miễn phí."),
+    ("/tram-bieu-do/", "Công cụ tài chính: Trạm biểu đồ vàng", "Biểu đồ trực tiếp, tin kinh tế, máy tính lot, nhật ký giao dịch."),
+    ("/quan-net/", "Game và tích điểm: Vua Lướt Sóng Vàng", "Mini game, bảng giá vàng, tỷ giá, xổ số, tích điểm đổi quà tại quầy."),
+    ("/nghe-nhac/", "Trang giải trí: SoundVault nghe nhạc", "Kho nhạc V-Pop, EDM, bảng xếp hạng cập nhật."),
+    ("/tao-ma-qr/", "Công cụ miễn phí: Tạo mã QR", "Mã QR Website, Zalo, Wi-Fi, tải PNG, chạy ngay trên trình duyệt."),
 ]
 
 DEAL_END = "31/12/2026"
@@ -202,6 +210,7 @@ FAQ = [
 ]
 
 plans_html = "".join(f"""<div class="card{' hot' if hot else ''}"><h3>{n}</h3>""" + (f"""<div class="price"><s style="font-size:18px;color:var(--muted);font-weight:600">{p}</s> {deal}</div><p style="margin:0;font-weight:700;color:var(--accent)">Ưu đãi đặt cọc trước {DEAL_END}</p>""" if deal else f'<div class="price">{p}</div>') + f"""<p class="muted" style="margin:0">{who}</p><ul>{''.join(f'<li>{i}</li>' for i in items)}</ul><a class="btn" href="#bao-gia" data-plan="{n}">Chọn gói này</a></div>""" for n, p, deal, who, items, hot in PLANS)
+apps_html = "".join(f'<a class="card demo" href="{h}" target="_blank" rel="noopener"><b>{t}</b><span>{d}</span><br><span style="color:var(--brand-d);font-weight:600">Xem trang →</span></a>' for h, t, d in APPS)
 demos_html = "".join(f'<a class="card demo" href="{h}" target="_blank" rel="noopener"><b>{t}</b><span>{d}</span><br><span style="color:var(--brand-d);font-weight:600">Xem mẫu →</span></a>' for h, t, d in DEMOS)
 addons_html = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in ADDONS)
 BANK_ROWS = "".join(f"""<div class="card"><span class="muted">{b}</span><div style="font-size:22px;font-weight:800;letter-spacing:.5px;margin:4px 0 10px">{n}</div><button class="btn ghost" type="button" data-n="{n}" style="margin:0;padding:6px 16px" onclick="try{{navigator.clipboard.writeText(this.dataset.n)}}catch(e){{}};this.textContent='Đã chép số tài khoản'">Chép số tài khoản</button></div>""" for b, n in BANKS)
@@ -221,7 +230,11 @@ TK_BODY = f"""
 <article>
 <h2 id="mau-web" style="margin-top:0">Mẫu web theo ngành</h2>
 <p>Mỗi mẫu dưới đây là một trang đang chạy thật trên frogvu.com. Bạn bấm vào để xem trên điện thoại, chọn kiểu mình thích, Frogvu sẽ thay bằng tên, ảnh, giá và số điện thoại của bạn.</p>
+<h3>Web cho cửa hàng, doanh nghiệp</h3>
 <div class="grid">{demos_html}</div>
+<h3>Web ứng dụng, cộng đồng, công cụ</h3>
+<p>Cần hơn một trang giới thiệu? Frogvu làm được web có chức năng riêng: đăng ký thành viên, đăng tin, tính toán, game tích điểm, bản đồ. Các trang dưới đây đều đang chạy trên frogvu.com.</p>
+<div class="grid">{apps_html}</div>
 
 <h2 id="bang-gia">Bảng giá thiết kế web</h2>
 <div class="note"><b>Ưu đãi tháng 12/2026:</b> Gói Chuyên nghiệp giảm 1.010.000đ, <b>còn 7.990.000đ</b> cho khách đặt cọc trước {DEAL_END}. Đã gồm tên miền riêng, hosting năm đầu, Google Maps và 3 video AI. Sau ngày này giá trở về 9.000.000đ.</div>
@@ -405,7 +418,7 @@ EXISTING = [("/", "1.0"), ("/kien-thuc-bao-mat/", "0.8"),
             ("/tram-bieu-do/", "0.5"), ("/thai-nguyen-ve-dem/", "0.5"), ("/hen-ho-thai-nguyen/", "0.4"), ("/quan-net/", "0.4")]
 
 os.makedirs(OUT, exist_ok=True)
-for _x in ("huong_dan.py", "exness.py"):
+for _x in ("huong_dan.py", "exness.py", "cong_cu_ai.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _x), encoding="utf-8").read())
 
 for path, title, desc, body, ld, crumb, _ in PAGES:
