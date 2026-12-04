@@ -10,7 +10,7 @@ TG = "https://t.me/Forexfactoryvietnam"
 YT = "https://www.youtube.com/@Frogvu"
 TT = "https://www.tiktok.com/@frogvufx"
 BANKS = [("MB Bank (Quân Đội)", "1995889999999"), ("TPBank (Tiên Phong)", "02358947501")]
-CHU_TK = ""          # tên chủ tài khoản, để trống thì nhắc khách xác nhận qua Zalo
+CHU_TK = "PHÙNG VĂN VŨ"          # tên chủ tài khoản, để trống thì nhắc khách xác nhận qua Zalo
 SITE = "https://frogvu.com"
 TODAY = "2026-12-04"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
@@ -153,30 +153,34 @@ DEMOS = [
     ("/mercedes/", "Tư vấn bán xe: Mercedes-Benz", "Bảng giá, giá lăn bánh, trả góp, so sánh dòng xe."),
 ]
 
+DEAL_END = "31/12/2026"
 PLANS = [
-    ("Gói Khởi đầu", "1.990.000đ", "Phù hợp quán ăn, tiệm nhỏ, người bán hàng online", [
+    ("Gói Cơ bản", "4.900.000đ", "", "Quán ăn, tiệm nhỏ, người bán hàng online", [
         "Trang web 1 trang (landing page) đẹp trên điện thoại",
         "Nút gọi, Zalo, Messenger, chỉ đường Google Maps",
         "Bảng giá / thực đơn / sản phẩm nổi bật",
         "Chuẩn SEO cơ bản để lên Google",
-        "Địa chỉ frogvu.com/ten-cua-ban miễn phí năm đầu",
-        "Giao trong 3 ngày",
+        "Địa chỉ frogvu.com/ten-cua-ban, hosting năm đầu",
+        "Giao trong 5 ngày",
     ], False),
-    ("Gói Cửa hàng", "3.990.000đ", "Đại lý, showroom, nhà hàng, cơ sở sản xuất", [
-        "Mọi thứ trong Gói Khởi đầu",
-        "Nhiều mục: giới thiệu, sản phẩm, bảng giá, câu hỏi thường gặp",
-        "Công cụ riêng: tính trả góp, đặt bàn, nhận báo giá",
-        "Đăng ký Google Business (Google Maps) giúp bạn",
-        "1 video AI 15–30 giây quảng cáo cửa hàng",
-        "Giao trong 5–7 ngày",
+    ("Gói Chuyên nghiệp", "9.000.000đ", "7.990.000đ", "Đại lý, showroom, nhà hàng, cơ sở sản xuất", [
+        "<b>Tên miền riêng</b> (.com hoặc .vn) và hosting năm đầu",
+        "5–7 trang: giới thiệu, sản phẩm, bảng giá, tin tức, liên hệ",
+        "Công cụ riêng: tính trả góp, đặt bàn hoặc nhận báo giá",
+        "Đăng ký và tối ưu Google Maps (Google Business)",
+        "3 video AI quảng cáo 15–30 giây",
+        "2 bài viết chuẩn SEO theo khu vực",
+        "Sửa nội dung miễn phí 3 tháng",
+        "Giao trong 7–10 ngày",
     ], True),
-    ("Gói Doanh nghiệp", "6.990.000đ", "Công ty muốn thương hiệu riêng", [
-        "Mọi thứ trong Gói Cửa hàng",
-        "Gắn tên miền riêng (.vn / .com, phí tên miền tính riêng)",
-        "5–7 trang con, 3 bài viết chuẩn SEO",
-        "3 video AI đăng TikTok / YouTube / Facebook",
-        "Hướng dẫn tự sửa nội dung",
-        "Giao trong 10–14 ngày",
+    ("Gói Doanh nghiệp", "15.900.000đ", "", "Công ty, chuỗi cửa hàng, bán hàng online", [
+        "Mọi thứ trong Gói Chuyên nghiệp",
+        "Bán hàng online: giỏ hàng, nhận đơn qua Zalo / email",
+        "10+ trang, 6 bài viết chuẩn SEO",
+        "6 video AI đăng TikTok / YouTube / Facebook",
+        "Chăm sóc, cập nhật web 6 tháng",
+        "Hướng dẫn nhân viên tự sửa nội dung",
+        "Giao trong 14–20 ngày",
     ], False),
 ]
 
@@ -190,24 +194,26 @@ ADDONS = [
 FAQ = [
     ("Tôi không rành máy tính, có làm được không?", "Được. Bạn chỉ cần gửi ảnh, bảng giá và số điện thoại qua Zalo hoặc Messenger. Frogvu làm toàn bộ, gửi link xem thử, sửa đến khi bạn ưng rồi mới đưa lên."),
     ("Thanh toán thế nào?", "Chuyển khoản MB Bank hoặc TPBank (số tài khoản ở mục Thanh toán): đặt trước 50% khi bắt đầu, 50% còn lại khi bạn đã xem và đồng ý với trang web hoàn chỉnh."),
-    ("Năm sau có mất phí duy trì không?", "Năm đầu miễn phí chỗ đặt web trên frogvu.com. Từ năm thứ hai là 600.000đ/năm cho hosting và chăm sóc cơ bản. Nếu dùng tên miền riêng thì cộng thêm phí tên miền theo nhà cung cấp."),
+    ("Năm sau có mất phí duy trì không?", "Năm đầu đã gồm trong giá gói. Từ năm thứ hai: Gói Cơ bản 600.000đ/năm; Gói Chuyên nghiệp và Doanh nghiệp 1.200.000đ/năm gồm gia hạn tên miền, hosting và sao lưu."),
+    ("Ưu đãi tháng 12 áp dụng thế nào?", f"Khách đặt cọc 50% trước {DEAL_END} được tính Gói Chuyên nghiệp 7.990.000đ thay vì 9.000.000đ. Trang web có thể làm và giao sau ngày đó, giá vẫn giữ nguyên như lúc đặt cọc."),
     ("Bao lâu thì lên Google?", "Trang được gửi cho Google ngay khi xong. Thường sau 1–4 tuần khách tìm theo tên cửa hàng sẽ thấy. Từ khóa cạnh tranh (ví dụ “giá xe VinFast”) cần thêm bài viết và thời gian."),
-    ("Có sửa được nội dung sau khi giao không?", "Có. Sửa nhỏ (giá, số điện thoại, ảnh) miễn phí trong 30 ngày đầu. Sau đó có gói chăm sóc 200.000đ/tháng hoặc báo giá theo lần."),
+    ("Có sửa được nội dung sau khi giao không?", "Có. Sửa nhỏ (giá, số điện thoại, ảnh) miễn phí 30 ngày với Gói Cơ bản, 3 tháng với Gói Chuyên nghiệp, 6 tháng với Gói Doanh nghiệp. Sau đó có gói chăm sóc 200.000đ/tháng hoặc báo giá theo lần."),
     ("Làm cho khách ngoài Thái Nguyên được không?", "Được. Mọi việc trao đổi qua Zalo, Messenger, Telegram nên ở đâu cũng làm được."),
 ]
 
-plans_html = "".join(f"""<div class="card{' hot' if hot else ''}"><h3>{n}</h3><div class="price">{p}</div><p class="muted" style="margin:0">{who}</p><ul>{''.join(f'<li>{i}</li>' for i in items)}</ul><a class="btn" href="#bao-gia" data-plan="{n}">Chọn gói này</a></div>""" for n, p, who, items, hot in PLANS)
+plans_html = "".join(f"""<div class="card{' hot' if hot else ''}"><h3>{n}</h3>""" + (f"""<div class="price"><s style="font-size:18px;color:var(--muted);font-weight:600">{p}</s> {deal}</div><p style="margin:0;font-weight:700;color:var(--accent)">Ưu đãi đặt cọc trước {DEAL_END}</p>""" if deal else f'<div class="price">{p}</div>') + f"""<p class="muted" style="margin:0">{who}</p><ul>{''.join(f'<li>{i}</li>' for i in items)}</ul><a class="btn" href="#bao-gia" data-plan="{n}">Chọn gói này</a></div>""" for n, p, deal, who, items, hot in PLANS)
 demos_html = "".join(f'<a class="card demo" href="{h}" target="_blank" rel="noopener"><b>{t}</b><span>{d}</span><br><span style="color:var(--brand-d);font-weight:600">Xem mẫu →</span></a>' for h, t, d in DEMOS)
 addons_html = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in ADDONS)
 BANK_ROWS = "".join(f"""<div class="card"><span class="muted">{b}</span><div style="font-size:22px;font-weight:800;letter-spacing:.5px;margin:4px 0 10px">{n}</div><button class="btn ghost" type="button" data-n="{n}" style="margin:0;padding:6px 16px" onclick="try{{navigator.clipboard.writeText(this.dataset.n)}}catch(e){{}};this.textContent='Đã chép số tài khoản'">Chép số tài khoản</button></div>""" for b, n in BANKS)
 CHU_NOTE = f"Chủ tài khoản: <b>{CHU_TK}</b>." if CHU_TK else f"Để an toàn, hãy nhắn Zalo {ZALO} xác nhận trước khi chuyển khoản. Chỉ chuyển vào đúng các số tài khoản trên trang này."
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
-plan_opts = "".join(f"<option>{n} ({p})</option>" for n, p, *_ in PLANS) + "<option>Chưa biết, cần tư vấn</option>"
+plan_opts = "".join(f"<option>{n} ({d or p})</option>" for n, p, d, *_ in PLANS) + "<option>Chưa biết, cần tư vấn</option>"
 
 TK_BODY = f"""
 <section class="hero">
-<h1>Thiết kế website cho cửa hàng, nhà hàng, doanh nghiệp nhỏ: từ 1.990.000đ</h1>
-<p class="lead">Có trang web đẹp trên điện thoại, khách tìm thấy trên Google, bấm một nút là gọi hoặc nhắn Zalo cho bạn. Giao trong 3 ngày, xem thử miễn phí trước khi trả đủ tiền.</p>
+<h1>Thiết kế website trọn gói cho cửa hàng, doanh nghiệp tại Thái Nguyên</h1>
+<p class="lead">Có trang web đẹp trên điện thoại, khách tìm thấy trên Google, bấm một nút là gọi hoặc nhắn Zalo cho bạn. Có tên miền riêng, Google Maps và video AI. Xem thử miễn phí trước khi trả đủ tiền.</p>
+<p><b>Gói Chuyên nghiệp 9.000.000đ, ưu đãi tháng 12 còn 7.990.000đ.</b></p>
 {contact_buttons(" or")}<a class="btn ghost" href="#mau-web">Xem mẫu đã làm</a>
 <ul class="badges"><li>📱 Đẹp trên điện thoại</li><li>🔎 Chuẩn SEO Google</li><li>🎬 Kèm video AI</li><li>💬 Nút Zalo / gọi / Messenger</li></ul>
 </section>
@@ -218,7 +224,7 @@ TK_BODY = f"""
 <div class="grid">{demos_html}</div>
 
 <h2 id="bang-gia">Bảng giá thiết kế web</h2>
-<div class="note"><b>Ưu đãi mở đầu:</b> 5 khách đầu tiên trong tháng 12/2026 được tặng thêm 1 video AI quảng cáo (trị giá 300.000đ).</div>
+<div class="note"><b>Ưu đãi tháng 12/2026:</b> Gói Chuyên nghiệp giảm 1.010.000đ, <b>còn 7.990.000đ</b> cho khách đặt cọc trước {DEAL_END}. Đã gồm tên miền riêng, hosting năm đầu, Google Maps và 3 video AI. Sau ngày này giá trở về 9.000.000đ.</div>
 <div class="grid">{plans_html}</div>
 
 <h3>Dịch vụ thêm</h3>
@@ -228,7 +234,7 @@ TK_BODY = f"""
 <ol class="steps">
 <li><b>Nhắn Zalo / Messenger</b> cho biết bạn bán gì, ở đâu, muốn khách làm gì (gọi, đặt bàn, mua hàng).</li>
 <li><b>Gửi ảnh và bảng giá.</b> Chưa có ảnh đẹp? Frogvu gợi ý cách chụp bằng điện thoại.</li>
-<li><b>Xem bản thử</b> trên điện thoại trong 1–3 ngày, sửa đến khi ưng.</li>
+<li><b>Xem bản thử</b> trên điện thoại trong 3–5 ngày, sửa đến khi ưng.</li>
 <li><b>Đưa lên mạng và gửi Google.</b> Nhận link để in lên biển hiệu, danh thiếp, đăng Facebook.</li>
 </ol>
 
@@ -280,10 +286,10 @@ TK_BODY = f"""
 
 TK_LD = [
     {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Frogvu - Thiết kế website", "url": SITE + "/thiet-ke-web/",
-     "areaServed": ["Sông Công", "Thái Nguyên", "Việt Nam"], "priceRange": "1.990.000đ - 6.990.000đ",
+     "areaServed": ["Sông Công", "Thái Nguyên", "Việt Nam"], "priceRange": "4.900.000đ - 15.900.000đ",
      "sameAs": [FB, YT, TT, TG],
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Gói thiết kế web", "itemListElement": [
-         {"@type": "Offer", "name": n, "price": p.replace(".", "").replace("đ", ""), "priceCurrency": "VND"} for n, p, *_ in PLANS]}},
+         {"@type": "Offer", "name": n, "price": (d or p).replace(".", "").replace("đ", ""), "priceCurrency": "VND"} for n, p, d, *_ in PLANS]}},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
 ]
@@ -372,8 +378,8 @@ DK_BODY = """<article>
 </article>"""
 
 PAGES = [
-    ("/thiet-ke-web/", "Thiết kế website giá rẻ Thái Nguyên, Sông Công từ 1.990.000đ | Frogvu",
-     "Làm website cho cửa hàng, nhà hàng, đại lý, xưởng sản xuất: đẹp trên điện thoại, chuẩn SEO Google, nút Zalo, kèm video AI. Giao 3 ngày, xem thử trước khi trả đủ.",
+    ("/thiet-ke-web/", "Thiết kế website trọn gói Thái Nguyên, Sông Công: tên miền, Google Maps, video AI | Frogvu",
+     "Làm website cho cửa hàng, nhà hàng, đại lý, xưởng sản xuất: đẹp trên điện thoại, chuẩn SEO Google, nút Zalo, tên miền riêng, Google Maps, video AI. Ưu đãi tháng 12: gói Chuyên nghiệp 7.990.000đ. Xem thử trước khi trả đủ.",
      TK_BODY, TK_LD, "Thiết kế web", "0.9"),
     ("/gioi-thieu/", "Giới thiệu frogvu.com | Frogvu @tradecungfrogvu",
      "frogvu.com của Frogvu (@tradecungfrogvu) ở Sông Công, Thái Nguyên: thiết kế website, video AI, kiến thức Crypto, AI và công cụ miễn phí.",
