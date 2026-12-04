@@ -77,7 +77,7 @@ footer a{color:var(--muted)}
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">'
 ICON = "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b37e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E\">"
 
-NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/kien-thuc/", "Kiến thức"), ("/cong-cu-hash/", "Công cụ"), ("/lien-he/", "Liên hệ")]
+NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/kien-thuc-bao-mat/", "Kiến thức"), ("/cong-cu-hash/", "Công cụ"), ("/lien-he/", "Liên hệ")]
 
 
 def zalo_link():
@@ -147,7 +147,6 @@ DEMOS = [
     ("/cokhisongcong/", "Xưởng sản xuất: Cơ khí Sông Công", "Giới thiệu năng lực, danh mục máy, ảnh xưởng, nhận báo giá."),
     ("/tra-thai-nguyen/", "Đặc sản: Chè Thái Nguyên", "Bán hàng online, hộp quà biếu, đặt hàng qua Zalo."),
     ("/mercedes/", "Tư vấn bán xe: Mercedes-Benz", "Bảng giá, giá lăn bánh, trả góp, so sánh dòng xe."),
-    ("/vinfast/", "Trang tin giá xe: VinFast toàn quốc", "Trang SEO kéo khách tìm kiếm giá xe hàng tháng."),
 ]
 
 PLANS = [
@@ -285,7 +284,7 @@ GT_BODY = f"""<article>
 <h2>Frogvu làm gì?</h2>
 <ul>
 <li><b>Thiết kế website</b> cho cửa hàng, nhà hàng, đại lý và xưởng sản xuất nhỏ: nhanh, rẻ, đẹp trên điện thoại. <a href="/thiet-ke-web/">Xem bảng giá và mẫu</a>.</li>
-<li><b>Viết kiến thức dễ hiểu</b> về Crypto, AI và bảo mật: <a href="/kien-thuc/">chuỗi bài Kiến thức</a>.</li>
+<li><b>Viết kiến thức dễ hiểu</b> về Crypto, AI và bảo mật: <a href="/kien-thuc-bao-mat/">chuỗi bài Kiến thức</a>.</li>
 <li><b>Công cụ miễn phí</b> chạy ngay trên trình duyệt: <a href="/cong-cu-hash/">công cụ hash SHA-256</a>, máy tính lot XAU/USD trên trang chủ, <a href="/nghe-nhac/">nghe nhạc và bảng xếp hạng</a>.</li>
 <li><b>Video AI ngắn</b> đăng trên <a href="{YT}" rel="noopener" target="_blank">YouTube</a>, <a href="{TT}" rel="noopener" target="_blank">TikTok</a> và <a href="{FB}" rel="noopener" target="_blank">Facebook</a>.</li>
 </ul>
@@ -380,11 +379,13 @@ PAGES = [
 ]
 
 # Các trang đã có trên frogvu.com, đưa vào sitemap.xml
-EXISTING = [("/", "1.0"), ("/kien-thuc/", "0.8"), ("/kien-thuc/sha-256-la-gi/", "0.7"),
-            ("/kien-thuc/may-tinh-luong-tu-pha-vi-bitcoin/", "0.7"), ("/kien-thuc/ma-hoa-khang-luong-tu-cho-website/", "0.7"),
-            ("/cong-cu-hash/", "0.7"), ("/nghe-nhac/", "0.6"), ("/vinfast-song-cong/", "0.7"), ("/vinfast/", "0.7"),
+EXISTING = [("/", "1.0"), ("/kien-thuc-bao-mat/", "0.8"),
+            ("/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html", "0.7"),
+            ("/kien-thuc-bao-mat/may-tinh-luong-tu-co-pha-duoc-vi-bitcoin.html", "0.7"),
+            ("/kien-thuc-bao-mat/ma-hoa-khang-luong-tu-cho-website.html", "0.7"),
+            ("/cong-cu-hash/", "0.7"), ("/nghe-nhac/", "0.6"), ("/vinfast-song-cong/", "0.7"),
             ("/mercedes/", "0.6"), ("/hai-san-song-cong/", "0.6"), ("/cokhisongcong/", "0.6"), ("/tra-thai-nguyen/", "0.6"),
-            ("/quan-net/", "0.4")]
+            ("/tram-bieu-do/", "0.5"), ("/thai-nguyen-ve-dem/", "0.5"), ("/hen-ho-thai-nguyen/", "0.4"), ("/quan-net/", "0.4")]
 
 for path, title, desc, body, ld, crumb, _ in PAGES:
     d = os.path.join(OUT, path.strip("/"))
