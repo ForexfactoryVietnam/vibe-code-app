@@ -62,6 +62,7 @@ summary{font-weight:700;cursor:pointer}
 form.quote{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 form.quote label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
 form.quote .full{grid-column:1/-1}
+input[type=color]{height:44px;padding:4px}
 input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:90px}
 #qout{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;display:none;font-size:14px}
@@ -77,7 +78,7 @@ footer a{color:var(--muted)}
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">'
 ICON = "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b37e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E\">"
 
-NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/kien-thuc-bao-mat/", "Kiến thức"), ("/cong-cu-hash/", "Công cụ"), ("/lien-he/", "Liên hệ")]
+NAV = [("/thiet-ke-web/", "Thiết kế web"), ("/huong-dan/", "Hướng dẫn"), ("/tao-ma-qr/", "Tạo mã QR"), ("/lien-he/", "Liên hệ")]
 
 
 def zalo_link():
@@ -96,7 +97,7 @@ def contact_buttons(extra=""):
 
 def page(path, title, desc, body, active="", ld=None, crumb=None):
     url = SITE + path
-    nav = "".join(f'<a href="{h}"{" class=on" if h == active else ""}{" class=hide-m" if h == "/cong-cu-hash/" else ""}>{t}</a>' for h, t in NAV)
+    nav = "".join('<a href="%s"%s>%s</a>' % (h, (' class="' + " ".join(c for c in ["on" if h == active else "", "hide-m" if h in ("/tao-ma-qr/", "/lien-he/") else ""] if c) + '"') if (h == active or h in ("/tao-ma-qr/", "/lien-he/")) else "", t) for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     cr = f'<nav class="crumb" aria-label="breadcrumb"><a href="/">Trang chủ</a> › {html.escape(crumb)}</nav>' if crumb else ""
     float_btn = f'<div class="float">{f"<a class=btn href={zalo_link()} rel=noopener target=_blank>Zalo</a>" if ZALO else ""}<a class="btn or" href="{MSG}" rel="noopener" target="_blank">Nhắn tư vấn</a></div>' if path == "/thiet-ke-web/" else ""
@@ -130,7 +131,7 @@ def page(path, title, desc, body, active="", ld=None, crumb=None):
 </main>
 <footer><div class="wrap">
 <p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
-<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
+<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
 <p>Theo dõi: <a href="{YT}" rel="noopener" target="_blank">YouTube</a> · <a href="{TT}" rel="noopener" target="_blank">TikTok</a> · <a href="{TG}" rel="noopener" target="_blank">Telegram</a> · <a href="{FB}" rel="noopener" target="_blank">Facebook</a></p>
 <p>© 2026 frogvu.com</p>
 </div></footer>
@@ -387,6 +388,8 @@ EXISTING = [("/", "1.0"), ("/kien-thuc-bao-mat/", "0.8"),
             ("/mercedes/", "0.6"), ("/hai-san-song-cong/", "0.6"), ("/cokhisongcong/", "0.6"), ("/tra-thai-nguyen/", "0.6"),
             ("/tram-bieu-do/", "0.5"), ("/thai-nguyen-ve-dem/", "0.5"), ("/hen-ho-thai-nguyen/", "0.4"), ("/quan-net/", "0.4")]
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "huong_dan.py"), encoding="utf-8").read())
+
 for path, title, desc, body, ld, crumb, _ in PAGES:
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
@@ -399,4 +402,6 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     for p, pr in urls:
         f.write(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n")
     f.write("</urlset>\n")
+import shutil
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "qrcode.js"), os.path.join(OUT, "tao-ma-qr", "qrcode.js"))
 print("Xong:", OUT)
