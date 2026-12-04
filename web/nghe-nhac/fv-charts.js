@@ -205,14 +205,23 @@
     st.textContent = 'Đang tải bản nghe thử từ Apple Music…';
     try { if (AC) { AC.activeSource = 'apple'; if (AC.highlightTab) AC.highlightTab('apple'); } } catch (e) {}
     silenceOthers();
-    itunes(r[0] + ' ' + r[1].replace(/"/g, ''), function (x) {
+    var term = r[0] + ' ' + r[1].replace(/"/g, '');
+    if (itCache[term]) { audio.src = itCache[term].previewUrl; audio.play().catch(function () {}); } // phát ngay trong cú bấm
+    itunes(term, function (x) {
       if (!x) { st.innerHTML = 'Không tìm thấy bản nghe thử. <a class="fvc-ext" target="_blank" rel="noopener" href="https://music.apple.com/vn/search?term=' + encodeURIComponent(r[0] + ' ' + r[1]) + '">Mở Apple Music ↗</a>'; return; }
-      audio.src = x.previewUrl; audio.play().then(function () {
+      if (audio.src !== x.previewUrl) audio.src = x.previewUrl;
+      audio.play().then(function () {
         markPlaying(row); setDeck(x.trackName, x.artistName, 'APPLE MUSIC');
         st.innerHTML = 'Đang phát 30 giây nghe thử · <a class="fvc-ext" target="_blank" rel="noopener" href="' + esc(x.trackViewUrl) + '">Nghe đầy đủ trên Apple Music ↗</a>';
       }).catch(function () { st.textContent = 'Trình duyệt chặn phát, bấm lại một lần nữa.'; });
     });
   });
+  // tải sẵn link nghe thử khi mở tab Apple để bấm là phát ngay
+  var prefetched = false;
+  function prefetch() { if (prefetched) return; prefetched = true; var i = 0;
+    (function next() { if (i >= APPLE.length) return; var r = APPLE[i++]; itunes(r[0] + ' ' + r[1].replace(/"/g, ''), function () { setTimeout(next, 150); }); })(); }
+  var apTab = document.getElementById('src-tab-apple'); if (apTab) apTab.addEventListener('click', prefetch);
+  var apPanel = document.getElementById('panel-apple'); if (apPanel) apPanel.addEventListener('pointerenter', prefetch);
   audio.addEventListener('ended', function () {
     if (!playingRow) return; var n = playingRow.nextElementSibling; if (n && n.classList.contains('fvc-row')) n.click(); else markPlaying(null);
   });
