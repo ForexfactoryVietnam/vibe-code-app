@@ -9,6 +9,8 @@ MSG = "https://m.me/JRFrogVu"
 TG = "https://t.me/Forexfactoryvietnam"
 YT = "https://www.youtube.com/@Frogvu"
 TT = "https://www.tiktok.com/@frogvufx"
+BANKS = [("MB Bank (Quân Đội)", "1995889999999"), ("TPBank (Tiên Phong)", "02358947501")]
+CHU_TK = ""          # tên chủ tài khoản, để trống thì nhắc khách xác nhận qua Zalo
 SITE = "https://frogvu.com"
 TODAY = "2026-12-04"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
@@ -132,6 +134,7 @@ def page(path, title, desc, body, active="", ld=None, crumb=None):
 <footer><div class="wrap">
 <p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
 <p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
+<p>Giao dịch vàng cùng @tradecungfrogvu: <a href="/exness/">Mở tài khoản Exness</a> (rủi ro cao, có thể mất vốn)</p>
 <p>Theo dõi: <a href="{YT}" rel="noopener" target="_blank">YouTube</a> · <a href="{TT}" rel="noopener" target="_blank">TikTok</a> · <a href="{TG}" rel="noopener" target="_blank">Telegram</a> · <a href="{FB}" rel="noopener" target="_blank">Facebook</a></p>
 <p>© 2026 frogvu.com</p>
 </div></footer>
@@ -186,7 +189,7 @@ ADDONS = [
 
 FAQ = [
     ("Tôi không rành máy tính, có làm được không?", "Được. Bạn chỉ cần gửi ảnh, bảng giá và số điện thoại qua Zalo hoặc Messenger. Frogvu làm toàn bộ, gửi link xem thử, sửa đến khi bạn ưng rồi mới đưa lên."),
-    ("Thanh toán thế nào?", "Đặt trước 50% khi bắt đầu, 50% còn lại khi bạn đã xem và đồng ý với trang web hoàn chỉnh."),
+    ("Thanh toán thế nào?", "Chuyển khoản MB Bank hoặc TPBank (số tài khoản ở mục Thanh toán): đặt trước 50% khi bắt đầu, 50% còn lại khi bạn đã xem và đồng ý với trang web hoàn chỉnh."),
     ("Năm sau có mất phí duy trì không?", "Năm đầu miễn phí chỗ đặt web trên frogvu.com. Từ năm thứ hai là 600.000đ/năm cho hosting và chăm sóc cơ bản. Nếu dùng tên miền riêng thì cộng thêm phí tên miền theo nhà cung cấp."),
     ("Bao lâu thì lên Google?", "Trang được gửi cho Google ngay khi xong. Thường sau 1–4 tuần khách tìm theo tên cửa hàng sẽ thấy. Từ khóa cạnh tranh (ví dụ “giá xe VinFast”) cần thêm bài viết và thời gian."),
     ("Có sửa được nội dung sau khi giao không?", "Có. Sửa nhỏ (giá, số điện thoại, ảnh) miễn phí trong 30 ngày đầu. Sau đó có gói chăm sóc 200.000đ/tháng hoặc báo giá theo lần."),
@@ -196,6 +199,8 @@ FAQ = [
 plans_html = "".join(f"""<div class="card{' hot' if hot else ''}"><h3>{n}</h3><div class="price">{p}</div><p class="muted" style="margin:0">{who}</p><ul>{''.join(f'<li>{i}</li>' for i in items)}</ul><a class="btn" href="#bao-gia" data-plan="{n}">Chọn gói này</a></div>""" for n, p, who, items, hot in PLANS)
 demos_html = "".join(f'<a class="card demo" href="{h}" target="_blank" rel="noopener"><b>{t}</b><span>{d}</span><br><span style="color:var(--brand-d);font-weight:600">Xem mẫu →</span></a>' for h, t, d in DEMOS)
 addons_html = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in ADDONS)
+BANK_ROWS = "".join(f"""<div class="card"><span class="muted">{b}</span><div style="font-size:22px;font-weight:800;letter-spacing:.5px;margin:4px 0 10px">{n}</div><button class="btn ghost" type="button" data-n="{n}" style="margin:0;padding:6px 16px" onclick="try{{navigator.clipboard.writeText(this.dataset.n)}}catch(e){{}};this.textContent='Đã chép số tài khoản'">Chép số tài khoản</button></div>""" for b, n in BANKS)
+CHU_NOTE = f"Chủ tài khoản: <b>{CHU_TK}</b>." if CHU_TK else f"Để an toàn, hãy nhắn Zalo {ZALO} xác nhận trước khi chuyển khoản. Chỉ chuyển vào đúng các số tài khoản trên trang này."
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 plan_opts = "".join(f"<option>{n} ({p})</option>" for n, p, *_ in PLANS) + "<option>Chưa biết, cần tư vấn</option>"
 
@@ -246,6 +251,11 @@ TK_BODY = f"""
 <div class="full"><button class="btn or" type="button" id="qbtn">Soạn tin và mở Messenger</button>{f'<button class="btn" type="button" id="qzalo">Soạn tin và mở Zalo</button>' if ZALO else ''}</div>
 <div class="full" id="qout" aria-live="polite"></div>
 </form>
+
+<h2 id="thanh-toan">Thanh toán</h2>
+<p>Chuyển khoản 50% khi bắt đầu, 50% sau khi bạn duyệt bản hoàn chỉnh. Nội dung chuyển khoản: <b>tên cửa hàng + tên gói</b>.</p>
+<div class="grid">{BANK_ROWS}</div>
+<p class="muted" style="font-size:14px">{CHU_NOTE}</p>
 
 <h2>Câu hỏi thường gặp</h2>
 {faq_html}
@@ -388,7 +398,9 @@ EXISTING = [("/", "1.0"), ("/kien-thuc-bao-mat/", "0.8"),
             ("/mercedes/", "0.6"), ("/hai-san-song-cong/", "0.6"), ("/cokhisongcong/", "0.6"), ("/tra-thai-nguyen/", "0.6"),
             ("/tram-bieu-do/", "0.5"), ("/thai-nguyen-ve-dem/", "0.5"), ("/hen-ho-thai-nguyen/", "0.4"), ("/quan-net/", "0.4")]
 
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "huong_dan.py"), encoding="utf-8").read())
+os.makedirs(OUT, exist_ok=True)
+for _x in ("huong_dan.py", "exness.py"):
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _x), encoding="utf-8").read())
 
 for path, title, desc, body, ld, crumb, _ in PAGES:
     d = os.path.join(OUT, path.strip("/"))
