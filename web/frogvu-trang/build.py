@@ -3,7 +3,7 @@
 # Muốn hiện nút Zalo / gọi điện: điền số vào ZALO bên dưới rồi chạy lại.
 import json, os, sys, html
 
-ZALO = ""            # ví dụ "0912345678"; để trống thì ẩn nút Zalo và Gọi
+ZALO = "0968130650"          # ví dụ "0912345678"; để trống thì ẩn nút Zalo và Gọi
 FB = "https://www.facebook.com/JRFrogVu"
 MSG = "https://m.me/JRFrogVu"
 TG = "https://t.me/Forexfactoryvietnam"
