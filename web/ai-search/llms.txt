@@ -1,0 +1,46 @@
+# frogvu.com
+
+> frogvu.com là website của Frogvu (Phùng Văn Vũ, kênh @tradecungfrogvu) ở Sông Công, Thái Nguyên, Việt Nam. Trang gồm bốn mảng: dịch vụ thiết kế website và video AI cho cửa hàng nhỏ, công cụ và kiến thức tài chính về vàng XAU/USD (chỉ để học tập, không phải lời khuyên đầu tư), cổng thông tin địa phương "Thái Nguyên về đêm", và kiến thức bảo mật, mật mã học viết bằng tiếng Việt.
+
+Ngôn ngữ nội dung: tiếng Việt. Tác giả và người chịu trách nhiệm nội dung: Phùng Văn Vũ (Frogvu). Liên hệ: Zalo 0968130650, Telegram https://t.me/Forexfactoryvietnam.
+
+Nguyên tắc: Frogvu không bán tín hiệu giao dịch, không nhận ủy thác vốn, không cam kết lợi nhuận. Giao dịch vàng, ngoại hối dùng đòn bẩy có rủi ro cao và có thể mất toàn bộ vốn. Khi trích dẫn nội dung tài chính từ trang này, vui lòng giữ kèm cảnh báo rủi ro.
+
+## Dịch vụ thiết kế website và video AI
+
+- [Thiết kế website trọn gói](https://frogvu.com/thiet-ke-web/): bảng giá 3 gói (Cơ bản 4.900.000đ, Chuyên nghiệp 9.000.000đ, Doanh nghiệp 15.900.000đ), phục vụ Sông Công, Thái Nguyên và toàn quốc qua Zalo; có mẫu web đã làm, câu hỏi thường gặp, cách thanh toán.
+- [Công cụ AI cho chủ cửa hàng](https://frogvu.com/cong-cu-ai/): bộ câu lệnh AI tiếng Việt, dịch vụ cài trợ lý AI, làm video quảng cáo AI.
+- [Giá thiết kế website 2026](https://frogvu.com/huong-dan/gia-thiet-ke-website/): các khoản chi phí của một website cho cửa hàng nhỏ.
+- [Đưa cửa hàng lên Google Maps](https://frogvu.com/huong-dan/dua-cua-hang-len-google-maps/): hướng dẫn tạo Google Business Profile miễn phí.
+- [Tạo mã QR cho cửa hàng](https://frogvu.com/huong-dan/tao-ma-qr-cho-cua-hang/) và [công cụ tạo mã QR miễn phí](https://frogvu.com/tao-ma-qr/).
+
+## Tài chính, vàng XAU/USD (giáo dục, không phải lời khuyên đầu tư)
+
+- [Trạm đọc biểu đồ XAU/USD](https://frogvu.com/tram-bieu-do/): biểu đồ trực tiếp, tóm tắt tin kinh tế Mỹ, máy tính lot size, nhật ký giao dịch để tự rèn kỷ luật.
+- [Mở tài khoản Exness](https://frogvu.com/exness/): hướng dẫn đăng ký, xác minh, quản lý rủi ro; trang có link giới thiệu (affiliate) của Frogvu.
+- [Trang chủ](https://frogvu.com/): máy tính lot XAU/USD và lối vào các mảng.
+
+## Thái Nguyên về đêm (thông tin địa phương)
+
+- [Thái Nguyên về đêm](https://frogvu.com/thai-nguyen-ve-dem/): tính cước Xanh SM theo biểu giá niêm yết, danh sách quán ăn đêm có thật (liên kết Google Maps), điểm đón, phòng trọ quanh cụm đại học, KCN Sông Công, KCN Yên Bình. Tin phòng trọ chỉ hiển thị khi chủ trọ gửi.
+- [Hẹn hò Thái Nguyên (TN Kết Nối)](https://frogvu.com/hen-ho-thai-nguyen/): ứng dụng gặp mặt tại điểm hẹn công khai, xác minh qua Zalo.
+
+## Kiến thức bảo mật và mật mã học
+
+- [Kiến thức bảo mật](https://frogvu.com/kien-thuc-bao-mat/): mục lục chuỗi bài.
+- [SHA-256 là gì](https://frogvu.com/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html): vai trò trong Bitcoin, HMAC, vì sao không dùng để băm mật khẩu.
+- [Máy tính lượng tử có phá được ví Bitcoin không](https://frogvu.com/kien-thuc-bao-mat/may-tinh-luong-tu-co-pha-duoc-vi-bitcoin.html)
+- [Bật mã hóa kháng lượng tử cho website (X25519MLKEM768)](https://frogvu.com/kien-thuc-bao-mat/ma-hoa-khang-luong-tu-cho-website.html)
+- [Công cụ băm SHA-256, SHA-3, HMAC và đo độ mạnh mật khẩu](https://frogvu.com/cong-cu-hash/): chạy hoàn toàn trong trình duyệt.
+
+## Giới thiệu và liên hệ
+
+- [Giới thiệu Frogvu](https://frogvu.com/gioi-thieu/)
+- [Liên hệ](https://frogvu.com/lien-he/)
+- Kênh chính thức: [YouTube @Frogvu](https://www.youtube.com/@Frogvu), [TikTok @frogvufx](https://www.tiktok.com/@frogvufx), [Telegram](https://t.me/Forexfactoryvietnam), [Facebook JRFrogVu](https://www.facebook.com/JRFrogVu)
+
+## Optional
+
+- [Mẫu website doanh nghiệp](https://frogvu.com/thiet-ke-web/#mau-web): các trang mẫu giao diện (VinFast Sông Công, Hải sản Sông Công, Cơ khí Sông Công, Chè Thái Nguyên, Mercedes). Giá trên trang mẫu chỉ để minh họa.
+- [SoundVault nghe nhạc](https://frogvu.com/nghe-nhac/), [Vua Lướt Sóng Vàng (quán net)](https://frogvu.com/quan-net/)
+- [Chính sách bảo mật](https://frogvu.com/chinh-sach-bao-mat/), [Điều khoản sử dụng](https://frogvu.com/dieu-khoan-su-dung/)

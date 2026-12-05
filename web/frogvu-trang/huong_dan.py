@@ -1,13 +1,13 @@
 # Nội dung bài Hướng dẫn và công cụ Tạo mã QR. build.py chạy file này để thêm vào PAGES.
 # Dùng các biến có sẵn trong build.py: SITE, ZALO, MSG, contact_buttons, zalo_link, PAGES.
 
-AUTHOR = {"@type": "Organization", "name": "Frogvu", "url": SITE + "/gioi-thieu/"}
+AUTHOR = {"@id": PERSON_ID}
 
 
 def article_ld(path, headline, desc):
     return [{"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc,
              "url": SITE + path, "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "vi-VN",
-             "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": SITE + path}]
+             "author": PERSON, "publisher": {"@id": ORG_ID}, "mainEntityOfPage": SITE + path}]
 
 
 def cta():
@@ -33,7 +33,7 @@ HD_LIST = [
 # ---------- Bài 1: giá thiết kế website ----------
 B1 = """<article>
 <h1>Giá thiết kế website 2026 bao nhiêu? Chi phí thật cho cửa hàng nhỏ</h1>
-<p class="muted">Cập nhật 12/2026 · Frogvu</p>
+"""+AUTHOR_HTML+answer("Một website cho cửa hàng nhỏ năm 2026 gồm ba khoản: tên miền và hosting trả hằng năm, công làm web trả một lần. Web theo mẫu thường vài triệu đồng; web trọn gói có tên miền riêng, Google Maps và nội dung quảng cáo thường khoảng 5 đến 15 triệu đồng. Luôn hỏi trước phí năm thứ hai.")+"""
 <p class="lead">Hỏi “làm web hết bao nhiêu tiền” sẽ nhận được câu trả lời từ vài trăm nghìn đến vài chục triệu. Bài này tách từng khoản chi phí ra để chủ cửa hàng, quán ăn, đại lý nhỏ biết mình cần trả cho cái gì và không bị “vẽ” thêm.</p>
 <div class="note"><b>Tóm tắt nhanh</b><ul>
 <li>Một website có 3 khoản: <b>tên miền</b> (trả hằng năm), <b>hosting</b> (chỗ đặt web, trả hằng năm) và <b>công làm web</b> (trả một lần).</li>
@@ -89,7 +89,7 @@ B1 = """<article>
 # ---------- Bài 2: Google Maps ----------
 B2 = """<article>
 <h1>Cách đưa cửa hàng lên Google Maps miễn phí (Google Business Profile)</h1>
-<p class="muted">Cập nhật 12/2026 · Frogvu</p>
+"""+AUTHOR_HTML+answer("Để cửa hàng hiện trên Google Maps, hãy tạo Hồ sơ doanh nghiệp trên Google (Google Business Profile) miễn phí bằng một tài khoản Gmail: nhập tên đúng biển hiệu, địa chỉ, số điện thoại, giờ mở cửa, rồi xác minh theo cách Google yêu cầu, thường là quay video cửa hàng. Thêm ảnh thật và trả lời đánh giá để lên hạng.")+"""
 <p class="lead">Khi khách gõ “quán hải sản gần đây” hay “sửa xe Sông Công”, Google hiện bản đồ với vài cửa hàng ở trên cùng. Muốn có mặt ở đó, bạn cần một <b>Hồ sơ doanh nghiệp trên Google</b> (Google Business Profile). Việc này miễn phí và làm trên điện thoại được.</p>
 <div class="note"><b>Cần chuẩn bị</b><ul>
 <li>Một tài khoản Gmail (nên dùng Gmail riêng cho cửa hàng).</li>
@@ -137,7 +137,7 @@ B2 = """<article>
 # ---------- Bài 3: mã QR ----------
 B3 = """<article>
 <h1>Cách tạo mã QR cho cửa hàng: Zalo, website, Wi-Fi, in lên biển hiệu</h1>
-<p class="muted">Cập nhật 12/2026 · Frogvu</p>
+"""+AUTHOR_HTML+answer("Cửa hàng có thể tạo mã QR miễn phí cho website, Zalo, Wi-Fi hoặc số điện thoại bằng công cụ trực tuyến, không cần đăng ký. Khi in, mã nên rộng ít nhất 2 đến 3 cm, màu đậm trên nền sáng, có dòng chữ hướng dẫn bên dưới, và luôn quét thử bằng vài điện thoại trước khi in nhiều.")+"""
 <p class="lead">Một mã QR in trên bàn ăn, danh thiếp hay cửa kính giúp khách lưu cửa hàng chỉ bằng một lần quét. Bài này chỉ cách chọn loại mã, tạo miễn phí và in sao cho dễ quét.</p>
 <p><a class="btn" href="/tao-ma-qr/">Mở công cụ tạo mã QR miễn phí</a></p>
 

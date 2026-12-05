@@ -12,7 +12,9 @@ EX_FAQ = [
 
 EX_BODY = f"""<article>
 <h1>Mở tài khoản Exness: hướng dẫn đăng ký, xác minh và quản lý rủi ro</h1>
-<p class="muted">Cập nhật 12/2026 · Frogvu (@tradecungfrogvu)</p>
+<p class="muted">Cập nhật 12/2026</p>
+{AUTHOR_HTML}
+{answer("Mở tài khoản Exness gồm ba bước: đăng ký bằng email và số điện thoại, xác minh danh tính bằng CCCD hoặc hộ chiếu, rồi luyện tài khoản Demo trước khi nạp tiền thật. Giao dịch vàng dùng đòn bẩy có thể mất toàn bộ vốn, nên chỉ dùng số tiền bạn chấp nhận mất, luôn đặt dừng lỗ.")}
 <div class="warn"><b>Cảnh báo rủi ro:</b> Giao dịch vàng (XAU/USD), ngoại hối và CFD dùng đòn bẩy nên <b>có thể mất toàn bộ số tiền nạp vào</b>. Phần lớn tài khoản cá nhân giao dịch CFD bị lỗ. Nội dung trang này chỉ để hướng dẫn, không phải lời khuyên đầu tư. Hãy tìm hiểu quy định pháp luật nơi bạn sống trước khi tham gia; hiện Việt Nam chưa cấp phép cho sàn ngoại hối quốc tế nhận khách cá nhân.</div>
 <p class="lead">Exness là sàn môi giới quốc tế cho phép giao dịch vàng, ngoại hối, chỉ số và crypto. Đây là sàn Frogvu dùng trong các video phân tích vàng trên kênh @tradecungfrogvu.</p>
 <p><a class="btn or" {EXA}>Mở tài khoản Exness qua link của Frogvu</a></p>
@@ -55,7 +57,10 @@ EX_BODY = f"""<article>
 </article>
 <style>.warn{{background:#fff7e8;border:1px solid #f3c46b;border-radius:12px;padding:12px 16px;margin:18px 0;color:#3d2a00}}@media (prefers-color-scheme:dark){{.warn{{background:#2a2110;border-color:#7a5d20;color:#f6e3b8}}}}</style>"""
 
-EX_LD = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+EX_LD = [{"@context": "https://schema.org", "@type": "Article", "headline": "Mở tài khoản Exness: hướng dẫn đăng ký, xác minh và quản lý rủi ro",
+          "url": SITE + "/exness/", "datePublished": "2026-12-04", "dateModified": TODAY, "inLanguage": "vi-VN",
+          "author": PERSON, "publisher": {"@id": ORG_ID}, "about": "Giao dịch vàng XAU/USD và rủi ro đòn bẩy"},
+         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in EX_FAQ]}]
 
 PAGES += [("/exness/", "Mở tài khoản Exness: đăng ký, xác minh, quản lý rủi ro | Frogvu",

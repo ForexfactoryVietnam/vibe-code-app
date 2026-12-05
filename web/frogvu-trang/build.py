@@ -12,8 +12,30 @@ TT = "https://www.tiktok.com/@frogvufx"
 BANKS = [("MB Bank (Quân Đội)", "1995889999999"), ("TPBank (Tiên Phong)", "02358947501")]
 CHU_TK = "PHÙNG VĂN VŨ"          # tên chủ tài khoản, để trống thì nhắc khách xác nhận qua Zalo
 SITE = "https://frogvu.com"
-TODAY = "2026-12-04"
+TODAY = "2026-12-05"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
+
+# Thực thể dùng chung cho JSON-LD (AI search, Google): một Organization + một Person, mọi trang trỏ về cùng @id
+ORG_ID = SITE + "/#organization"
+PERSON_ID = SITE + "/#frogvu"
+SAME_AS = [YT, TT, TG, FB]
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Frogvu", "alternateName": ["frogvu.com", "@tradecungfrogvu"],
+       "url": SITE + "/", "sameAs": SAME_AS, "founder": {"@id": PERSON_ID},
+       "areaServed": [{"@type": "City", "name": "Thái Nguyên"}, {"@type": "Country", "name": "Việt Nam"}],
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+84" + ZALO.lstrip("0"), "availableLanguage": "vi"}}
+PERSON = {"@type": "Person", "@id": PERSON_ID, "name": "Phùng Văn Vũ", "alternateName": "Frogvu",
+          "url": SITE + "/gioi-thieu/", "sameAs": SAME_AS, "worksFor": {"@id": ORG_ID},
+          "homeLocation": {"@type": "Place", "name": "Sông Công, Thái Nguyên"},
+          "knowsAbout": ["Thiết kế website", "Video AI", "Giao dịch vàng XAU/USD", "MetaTrader 4", "Bảo mật, mã hóa"]}
+SITE_LD = {"@context": "https://schema.org", "@graph": [ORG, PERSON,
+           {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "frogvu.com", "inLanguage": "vi-VN", "publisher": {"@id": ORG_ID}}]}
+AUTHOR_HTML = '<p class="muted" style="font-size:14px">Tác giả: <a href="/gioi-thieu/" rel="author">Phùng Văn Vũ (Frogvu)</a>, Sông Công, Thái Nguyên · Kênh <a href="https://www.youtube.com/@Frogvu" rel="noopener" target="_blank">YouTube @Frogvu</a></p>'
+
+
+def answer(text):
+    """Đoạn trả lời trực diện 40–60 từ đặt ngay dưới tiêu đề, để AI và người đọc lấy được câu trả lời ngay."""
+    return f'<p class="answer" style="border-left:4px solid var(--brand);padding:10px 14px;background:rgba(0,179,126,.08);border-radius:8px"><b>Trả lời nhanh:</b> {text}</p>'
+
 
 CSS = """
 :root{--bg:#f5f7fb;--card:#fff;--ink:#0e1a2b;--muted:#5a6b80;--line:#e3e9f1;--brand:#00b37e;--brand-d:#008f65;--accent:#f7931a;--note:#eefaf5;--note-b:#9fe3c8;--r:14px}
@@ -100,7 +122,7 @@ def contact_buttons(extra=""):
 def page(path, title, desc, body, active="", ld=None, crumb=None):
     url = SITE + path
     nav = "".join('<a href="%s"%s>%s</a>' % (h, (' class="' + " ".join(c for c in ["on" if h == active else "", "hide-m" if h in ("/huong-dan/", "/lien-he/") else ""] if c) + '"') if (h == active or h in ("/huong-dan/", "/lien-he/")) else "", t) for h, t in NAV)
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in [SITE_LD] + list(ld or []))
     cr = f'<nav class="crumb" aria-label="breadcrumb"><a href="/">Trang chủ</a> › {html.escape(crumb)}</nav>' if crumb else ""
     float_btn = f'<div class="float">{f"<a class=btn href={zalo_link()} rel=noopener target=_blank>Zalo</a>" if ZALO else ""}<a class="btn or" href="{MSG}" rel="noopener" target="_blank">Nhắn tư vấn</a></div>' if path == "/thiet-ke-web/" else ""
     return f"""<!doctype html>
@@ -226,6 +248,7 @@ TK_BODY = f"""
 {contact_buttons(" or")}<a class="btn ghost" href="#mau-web">Xem mẫu đã làm</a>
 <ul class="badges"><li>📱 Đẹp trên điện thoại</li><li>🔎 Chuẩn SEO Google</li><li>🎬 Kèm video AI</li><li>💬 Nút Zalo / gọi / Messenger</li></ul>
 </section>
+{answer("Frogvu ở Sông Công, Thái Nguyên nhận thiết kế website trọn gói cho cửa hàng và doanh nghiệp nhỏ trên toàn quốc với ba gói: Cơ bản 4.900.000đ (1 trang, giao 5 ngày), Chuyên nghiệp 9.000.000đ (tên miền riêng, 5–7 trang, Google Maps, 3 video AI) và Doanh nghiệp 15.900.000đ. Khách đặt cọc 50%, xem thử rồi mới trả phần còn lại.")}
 
 <article>
 <h2 id="mau-web" style="margin-top:0">Mẫu web theo ngành</h2>
@@ -298,11 +321,13 @@ TK_BODY = f"""
 """
 
 TK_LD = [
-    {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Frogvu - Thiết kế website", "url": SITE + "/thiet-ke-web/",
-     "areaServed": ["Sông Công", "Thái Nguyên", "Việt Nam"], "priceRange": "4.900.000đ - 15.900.000đ",
-     "sameAs": [FB, YT, TT, TG],
-     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Gói thiết kế web", "itemListElement": [
-         {"@type": "Offer", "name": n, "price": (d or p).replace(".", "").replace("đ", ""), "priceCurrency": "VND"} for n, p, d, *_ in PLANS]}},
+    {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/thiet-ke-web/#service", "name": "Thiết kế website trọn gói và video AI",
+     "serviceType": "Thiết kế website", "url": SITE + "/thiet-ke-web/", "provider": {"@id": ORG_ID},
+     "areaServed": [{"@type": "City", "name": "Sông Công"}, {"@type": "City", "name": "Thái Nguyên"}, {"@type": "Country", "name": "Việt Nam"}],
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Bảng giá thiết kế web", "itemListElement":
+         [{"@type": "Offer", "name": n, "price": p.replace(".", "").replace("đ", ""), "priceCurrency": "VND",
+           "description": who, "url": SITE + "/thiet-ke-web/#bang-gia"} for n, p, d, who, *_ in PLANS] +
+         [{"@type": "Offer", "name": a, "price": "".join(c for c in b.split("/")[0] if c.isdigit()), "priceCurrency": "VND"} for a, b in ADDONS]}},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
 ]
@@ -310,7 +335,7 @@ TK_LD = [
 # ---------------- Giới thiệu ----------------
 GT_BODY = f"""<article>
 <h1>Giới thiệu frogvu.com</h1>
-<p class="lead">frogvu.com là trang web của Frogvu, người làm kênh @tradecungfrogvu, ở Sông Công, Thái Nguyên.</p>
+<p class="lead">frogvu.com là trang web của Frogvu (Phùng Văn Vũ), người làm kênh @tradecungfrogvu, ở Sông Công, Thái Nguyên.</p>
 <h2>Frogvu làm gì?</h2>
 <ul>
 <li><b>Thiết kế website</b> cho cửa hàng, nhà hàng, đại lý và xưởng sản xuất nhỏ: nhanh, rẻ, đẹp trên điện thoại. <a href="/thiet-ke-web/">Xem bảng giá và mẫu</a>.</li>
@@ -396,7 +421,7 @@ PAGES = [
      TK_BODY, TK_LD, "Thiết kế web", "0.9"),
     ("/gioi-thieu/", "Giới thiệu frogvu.com | Frogvu @tradecungfrogvu",
      "frogvu.com của Frogvu (@tradecungfrogvu) ở Sông Công, Thái Nguyên: thiết kế website, video AI, kiến thức Crypto, AI và công cụ miễn phí.",
-     GT_BODY, [{"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/gioi-thieu/", "name": "Giới thiệu frogvu.com"}], "Giới thiệu", "0.5"),
+     GT_BODY, [{"@context": "https://schema.org", "@type": ["AboutPage", "ProfilePage"], "url": SITE + "/gioi-thieu/", "name": "Giới thiệu frogvu.com", "mainEntity": {"@id": PERSON_ID}, "about": {"@id": ORG_ID}}], "Giới thiệu", "0.5"),
     ("/lien-he/", "Liên hệ Frogvu: làm website, video AI, hợp tác | frogvu.com",
      "Liên hệ Frogvu qua Messenger, Telegram, YouTube, TikTok để làm website, video AI hoặc hợp tác quảng cáo.",
      LH_BODY, [{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/lien-he/", "name": "Liên hệ Frogvu"}], "Liên hệ", "0.5"),

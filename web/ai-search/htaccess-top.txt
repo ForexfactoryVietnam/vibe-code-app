@@ -1,0 +1,8 @@
+# BEGIN Frogvu canonical host (www -> non-www, 301)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.frogvu\.com$ [NC]
+RewriteRule ^(.*)$ https://frogvu.com/$1 [R=301,L]
+</IfModule>
+# END Frogvu canonical host
+
