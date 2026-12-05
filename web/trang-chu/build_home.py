@@ -9,8 +9,8 @@ TT = "https://www.tiktok.com/@frogvufx"
 TG = "https://t.me/Forexfactoryvietnam"
 FB = "https://www.facebook.com/JRFrogVu"
 GH = "https://github.com/ForexfactoryVietnam"
-X = ""        # điền link X (Twitter) của anh, ví dụ "https://x.com/tenanh"; để trống thì ẩn
-BINANCE = ""  # điền link Binance Square, ví dụ "https://www.binance.com/vi/square/profile/tenanh"; để trống thì ẩn
+X = "https://x.com/FrogvuX"        # điền link X (Twitter) của anh, ví dụ "https://x.com/tenanh"; để trống thì ẩn
+BINANCE = "https://www.binance.com/vi/square/profile/Jrfrogvutrader"  # điền link Binance Square, ví dụ "https://www.binance.com/vi/square/profile/tenanh"; để trống thì ẩn
 EXNESS = "https://one.exnessonelink.com/a/uetastql"
 
 SAME_AS = [u for u in (YT, TT, TG, FB, GH, X, BINANCE) if u]
@@ -44,7 +44,7 @@ I = {
 
 SOCIAL = [(YT, "yt", "YouTube", "@Frogvu"), (TT, "tt", "TikTok", "@frogvufx"), (TG, "tg", "Telegram", "Cộng đồng"),
           (FB, "fb", "Facebook", "JRFrogVu"), (GH, "gh", "GitHub", "ForexfactoryVietnam"),
-          (X, "x", "X", "Twitter"), (BINANCE, "bn", "Binance Square", "Bài phân tích")]
+          (X, "x", "X", "@FrogvuX"), (BINANCE, "bn", "Binance Square", "Jrfrogvutrader")]
 
 # Thẻ ghim kiểu repository: (đường dẫn, tên, mô tả, nhãn, màu nhãn)
 PINNED = [

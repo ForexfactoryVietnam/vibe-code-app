@@ -18,7 +18,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 # Thực thể dùng chung cho JSON-LD (AI search, Google): một Organization + một Person, mọi trang trỏ về cùng @id
 ORG_ID = SITE + "/#organization"
 PERSON_ID = SITE + "/#frogvu"
-SAME_AS = [YT, TT, TG, FB]
+SAME_AS = [YT, TT, TG, FB, "https://github.com/ForexfactoryVietnam", "https://x.com/FrogvuX", "https://www.binance.com/vi/square/profile/Jrfrogvutrader"]
 ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Frogvu", "alternateName": ["frogvu.com", "@tradecungfrogvu"],
        "url": SITE + "/", "sameAs": SAME_AS, "founder": {"@id": PERSON_ID},
        "areaServed": [{"@type": "City", "name": "Thái Nguyên"}, {"@type": "Country", "name": "Việt Nam"}],
@@ -157,7 +157,7 @@ def page(path, title, desc, body, active="", ld=None, crumb=None):
 <p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
 <p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/cong-cu-ai/">Công cụ AI</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
 <p>Giao dịch vàng cùng @tradecungfrogvu: <a href="/exness/">Mở tài khoản Exness</a> (rủi ro cao, có thể mất vốn)</p>
-<p>Theo dõi: <a href="{YT}" rel="noopener" target="_blank">YouTube</a> · <a href="{TT}" rel="noopener" target="_blank">TikTok</a> · <a href="{TG}" rel="noopener" target="_blank">Telegram</a> · <a href="{FB}" rel="noopener" target="_blank">Facebook</a></p>
+<p>Theo dõi: <a href="{YT}" rel="noopener" target="_blank">YouTube</a> · <a href="{TT}" rel="noopener" target="_blank">TikTok</a> · <a href="{TG}" rel="noopener" target="_blank">Telegram</a> · <a href="{FB}" rel="noopener" target="_blank">Facebook</a> · <a href="https://x.com/FrogvuX" rel="noopener" target="_blank">X</a> · <a href="https://www.binance.com/vi/square/profile/Jrfrogvutrader" rel="noopener" target="_blank">Binance Square</a></p>
 <p>© 2026 frogvu.com</p>
 </div></footer>
 {float_btn}
