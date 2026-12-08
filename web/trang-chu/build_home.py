@@ -48,12 +48,12 @@ SOCIAL = [(YT, "yt", "YouTube", "@Frogvu"), (TT, "tt", "TikTok", "@frogvufx"), (
 
 # Thẻ ghim kiểu repository: (đường dẫn, tên, mô tả, nhãn, màu nhãn)
 PINNED = [
+    ("/dien-dan/", "dien-dan", "Diễn đàn hỏi đáp: vàng XAU/USD, Bitcoin, bảo mật, làm web, AI, chuyện Thái Nguyên. Không cần đăng ký.", "Cộng đồng", "#f78166"),
     ("/thiet-ke-web/", "thiet-ke-web", "Làm website trọn gói cho cửa hàng, nhà hàng, đại lý: tên miền riêng, Google Maps, video AI. Gói từ 4.900.000đ.", "Dịch vụ", "#3fb950"),
     ("/tram-bieu-do/", "tram-bieu-do", "Biểu đồ XAU/USD trực tiếp, tóm tắt tin kinh tế Mỹ, máy tính lot, nhật ký giao dịch. Công cụ học tập.", "Tài chính", "#f0b90b"),
     ("/thai-nguyen-ve-dem/", "thai-nguyen-ve-dem", "Tính cước Xanh SM theo biểu giá niêm yết, quán ăn đêm có thật, phòng trọ quanh KCN Sông Công, Yên Bình.", "Địa phương", "#58a6ff"),
     ("/kien-thuc-bao-mat/", "kien-thuc-bao-mat", "Mật mã học bằng tiếng Việt: SHA-256 trong Bitcoin, máy tính lượng tử, mã hóa kháng lượng tử cho web.", "Kiến thức", "#a371f7"),
     ("/cong-cu-ai/", "cong-cu-ai", "Bộ câu lệnh AI tiếng Việt cho chủ cửa hàng, cài trợ lý AI, làm video quảng cáo AI.", "AI", "#db61a2"),
-    ("/tao-ma-qr/", "tao-ma-qr", "Tạo mã QR miễn phí cho website, Zalo, Wi-Fi, số điện thoại. Tải PNG để in, không cần đăng ký.", "Công cụ", "#39c5cf"),
 ]
 
 # Bài viết (kiểu dòng thời gian X / Binance Square): (ngày, đường dẫn, tiêu đề, trích)
@@ -71,6 +71,7 @@ POSTS = [
 ]
 
 CHANGELOG = [
+    ("05/12/2026", "Mở diễn đàn hỏi đáp, mục Bitcoin treasury, ủng hộ cà phê"),
     ("05/12/2026", "Trang chủ mới, dữ liệu có cấu trúc cho Google, ChatGPT, Perplexity, Copilot"),
     ("04/12/2026", "Ra mắt dịch vụ thiết kế web, 3 bài hướng dẫn, công cụ tạo mã QR"),
     ("04/12/2026", "Chuỗi 3 bài kiến thức bảo mật và công cụ băm SHA-256"),
@@ -78,7 +79,7 @@ CHANGELOG = [
 ]
 
 MORE = [("/hen-ho-thai-nguyen/", "Hẹn hò Thái Nguyên"), ("/quan-net/", "Vua Lướt Sóng Vàng"), ("/nghe-nhac/", "SoundVault nghe nhạc"),
-        ("/cong-cu-hash/", "Công cụ hash"), ("/huong-dan/", "Hướng dẫn"), ("/vinfast-song-cong/", "Mẫu: VinFast Sông Công"),
+        ("/cong-cu-hash/", "Công cụ hash"), ("/tao-ma-qr/", "Tạo mã QR"), ("/huong-dan/", "Hướng dẫn"), ("/vinfast-song-cong/", "Mẫu: VinFast Sông Công"),
         ("/hai-san-song-cong/", "Mẫu: Hải sản Sông Công"), ("/cokhisongcong/", "Mẫu: Cơ khí Sông Công"), ("/tra-thai-nguyen/", "Mẫu: Chè Thái Nguyên"),
         ("/mercedes/", "Mẫu: Mercedes-Benz")]
 
@@ -105,9 +106,9 @@ svg{width:16px;height:16px;fill:currentColor;flex:none}
 .cover{height:150px;background:radial-gradient(1200px 300px at 20% -40%,rgba(0,179,126,.45),transparent 60%),radial-gradient(800px 260px at 90% 0,rgba(240,185,11,.28),transparent 60%),linear-gradient(180deg,#0f2a22,#0d1117)}
 .layout{display:grid;grid-template-columns:300px 1fr;gap:32px;margin-top:-86px}
 .side{position:relative}
-.ava{width:172px;height:172px;border-radius:50%;border:4px solid var(--bg);background:linear-gradient(135deg,#00b37e 0%,#0a7f5c 55%,#f0b90b 130%);display:grid;place-items:center;font-size:84px;font-weight:800;color:#fff;box-shadow:0 0 0 1px var(--line)}
+.ava{width:172px;height:172px;border-radius:50%;border:4px solid var(--bg);object-fit:cover;display:block;background:#161b22;box-shadow:0 0 0 1px var(--line),0 0 0 6px rgba(240,185,11,.25)}
 .side h1{font-size:26px;line-height:1.25;margin:16px 0 0}
-.handle{color:var(--mu);font-size:19px;font-weight:400}
+.handle{color:var(--mu);font-size:15px;font-weight:500;display:inline-block;margin-top:4px}
 .verified{display:inline-flex;align-items:center;gap:4px;background:rgba(240,185,11,.12);color:var(--gold);border:1px solid rgba(240,185,11,.35);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin-top:8px}
 .bio{margin:14px 0}
 .side .acts{display:flex;gap:8px;margin:14px 0}.side .acts .btn{flex:1}
@@ -146,7 +147,7 @@ svg{width:16px;height:16px;fill:currentColor;flex:none}
 .feed{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .post{display:flex;gap:12px;padding:16px;border-bottom:1px solid var(--line2);color:var(--tx)}.post:last-child{border-bottom:0}
 .post:hover{background:#161b22;text-decoration:none}
-.post .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00b37e,#0a7f5c);display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.post .av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .post .hd{font-size:14px}.post .hd b{margin-right:4px}.post .hd span{color:var(--mu)}
 .post h3{font-size:15.5px;margin:2px 0 4px;line-height:1.4}
 .post p{margin:0;color:#c9d1d9;font-size:14px}
@@ -159,11 +160,15 @@ svg{width:16px;height:16px;fill:currentColor;flex:none}
 .log li{position:relative;padding:0 0 14px 18px;font-size:14px}.log li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--brand)}
 .log time{color:var(--mu);font-size:12.5px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--tx)}.chips a:hover{border-color:var(--mu);text-decoration:none}
+.qlist{list-style:none;margin:0 0 12px;padding:0}.qlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:14px}.qlist small{color:var(--mu);white-space:nowrap}
+.btc{background:linear-gradient(135deg,rgba(247,147,26,.10),rgba(22,27,34,1) 55%)}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat div{background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:12px}.stat small{display:block;color:var(--mu);font-size:12px}.stat b{font-size:22px;display:block;color:#f7931a}
+.donate{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:center}.donate img{width:220px;height:auto;border-radius:12px;background:#fff;padding:6px}.donate .seg{flex-wrap:wrap}.donate .seg button{flex:1 1 40%}
+@media (max-width:640px){.stat{grid-template-columns:1fr}.donate{grid-template-columns:1fr}.donate img{margin:0 auto}}
 footer{border-top:1px solid var(--line2);margin-top:48px;padding:28px 0 40px;color:var(--mu);font-size:13px}
 footer a{color:var(--mu)}footer .row{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
 .float{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:30}
 .float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0068ff;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)}.float a svg{width:28px;height:28px}
-@media (max-width:900px){.layout{grid-template-columns:1fr;gap:0;margin-top:-70px}.ava{width:120px;height:120px;font-size:58px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:0;margin-top:-70px}.ava{width:120px;height:120px}
  .main{padding-top:8px}.grid2{grid-template-columns:1fr}.top .hide-m{display:none}.side .soc{flex-direction:row;flex-wrap:wrap}.side .soc a{border:1px solid var(--line);padding:6px 10px}.side .soc small{display:none}}
 @media (max-width:640px){.pins{grid-template-columns:1fr}.price{grid-template-columns:1fr}.wrap{padding:0 14px}.cover{height:110px}.readme{padding:18px}}
 """
@@ -172,7 +177,7 @@ def soc_html():
     return "".join(f'<a href="{u}" rel="me noopener" target="_blank">{I[k]}<span>{n}</span><small>{s}</small></a>' for u, k, n, s in SOCIAL if u)
 
 pins = "".join(f'<a class="pin" href="{p}"><b><svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8Z"/></svg>{n} <span class="pub">Công khai</span></b><span class="d">{d}</span><span class="tag"><i style="background:{c}"></i>{t}</span></a>' for p, n, d, t, c in PINNED)
-posts = "".join(f'<a class="post" href="{p}"><span class="av">F</span><span><span class="hd"><b>Frogvu</b><span>@tradecungfrogvu · {dt}</span></span><h3>{html.escape(t)}</h3><p>{html.escape(x)}</p><span class="tg">{tg}</span></span></a>' for dt, p, t, x, tg in POSTS)
+posts = "".join(f'<a class="post" href="{p}"><img class="av" src="/img/frogvu-avatar.jpg" alt="" width="40" height="40" loading="lazy"><span><span class="hd"><b>FrogVu</b><span>@FrogvuX · {dt}</span></span><h3>{html.escape(t)}</h3><p>{html.escape(x)}</p><span class="tg">{tg}</span></span></a>' for dt, p, t, x, tg in POSTS)
 log = "".join(f"<li><time>{d}</time>{t}</li>" for d, t in CHANGELOG)
 more = "".join(f'<a href="{p}">{t}</a>' for p, t in MORE)
 
@@ -184,8 +189,8 @@ BODY = f"""<header class="top"><div class="wrap">
 <div class="cover" role="presentation"></div>
 <div class="wrap layout">
 <aside class="side" aria-label="Hồ sơ Frogvu">
-<div class="ava" aria-hidden="true">F</div>
-<h1>Frogvu<br><span class="handle">@tradecungfrogvu</span></h1>
+<img class="ava" src="/img/frogvu-avatar.jpg" alt="Phùng Văn Vũ (FrogVu)" width="172" height="172">
+<h1>Phùng Văn Vũ <span style="color:var(--gold)">(FrogVu)</span><br><span class="handle">AI Coding, Crypto Security &amp; Trading Tools</span></h1>
 <span class="verified">✓ Trang chính thức</span>
 <p class="bio">Làm website, video AI và công cụ miễn phí cho người Việt. Chia sẻ kiến thức giao dịch vàng XAU/USD, Crypto và bảo mật bằng tiếng Việt dễ hiểu.</p>
 <div class="acts"><a class="btn pri" href="{TG}" rel="noopener" target="_blank">Theo dõi</a><a class="btn" href="https://zalo.me/{ZALO}" rel="noopener" target="_blank">Nhắn Zalo</a></div>
@@ -198,11 +203,11 @@ BODY = f"""<header class="top"><div class="wrap">
 </aside>
 
 <main class="main">
-<nav class="tabs" aria-label="Mục trên trang"><a class="on" href="#tong-quan">Tổng quan</a><a href="#ghim">Chuyên trang</a><a href="#cong-cu-nhanh">Tính lot</a><a href="#bai-viet">Bài viết</a><a href="#thiet-ke-web">Bảng giá web</a></nav>
+<nav class="tabs" aria-label="Mục trên trang"><a class="on" href="#tong-quan">Tổng quan</a><a href="#ghim">Chuyên trang</a><a href="#dien-dan">Hỏi đáp</a><a href="#thi-truong">Thị trường</a><a href="#bitcoin">Bitcoin</a><a href="#bai-viet">Bài viết</a><a href="#thiet-ke-web">Bảng giá web</a><a href="#ung-ho">Ủng hộ ☕</a></nav>
 
 <section class="readme" id="tong-quan">
 <div class="path">frogvu / README.md</div>
-<h2>Xin chào, mình là Frogvu 👋</h2>
+<h2>Xin chào, mình là Vũ (FrogVu) 👋</h2>
 <p class="answer"><b>Trả lời nhanh:</b> frogvu.com là trang của Frogvu (Phùng Văn Vũ) ở Sông Công, Thái Nguyên. Tại đây có dịch vụ thiết kế website trọn gói cho cửa hàng, công cụ học giao dịch vàng XAU/USD, cổng thông tin Thái Nguyên về đêm và các bài kiến thức bảo mật, AI viết bằng tiếng Việt. Mọi công cụ đều miễn phí.</p>
 <p style="margin:0;color:var(--mu);font-size:14px">Frogvu không bán tín hiệu, không nhận ủy thác vốn, không cam kết lợi nhuận. Nội dung tài chính chỉ để học tập.</p>
 </section>
@@ -210,16 +215,13 @@ BODY = f"""<header class="top"><div class="wrap">
 <div class="h3" id="ghim"><h2>Chuyên trang được ghim</h2><a href="/gioi-thieu/">Tìm hiểu thêm</a></div>
 <div class="pins">{pins}</div>
 
-<div class="h3"><h2>Công cụ và đối tác</h2></div>
+<div class="h3"><h2>Cộng đồng và đối tác</h2></div>
 <div class="grid2">
-<section class="card calc" id="cong-cu-nhanh">
-<h3>Tính khối lượng lot XAU/USD</h3>
-<p class="note" style="margin:0">Ước tính số lot theo vốn, % rủi ro và khoảng dừng lỗ tính bằng giá vàng.</p>
-<label for="cap">Vốn tài khoản (USD)</label><input id="cap" type="number" min="0" step="10" value="1000" inputmode="decimal">
-<label>Rủi ro mỗi lệnh</label><div class="seg" id="seg"><button type="button" data-r="1" class="on">1% an toàn</button><button type="button" data-r="2">2%</button><button type="button" data-r="5">5% cao</button></div>
-<label for="sl">Khoảng dừng lỗ (USD giá vàng, ví dụ 5 = $5)</label><input id="sl" type="number" min="0.1" step="0.1" value="5" inputmode="decimal">
-<div class="res"><div><small>Số tiền chịu rủi ro</small><b id="rk">$10.00</b></div><div><small>Khối lượng gợi ý</small><b class="g" id="lot">0.02 lot</b></div></div>
-<p class="note">Quy ước 1 lot XAU/USD = 100 ounce, giá đi $1 thì lời hoặc lỗ khoảng $100 mỗi lot. Kiểm tra hợp đồng và spread của sàn trước khi vào lệnh. <a href="/tram-bieu-do/">Mở Trạm biểu đồ đầy đủ →</a></p>
+<section class="card" id="dien-dan">
+<h3>💬 Diễn đàn hỏi đáp</h3>
+<p style="margin:4px 0 10px;color:#c9d1d9;font-size:14px">Hỏi về vàng, Bitcoin, bảo mật, làm web hay chuyện Thái Nguyên. Không cần đăng ký.</p>
+<?php $fvq=@json_decode((string)@file_get_contents(dirname(__DIR__).'/fv-data/forum.json'),true); $fvq=is_array($fvq)&&!empty($fvq['threads'])?array_slice($fvq['threads'],0,4):[]; if($fvq): ?><ul class="qlist"><?php foreach($fvq as $q): ?><li><a href="/dien-dan/#t-<?=htmlspecialchars($q['id'])?>"><?=htmlspecialchars($q['title'])?></a><small><?=count($q['replies'])?> trả lời</small></li><?php endforeach; ?></ul><?php else: ?><p class="note" style="margin:0 0 10px">Diễn đàn vừa mở, chưa có câu hỏi nào. Bạn hãy là người đầu tiên!</p><?php endif; ?>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="/dien-dan/">Đặt câu hỏi</a><a class="btn" href="{TG}" rel="noopener" target="_blank">Nhóm Telegram</a></div>
 </section>
 <section class="card" id="exness">
 <h3>Giao dịch vàng cùng @tradecungfrogvu</h3>
@@ -229,6 +231,35 @@ BODY = f"""<header class="top"><div class="wrap">
 <div class="risk"><b>Cảnh báo rủi ro:</b> giao dịch vàng, ngoại hối dùng đòn bẩy có thể mất toàn bộ vốn. Đây là link giới thiệu (affiliate), không phải lời khuyên đầu tư.</div>
 </section>
 </div>
+
+<div class="h3" id="thi-truong"><h2>Thị trường trực tiếp</h2><a href="/tram-bieu-do/">Mở Trạm biểu đồ đầy đủ →</a></div>
+<div class="card" style="padding:8px 8px 0"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{{"symbols":[{{"proName":"OANDA:XAUUSD","title":"Vàng XAU/USD"}},{{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"}},{{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"}},{{"proName":"CAPITALCOM:DXY","title":"Chỉ số USD"}},{{"proName":"FX:EURUSD","title":"EUR/USD"}},{{"proName":"NASDAQ:MSTR","title":"Strategy (MSTR)"}}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"vi_VN"}}</script></div></div>
+<div class="grid2" style="margin-top:16px">
+<div class="card" style="padding:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{{"symbol":"OANDA:XAUUSD","width":"100%","height":230,"locale":"vi_VN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":false}}</script></div></div>
+<div class="card" style="padding:12px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{{"symbol":"BITSTAMP:BTCUSD","width":"100%","height":230,"locale":"vi_VN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":false}}</script></div></div>
+</div>
+<div class="card" style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><b>Trạm biểu đồ XAU/USD</b><br><span class="note" style="margin:0">Tóm tắt tin kinh tế Mỹ, máy tính lot theo % rủi ro, nhật ký giao dịch, bảng tự đánh giá đa khung giờ. Công cụ học tập, không phát tín hiệu.</span></div><a class="btn gold" href="/tram-bieu-do/">Mở trạm</a></div>
+
+<section id="bitcoin">
+<div class="h3"><h2>₿ Bitcoin treasury: bài học từ Strategy và Michael Saylor</h2></div>
+<div class="card btc">
+<p style="margin-top:0">Strategy (mã MSTR, trước đây là MicroStrategy) do Michael Saylor đồng sáng lập là công ty niêm yết giữ nhiều Bitcoin nhất thế giới. Từ năm 2020, công ty dùng tiền mặt, phát hành cổ phiếu và trái phiếu để mua Bitcoin làm tài sản dự trữ thay cho đô la.</p>
+<div class="stat"><div><small>Strategy đang nắm giữ</small><b>852.500 BTC</b><small>sau đợt mua thêm 1.195 BTC</small></div><div><small>Lỗ chưa thực hiện</small><b style="color:#f85149">≈ 23 tỷ USD</b><small>khi BTC rơi dưới 49.000 USD</small></div><div><small>Nguồn</small><b style="font-size:15px">The Block, 04/12/2026</b><small><a href="https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739" rel="noopener" target="_blank">Đọc bài gốc</a></small></div></div>
+<p><b>Bài học cho nhà đầu tư cá nhân:</b> chiến lược "tích lũy dài hạn" của Strategy đi kèm biến động rất lớn, có thời điểm lỗ hàng chục tỷ đô la trên giấy. Người làm theo cần tiền nhàn rỗi, không vay để mua, tự giữ ví an toàn và hiểu rủi ro công nghệ như <a href="/kien-thuc-bao-mat/may-tinh-luong-tu-co-pha-duoc-vi-bitcoin.html">máy tính lượng tử với ví Bitcoin</a>.</p>
+<p class="note">FrogVu chia sẻ kiến thức và phân tích về Bitcoin trên <a href="https://www.binance.com/vi/square/profile/Jrfrogvutrader" rel="noopener" target="_blank">Binance Square</a> và <a href="https://x.com/FrogvuX" rel="noopener" target="_blank">X @FrogvuX</a>. FrogVu không gọi vốn, không nhận tiền đầu tư hộ. Đây không phải lời khuyên đầu tư.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn gold" href="https://www.binance.com/vi/square/profile/Jrfrogvutrader" rel="noopener" target="_blank">Theo dõi trên Binance Square</a><a class="btn" href="/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html">SHA-256 và Bitcoin</a></div>
+</div>
+</section>
+
+<section id="ung-ho">
+<div class="h3"><h2>☕ Mời FrogVu một cốc cà phê</h2></div>
+<div class="card donate">
+<div><p style="margin-top:0">Mọi công cụ và bài viết trên frogvu.com đều miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ một cốc cà phê để FrogVu có thêm động lực làm công cụ mới. Quét mã bằng app ngân hàng bất kỳ.</p>
+<div class="seg" id="cf"><button type="button" data-a="30000" class="on">☕ 30.000đ</button><button type="button" data-a="50000">☕☕ 50.000đ</button><button type="button" data-a="100000">🍰 100.000đ</button><button type="button" data-a="0">Tùy tâm</button></div>
+<p class="note">MB Bank (Quân Đội) · Số tài khoản <b style="color:var(--tx)">1995889999999</b> · Chủ tài khoản <b style="color:var(--tx)">PHÙNG VĂN VŨ</b> · Nội dung: Ung ho Frogvu<br>Tiền ủng hộ là quà tặng tự nguyện, không phải khoản đầu tư hay phí dịch vụ.</p></div>
+<img id="qr" src="https://img.vietqr.io/image/MB-1995889999999-compact2.png?amount=30000&amp;addInfo=Ung%20ho%20Frogvu&amp;accountName=PHUNG%20VAN%20VU" alt="Mã QR chuyển khoản ủng hộ FrogVu qua MB Bank" width="220" height="250" loading="lazy">
+</div>
+</section>
 
 <div class="h3" id="bai-viet"><h2>Bài viết mới</h2><a href="/kien-thuc-bao-mat/">Xem tất cả</a></div>
 <div class="feed">{posts}</div>
@@ -256,15 +287,12 @@ BODY = f"""<header class="top"><div class="wrap">
 <div class="row"><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a><a href="/thiet-ke-web/">Thiết kế web</a><a href="/huong-dan/">Hướng dẫn</a><a href="/tao-ma-qr/">Tạo mã QR</a><a href="/cong-cu-hash/">Công cụ hash</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a><a href="/llms.txt">llms.txt</a></div>
 <p>Nội dung về tài chính, crypto chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Giao dịch có đòn bẩy rủi ro cao, có thể mất toàn bộ vốn. Frogvu không bán tín hiệu, không nhận ủy thác.</p>
 </div></footer>
-<div class="float"><a href="https://zalo.me/{ZALO}" rel="noopener" target="_blank" aria-label="Nhắn Zalo cho Frogvu">{I['zalo']}</a></div>
 <script>
-(function(){{var r=1,cap=document.getElementById('cap'),sl=document.getElementById('sl'),rk=document.getElementById('rk'),lot=document.getElementById('lot');
-function calc(){{var c=parseFloat(cap.value)||0,s=parseFloat(sl.value)||0,risk=c*r/100;rk.textContent='$'+risk.toFixed(2);
-var l=s>0?Math.floor(risk/(s*100)*100)/100:0;lot.textContent=(l<0.01?'< 0.01':l.toFixed(2))+' lot';}}
-document.getElementById('seg').addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;r=+b.dataset.r;
-[].forEach.call(this.children,function(x){{x.classList.toggle('on',x===b)}});calc();}});
-cap.addEventListener('input',calc);sl.addEventListener('input',calc);calc();}})();
-</script>"""
+(function(){{var q=document.getElementById('qr'),c=document.getElementById('cf');if(!c)return;c.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;[].forEach.call(c.children,function(x){{x.classList.toggle('on',x===b)}});
+var a=b.dataset.a;q.src='https://img.vietqr.io/image/MB-1995889999999-compact2.png?'+(a!=='0'?'amount='+a+'&':'')+'addInfo=Ung%20ho%20Frogvu&accountName=PHUNG%20VAN%20VU';}});}})();
+</script>
+<div class="float"><a href="https://zalo.me/{ZALO}" rel="noopener" target="_blank" aria-label="Nhắn Zalo cho Frogvu">{I['zalo']}</a></div>
+"""
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="vi">
