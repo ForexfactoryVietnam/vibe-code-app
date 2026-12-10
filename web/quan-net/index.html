@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Vua Lướt Sóng Vàng 2.0 — Game Quán Net | frogvu.com</title>
+  <meta name="description" content="Game lướt sóng giá vàng XAU/USD bằng tiền ảo: chế độ Leo Mốc và Blitz 60 giây, nhiệm vụ hằng ngày, vật phẩm, thành tích. Chơi trên web hoặc Telegram." />
+  <meta name="theme-color" content="#050811" />
+  <meta property="og:title" content="Vua Lướt Sóng Vàng 2.0" />
+  <meta property="og:description" content="Từ $1,000 lên $100,000 — bạn đọc sóng vàng giỏi tới đâu?" />
+  <meta property="og:url" content="https://frogvu.com/quan-net/" />
+  <link rel="stylesheet" href="style.css?v=2.0.0" />
+  <!-- SDK Telegram Mini App: ngoài Telegram vẫn tải được và không làm gì -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Thanh trên: người chơi, cấp, xu -->
+    <header class="topbar">
+      <div class="avatar" id="avatar">FV</div>
+      <div class="who">
+        <div class="who-name" id="who-name">Người chơi</div>
+        <div class="who-rank"><span id="who-level">Cấp 1</span> • <span id="who-rank">Tập Sự</span></div>
+        <div class="xpbar"><div id="xp-fill"></div></div>
+      </div>
+      <div class="coin-pill" title="Xu thưởng"><span>🪙</span><span id="coins" class="num">0</span></div>
+      <button class="icon-btn" id="sound-btn" type="button" title="Bật/tắt âm thanh">🔊</button>
+    </header>
+
+    <!-- ================= TAB CHƠI ================= -->
+    <section id="view-play">
+      <div class="seg" role="tablist">
+        <button type="button" id="mode-career" class="on">🏔️ Leo Mốc</button>
+        <button type="button" id="mode-blitz">⏱️ Blitz 60 giây</button>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div class="label" id="bal-label">Số dư vốn ảo</div>
+            <div class="balance num" id="balance">$1,000.00</div>
+          </div>
+          <div style="text-align:right">
+            <div id="career-side">
+              <div class="label">Kỷ lục</div>
+              <div class="num" style="font-weight:900;color:var(--gold-2)" id="best">$1,000</div>
+              <div class="small">Hồi sinh: <b id="revives">1</b></div>
+            </div>
+            <div id="blitz-side" class="hidden">
+              <div class="label">Còn lại</div>
+              <div class="timer num" id="blitz-timer">60.0</div>
+            </div>
+          </div>
+        </div>
+        <div class="progress" id="progress-bar"><div id="progress-fill"></div><span class="tick" style="left:25%"></span></div>
+        <div class="row between small" style="margin-top:5px">
+          <span id="milestone-label">Mốc 1: $25,000</span>
+          <span id="progress-pct" class="num">1.0%</span>
+        </div>
+      </div>
+
+      <div class="news" id="news">
+        <span class="tag" id="news-tag">THỊ TRƯỜNG</span>
+        <span class="txt" id="news-txt">Đọc xu hướng nến rồi bấm MUA hoặc BÁN. Tin nóng sẽ báo trước 3 giây!</span>
+      </div>
+
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="chart"></canvas>
+        <div class="chart-hud">
+          <div class="row"><span class="small" style="font-weight:800">XAU/USD</span><span class="feed-badge" id="feed-badge">SÓNG GIẢ LẬP</span></div>
+          <div class="px num" id="px">$2,650.00</div>
+        </div>
+        <div class="combo hidden" id="combo">🔥 x1.0</div>
+        <div class="order-card hidden" id="order-card">
+          <div class="side" id="order-side">MUA • 20%</div>
+          <div class="pnl num" id="order-pnl">+$0.00</div>
+          <div class="meta num" id="order-meta">Vào $0 • Cược $0</div>
+        </div>
+      </div>
+
+      <div class="trade-btns" id="trade-btns">
+        <button type="button" class="big-btn buy" id="btn-buy">MUA LÊN ▲<small>Giá tăng là lời</small></button>
+        <button type="button" class="big-btn sell" id="btn-sell">BÁN XUỐNG ▼<small>Giá giảm là lời</small></button>
+        <button type="button" class="big-btn close-btn hidden" id="btn-close">CHỐT LỆNH NGAY<small id="close-sub">Lời/lỗ hiện tại</small></button>
+      </div>
+      <div class="kbd-hint">Bàn phím: <b>B</b> mua • <b>S</b> bán • <b>Space</b> chốt</div>
+
+      <div class="card">
+        <div class="row between"><span class="label">Mức vốn mỗi lệnh</span><button type="button" class="small" id="feed-toggle" style="text-decoration:underline">Dùng giá vàng thật</button></div>
+        <div class="chips" id="risk-chips" style="margin-top:6px"></div>
+        <div class="hint" id="risk-hint"></div>
+        <div class="opt-grid">
+          <div>
+            <div class="label">Tự chốt lời</div>
+            <div class="chips" id="tp-chips" style="margin-top:5px"></div>
+          </div>
+          <div>
+            <div class="label">Tự cắt lỗ</div>
+            <div class="chips" id="sl-chips" style="margin-top:5px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px"><span class="label">Vật phẩm (chạm để bật cho lệnh tới)</span><button type="button" class="small" data-goto="shop" style="text-decoration:underline">Mua thêm</button></div>
+        <div class="powers" id="powers"></div>
+      </div>
+
+      <div class="card" id="cafe-card">
+        <div class="row between">
+          <div>
+            <div style="font-weight:900">🎁 Thưởng tại quán net</div>
+            <div class="small">Chạm $25,000 hoặc đổi xu để nhận nước / giờ chơi tại quầy</div>
+          </div>
+          <button type="button" class="btn" id="cafe-btn">Đổi quà</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div style="font-weight:900">🤝 Rủ bạn thách đấu</div>
+            <div class="small">Mỗi ngày 1 lần: +1 hồi sinh và +25 xu</div>
+          </div>
+          <button type="button" class="btn green" id="share-btn">Chia sẻ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB NHIỆM VỤ ================= -->
+    <section id="view-missions" class="hidden">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div style="font-weight:900">📅 Điểm danh hằng ngày</div>
+            <div class="small">Chuỗi điểm danh: <b id="login-streak">0</b> ngày • Thưởng tăng dần tới 7 ngày</div>
+          </div>
+          <button type="button" class="btn" id="checkin-btn">Nhận</button>
+        </div>
+      </div>
+      <div class="section-title">🎯 Nhiệm vụ hôm nay <span class="small" id="mission-reset"></span></div>
+      <div id="mission-list"></div>
+    </section>
+
+    <!-- ================= TAB CỬA HÀNG ================= -->
+    <section id="view-shop" class="hidden">
+      <div class="section-title">🛒 Cửa hàng vật phẩm</div>
+      <div id="shop-list"></div>
+      <div class="section-title" id="cafe-shop-title">🥤 Đổi quà tại quầy quán net</div>
+      <div id="cafe-shop-list"></div>
+    </section>
+
+    <!-- ================= TAB THÀNH TÍCH ================= -->
+    <section id="view-stats" class="hidden">
+      <div class="stat-grid">
+        <div class="stat"><div class="v num" id="st-trades">0</div><div class="k">Lệnh</div></div>
+        <div class="stat"><div class="v num" id="st-winrate">0%</div><div class="k">Tỉ lệ thắng</div></div>
+        <div class="stat"><div class="v num" id="st-beststreak">0</div><div class="k">Chuỗi dài nhất</div></div>
+      </div>
+      <div class="section-title">⏱️ Bảng vàng Blitz của bạn</div>
+      <div id="lb-list"></div>
+      <div class="section-title" style="margin-top:14px">🏅 Thành tích</div>
+      <div id="ach-list"></div>
+      <button type="button" class="btn ghost wide" id="reset-btn">Xoá tiến độ và chơi lại từ đầu</button>
+    </section>
+
+    <p class="disclaimer">
+      Game giả lập dùng <b>tiền ảo</b> để giải trí và luyện phản xạ đọc biểu đồ. Không có nạp/rút tiền thật, không phải lời khuyên đầu tư.
+      Giao dịch vàng thật có rủi ro mất vốn cao.<br />
+      Mã nguồn mở: <a href="https://github.com/ForexfactoryVietnam/vibe-code-app/tree/claude/zen-tesla-6degn0/web/quan-net" target="_blank" rel="noopener">GitHub</a> •
+      <a href="https://frogvu.com/" target="_blank" rel="noopener">frogvu.com</a> •
+      <a href="https://t.me/Forexfactoryvietnam" target="_blank" rel="noopener">Cộng đồng Telegram</a>
+    </p>
+  </div>
+
+  <nav class="tabbar">
+    <div class="inner">
+      <button type="button" data-tab="play" class="on"><span class="ico">🎮</span>Chơi</button>
+      <button type="button" data-tab="missions"><span class="ico">🎯</span>Nhiệm vụ<span class="dot hidden" id="mission-dot"></span></button>
+      <button type="button" data-tab="shop"><span class="ico">🛒</span>Cửa hàng</button>
+      <button type="button" data-tab="stats"><span class="ico">🏆</span>Thành tích</button>
+    </div>
+  </nav>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-emoji" id="modal-emoji">🏆</div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div id="modal-extra"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"><span id="toast-ico">⚡</span><span id="toast-txt"></span></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <script src="game.js?v=2.0.0"></script>
+</body>
+</html>
