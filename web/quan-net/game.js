@@ -54,7 +54,9 @@
     { id: "news1", type: "newsWin", target: 1, ico: "📰", text: "Thắng 1 lệnh khi tin nóng vừa ra", reward: { coins: 40, double: 1 } },
     { id: "power1", type: "usePower", target: 1, ico: "🧪", text: "Dùng 1 vật phẩm", reward: { coins: 20 } },
     { id: "tp2", type: "tpHit", target: 2, ico: "🎯", text: "Chạm tự chốt lời 2 lần", reward: { coins: 30 } },
-    { id: "bal5k", type: "balance", target: 5000, ico: "🏔️", text: "Leo Mốc đạt $5,000", reward: { coins: 50 } }
+    { id: "bal5k", type: "balance", target: 5000, ico: "🏔️", text: "Leo Mốc đạt $5,000", reward: { coins: 50 } },
+    { id: "tap300", type: "tap", target: 300, ico: "⛏️", text: "Chạm đào vàng 300 lần", reward: { coins: 25 } },
+    { id: "card1", type: "card", target: 1, ico: "🏭", text: "Nâng cấp 1 thẻ thợ mỏ", reward: { coins: 20, shield: 1 } }
   ];
 
   const ACHIEVEMENTS = [
@@ -67,7 +69,9 @@
     { id: "missions10", ico: "🎯", name: "Hoàn thành 10 nhiệm vụ", test: (s) => s.stats.missionsDone >= 10 },
     { id: "trader100", ico: "💼", name: "100 lệnh", test: (s) => s.stats.trades >= 100 },
     { id: "allpower", ico: "🧙", name: "Dùng đủ 3 loại vật phẩm", test: (s) => s.stats.powersUsed.length >= 3 },
-    { id: "level10", ico: "🦈", name: "Lên cấp 10", test: (s) => levelFromXp(s.xp).level >= 10 }
+    { id: "level10", ico: "🦈", name: "Lên cấp 10", test: (s) => levelFromXp(s.xp).level >= 10 },
+    { id: "goldleague", ico: "🥇", name: "Lên Giải Vàng ở mỏ", test: (s) => s.mine.total >= 50000 },
+    { id: "tycoon", ico: "🏭", name: "Mỏ đào 5,000 gram/giờ", test: (s) => mineIncome(s) >= 5000 }
   ];
 
   const NEWS_BULL = [
@@ -151,6 +155,7 @@
       stats: { trades: 0, wins: 0, bestStreak: 0, missionsDone: 0, powersUsed: [] },
       daily: { day: "", progress: {}, claimed: [], shared: false, freeRevive: false },
       login: { last: "", streak: 0 },
+      mine: { gram: 0, total: 0, energy: 500, tapLvl: 0, capLvl: 0, regenLvl: 0, cards: {}, lastAt: 0, full: 3, turbo: 1, ex: 0, taps: 0 },
       ach: [],
       ref: ""
     };
@@ -161,7 +166,8 @@
       if (!(k in saved)) continue;
       const b = base[k], s = saved[k];
       if (b && typeof b === "object" && !Array.isArray(b) && s && typeof s === "object" && !Array.isArray(s)) {
-        base[k] = mergeState(b, s);
+        // Object rỗng trong mẫu (cards, progress) là từ điển: lấy nguyên bản đã lưu
+        base[k] = Object.keys(b).length ? mergeState(b, s) : Object.assign({}, s);
       } else if (typeof s === typeof b || (Array.isArray(b) && Array.isArray(s))) {
         base[k] = s;
       }
@@ -195,6 +201,7 @@
             S = mergeState(freshState(), cloud);
             G.balance = S.career.balance;
             ensureDaily();
+            mineCatchUp(false);
             renderAll();
             toast("Đã đồng bộ tiến độ từ Telegram", "☁️");
           }
@@ -315,6 +322,7 @@
       S.daily = { day, progress: {}, claimed: [], shared: false, freeRevive: false };
       // Mỗi ngày mới tặng 1 lượt hồi sinh nếu đang hết
       if (S.career.revives < 1) S.career.revives = 1;
+      S.mine.full = 3; S.mine.turbo = 1; S.mine.ex = 0;
       save();
     }
   }
@@ -868,6 +876,193 @@
     requestAnimationFrame(drawChart);
   }
 
+
+  // ======================= ĐÀO VÀNG (lối chơi kiểu game Telegram) =======================
+  // Chạm để đào, năng lượng hồi dần, thẻ thợ mỏ đào tự động cả khi vắng (tối đa 3 giờ),
+  // tăng tốc mỗi ngày, giải đấu theo tổng gram. Gram là vật phẩm ảo trong game, không quy ra tiền.
+  const MINE_CARDS = [
+    { id: "dai", ico: "🥘", name: "Máy đãi vàng", cost: 100, inc: 30 },
+    { id: "xe", ico: "🚜", name: "Xe xúc mini", cost: 600, inc: 120 },
+    { id: "lo", ico: "🔥", name: "Lò luyện kim", cost: 2500, inc: 400 },
+    { id: "tiem", ico: "💍", name: "Tiệm vàng phố cổ", cost: 9000, inc: 1200 },
+    { id: "ket", ico: "🏦", name: "Két sắt ngân hàng", cost: 30000, inc: 3500 },
+    { id: "quy", ico: "🌍", name: "Quỹ vàng toàn cầu", cost: 100000, inc: 10000 }
+  ];
+  const MINE_UPS = [
+    { id: "tapLvl", ico: "⛏️", name: "Cuốc vàng", desc: (l) => `+${l + 1} → +${l + 2} gram mỗi chạm`, cost: (l) => Math.round(200 * Math.pow(2, l)) },
+    { id: "capLvl", ico: "🔋", name: "Bình năng lượng", desc: (l) => `${mineMax(l)} → ${mineMax(l + 1)} năng lượng`, cost: (l) => Math.round(150 * Math.pow(1.9, l)) },
+    { id: "regenLvl", ico: "♻️", name: "Hồi sức", desc: (l) => `${2 + l} → ${3 + l} năng lượng mỗi giây`, cost: (l) => Math.round(300 * Math.pow(2.1, l)) }
+  ];
+  const LEAGUES = [
+    { min: 0, name: "🥉 Giải Đồng" }, { min: 5000, name: "🥈 Giải Bạc" }, { min: 50000, name: "🥇 Giải Vàng" },
+    { min: 250000, name: "💠 Giải Bạch Kim" }, { min: 1000000, name: "💎 Giải Kim Cương" }, { min: 5000000, name: "👑 Huyền Thoại" }
+  ];
+  const MINE_MAX_LVL = 15, OFFLINE_CAP_H = 3, EX_GRAM = 500, EX_COINS = 10, EX_PER_DAY = 10;
+  function mineMax(l) { return 500 + 250 * l; }
+  function mineIncome(st) {
+    let inc = 0;
+    for (const c of MINE_CARDS) inc += c.inc * ((st.mine.cards || {})[c.id] || 0);
+    return inc;
+  }
+  const cardCost = (c, l) => Math.round(c.cost * Math.pow(1.55, l));
+  const fmtN = (v) => Math.floor(v).toLocaleString("en-US");
+  let turboUntil = 0, tapTimes = [];
+
+  function mineCatchUp(showOffline) {
+    const now = Date.now();
+    const m = S.mine;
+    if (!m.lastAt) { m.lastAt = now; return; }
+    const secs = Math.max(0, (now - m.lastAt) / 1000);
+    m.lastAt = now;
+    m.energy = Math.min(mineMax(m.capLvl), m.energy + secs * (2 + m.regenLvl));
+    const earned = (mineIncome(S) * Math.min(secs, OFFLINE_CAP_H * 3600)) / 3600;
+    if (earned > 0) { m.gram += earned; m.total += earned; }
+    if (showOffline && earned >= 1 && secs > 60) {
+      modal({
+        emoji: "⛏️", title: `+${fmtN(earned)} gram vàng`,
+        desc: `Thợ mỏ đã đào giúp bạn trong lúc vắng${secs > OFFLINE_CAP_H * 3600 ? " (tối đa 3 giờ, quay lại thường xuyên để không phí)" : ""}.`,
+        actions: [{ label: "Nhận", cls: "green", fn: () => { sfx.coin(); burst(30); } }]
+      });
+    }
+  }
+  function league(total) {
+    let i = 0;
+    LEAGUES.forEach((l, k) => { if (total >= l.min) i = k; });
+    return i;
+  }
+  function tapNugget(e) {
+    const now = performance.now();
+    tapTimes = tapTimes.filter((t) => now - t < 1000);
+    if (tapTimes.length >= 20) return; // chặn auto-click
+    tapTimes.push(now);
+    const m = S.mine;
+    const per = 1 + m.tapLvl;
+    const turbo = Date.now() < turboUntil;
+    if (!turbo) {
+      if (m.energy < per) { $("nugget").classList.add("tired"); toast("Hết năng lượng! Chờ hồi hoặc dùng 🔋", "😮‍💨"); return; }
+      m.energy -= per;
+    }
+    const gain = per * (turbo ? 5 : 1);
+    m.gram += gain; m.total += gain; m.taps++;
+    track("tap");
+    const n = $("nugget");
+    n.classList.add("hit"); setTimeout(() => n.classList.remove("hit"), 70);
+    const zone = n.parentElement.getBoundingClientRect();
+    const x = (e && e.clientX ? e.clientX : zone.left + zone.width / 2) - zone.left;
+    const y = (e && e.clientY ? e.clientY : zone.top + zone.height / 2) - zone.top;
+    const f = document.createElement("div");
+    f.className = "tap-float"; f.textContent = "+" + gain;
+    f.style.left = (x - 12) + "px"; f.style.top = (y - 20) + "px";
+    $("tap-floats").appendChild(f);
+    setTimeout(() => f.remove(), 800);
+    if (m.taps % 4 === 0) tone(900 + (rand() * 200), "sine", 0.04, 0.04);
+    haptic.tap();
+    const before = league(m.total - gain), after = league(m.total);
+    if (after > before) { burst(90); sfx.big(); toast(`Lên ${LEAGUES[after].name}!`, "🏆"); checkAchievements(); renderMine(); }
+    renderMineLive();
+    save();
+  }
+  function buyUpgrade(id) {
+    const u = MINE_UPS.find((x) => x.id === id);
+    const l = S.mine[id];
+    if (!u || l >= MINE_MAX_LVL) return;
+    const cost = u.cost(l);
+    if (S.mine.gram < cost) { toast(`Cần thêm ${fmtN(cost - S.mine.gram)} gram`, "⚠️"); return; }
+    S.mine.gram -= cost; S.mine[id]++;
+    sfx.coin(); haptic.ok();
+    toast(`${u.ico} ${u.name} lên cấp ${S.mine[id]}`, "🛠️");
+    save(); renderMine();
+  }
+  function buyCard(id) {
+    const i = MINE_CARDS.findIndex((x) => x.id === id);
+    const c = MINE_CARDS[i];
+    const l = S.mine.cards[id] || 0;
+    if (i > 0 && !(S.mine.cards[MINE_CARDS[i - 1].id] > 0)) return;
+    const cost = cardCost(c, l);
+    if (S.mine.gram < cost) { toast(`Cần thêm ${fmtN(cost - S.mine.gram)} gram`, "⚠️"); return; }
+    S.mine.gram -= cost; S.mine.cards[id] = l + 1;
+    track("card");
+    sfx.coin(); haptic.ok();
+    toast(`${c.ico} ${c.name} cấp ${l + 1}: +${fmtN(c.inc)} gram/giờ`, "🏭");
+    checkAchievements(); save(); renderMine();
+  }
+  function useBoost(kind) {
+    ensureDaily();
+    const m = S.mine;
+    if (kind === "full") {
+      if (m.full <= 0) return;
+      m.full--; m.energy = mineMax(m.capLvl);
+      toast("Năng lượng đầy bình!", "🔋");
+    } else {
+      if (m.turbo <= 0) return;
+      m.turbo--; turboUntil = Date.now() + 15000;
+      toast("TURBO 15 giây: x5 gram, không tốn năng lượng!", "🚀");
+      setTimeout(renderMineLive, 15100);
+    }
+    sfx.big(); haptic.hit(); save(); renderMine();
+  }
+  function exchangeGram() {
+    ensureDaily();
+    const m = S.mine;
+    if (m.ex >= EX_PER_DAY) { toast(`Hôm nay đã đổi đủ ${EX_PER_DAY} lần`, "⚠️"); return; }
+    if (m.gram < EX_GRAM) { toast(`Cần ${EX_GRAM} gram để đổi`, "⚠️"); return; }
+    m.gram -= EX_GRAM; m.ex++; S.coins += EX_COINS;
+    sfx.coin(); toast(`Đổi ${EX_GRAM} gram → +${EX_COINS} xu (${m.ex}/${EX_PER_DAY} hôm nay)`, "🔁");
+    save(); renderAll();
+  }
+  function renderMineLive() {
+    const m = S.mine;
+    const max = mineMax(m.capLvl);
+    $("gram").textContent = fmtN(m.gram);
+    $("energy").textContent = Math.floor(m.energy);
+    $("energy-max").textContent = max;
+    $("energy-fill").style.width = ((m.energy / max) * 100).toFixed(1) + "%";
+    const turbo = Date.now() < turboUntil;
+    $("per-tap").textContent = (1 + m.tapLvl) * (turbo ? 5 : 1);
+    $("turbo-badge").classList.toggle("hidden", !turbo);
+    $("nugget").classList.toggle("tired", !turbo && m.energy < 1 + m.tapLvl);
+    const li = league(m.total);
+    $("league").textContent = LEAGUES[li].name;
+    const next = LEAGUES[li + 1];
+    $("league-next").textContent = next ? `còn ${fmtN(next.min - m.total)} gram lên ${next.name.split(" ").slice(1).join(" ")}` : "Đỉnh cao rồi!";
+    $("league-fill").style.width = next ? (((m.total - LEAGUES[li].min) / (next.min - LEAGUES[li].min)) * 100).toFixed(1) + "%" : "100%";
+    document.querySelectorAll("[data-up],[data-card]").forEach((b) => {
+      const cost = parseInt(b.dataset.cost, 10);
+      if (!b.dataset.locked) b.disabled = !(cost > 0) || m.gram < cost;
+    });
+  }
+  function renderMine() {
+    const m = S.mine;
+    $("gram-hour").textContent = "+" + fmtN(mineIncome(S));
+    $("boost-full-left").textContent = `${m.full}/3 hôm nay`;
+    $("boost-turbo-left").textContent = `${m.turbo}/1 hôm nay`;
+    $("boost-full").disabled = m.full <= 0;
+    $("boost-turbo").disabled = m.turbo <= 0;
+    $("exchange-btn").disabled = m.ex >= EX_PER_DAY;
+    $("upgrade-list").innerHTML = MINE_UPS.map((u) => {
+      const l = m[u.id], maxed = l >= MINE_MAX_LVL, cost = maxed ? 0 : u.cost(l);
+      return `<div class="list-item"><div class="ico">${u.ico}</div>
+        <div class="body"><div class="title">${u.name} <span class="small">cấp ${l}</span></div><div class="sub">${maxed ? "Đã tối đa" : u.desc(l)}</div></div>
+        <button type="button" class="btn" data-up="${u.id}" data-cost="${cost}">${maxed ? "MAX" : "🟡 " + fmtN(cost)}</button></div>`;
+    }).join("");
+    $("card-list").innerHTML = MINE_CARDS.map((c, i) => {
+      const l = m.cards[c.id] || 0;
+      const locked = i > 0 && !(m.cards[MINE_CARDS[i - 1].id] > 0);
+      const cost = cardCost(c, l);
+      return `<div class="list-item${locked ? " locked" : ""}"><div class="ico">${c.ico}</div>
+        <div class="body"><div class="title">${c.name} <span class="small">cấp ${l}</span></div>
+        <div class="sub">${locked ? `Mở khoá khi có ${MINE_CARDS[i - 1].name}` : `+${fmtN(c.inc)} gram/giờ mỗi cấp • đang đào ${fmtN(c.inc * l)}/giờ`}</div></div>
+        <button type="button" class="btn green" data-card="${c.id}" data-cost="${cost}" ${locked ? 'data-locked="1" disabled' : ""}>🟡 ${fmtN(cost)}</button></div>`;
+    }).join("");
+    renderMineLive();
+  }
+  let mineSaveCount = 0;
+  setInterval(() => {
+    mineCatchUp(false);
+    if (!$("view-mine").classList.contains("hidden")) renderMineLive();
+    if (++mineSaveCount % 15 === 0) save(true);
+  }, 1000);
+
   // ======================= GIAO DIỆN =======================
   function flashBalance(up) {
     const el = $("balance");
@@ -996,12 +1191,13 @@
   }
   function renderAll() {
     renderHeader(); renderBalance(); renderChips(); renderPowers(); renderOrder();
-    renderMissions(); renderShop(); renderStats(); renderFeedBadge();
+    renderMissions(); renderShop(); renderStats(); renderFeedBadge(); renderMine();
     $("cafe-card").classList.toggle("hidden", inTelegram);
   }
 
   function switchTab(tab) {
-    ["play", "missions", "shop", "stats"].forEach((t) => $("view-" + t).classList.toggle("hidden", t !== tab));
+    if (!$("view-" + tab)) tab = "play";
+    ["play", "mine", "missions", "shop", "stats"].forEach((t) => $("view-" + t).classList.toggle("hidden", t !== tab));
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
     if (tab === "play") requestAnimationFrame(resizeChart);
     scrollTo(0, 0);
@@ -1027,6 +1223,8 @@
     }
     else if (t.dataset.tab) { switchTab(t.dataset.tab); sfx.tap(); haptic.tap(); }
     else if (t.dataset.goto) { switchTab(t.dataset.goto); }
+    else if (t.dataset.up) buyUpgrade(t.dataset.up);
+    else if (t.dataset.card) buyCard(t.dataset.card);
     else if (t.dataset.claim) { const m = MISSION_POOL.find((x) => x.id === t.dataset.claim); if (m) claimMission(m); }
     else if (t.dataset.buy) {
       const p = POWERS[t.dataset.buy];
@@ -1050,6 +1248,10 @@
       });
     }
   });
+  $("nugget").addEventListener("pointerdown", (e) => { e.preventDefault(); tapNugget(e); });
+  $("boost-full").addEventListener("click", () => useBoost("full"));
+  $("boost-turbo").addEventListener("click", () => useBoost("turbo"));
+  $("exchange-btn").addEventListener("click", exchangeGram);
   $("btn-buy").addEventListener("click", () => openOrder(1));
   $("btn-sell").addEventListener("click", () => openOrder(-1));
   $("btn-close").addEventListener("click", () => closeOrder("manual"));
@@ -1065,7 +1267,7 @@
     actions: [{ label: "Xoá và chơi lại", fn: () => { S = freshState(); G.balance = S.career.balance; G.order = null; G.blitz = null; G.streak = 0; save(true); renderAll(); } }, { label: "Huỷ", cls: "ghost" }]
   }));
   document.addEventListener("keydown", (e) => {
-    if (!$("modal").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+    if (!$("modal").classList.contains("hidden") || e.target.tagName === "INPUT" || $("view-play").classList.contains("hidden")) return;
     const k = e.key.toLowerCase();
     if (k === "b" && !G.order) openOrder(1);
     else if (k === "s" && !G.order) openOrder(-1);
@@ -1088,13 +1290,14 @@
   if (ref && !S.ref) { S.ref = String(ref).slice(0, 40); save(); }
 
   ensureDaily();
+  mineCatchUp(S.stats.trades > 0 || S.mine.total > 0);
   seedCandles();
   if (S.settings.realFeed) setRealFeed(true);
   renderAll();
   resizeChart();
   requestAnimationFrame(drawChart);
   if (params.get("mode") === "blitz") setMode(true);
-  if (S.stats.trades === 0) {
+  if (S.stats.trades === 0 && S.mine.total === 0) {
     modal({
       emoji: "🪙", title: "VUA LƯỚT SÓNG VÀNG 2.0",
       desc: "Bấm MUA nếu đoán giá vàng sẽ lên, BÁN nếu đoán xuống, rồi chốt lệnh khi có lời. Tin nóng được báo trước 3 giây, hãy để ý! Leo từ $1,000 lên $100,000 hoặc thử Blitz 60 giây.",
@@ -1103,5 +1306,6 @@
   }
 
   // Cho phép kiểm thử tự động đọc trạng thái
-  window.__fvGame = { S: () => S, G, M, openOrder, closeOrder, startBlitz, endBlitz };
+  if (params.get("tab")) switchTab(params.get("tab"));
+  window.__fvGame = { S: () => S, G, M, openOrder, closeOrder, startBlitz, endBlitz, tapNugget, buyCard, buyUpgrade };
 })();

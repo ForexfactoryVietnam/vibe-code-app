@@ -126,6 +126,44 @@
       </div>
     </section>
 
+    <!-- ================= TAB ĐÀO VÀNG ================= -->
+    <section id="view-mine" class="hidden">
+      <div class="card mine-head">
+        <div class="row between">
+          <div>
+            <div class="label">Gram vàng</div>
+            <div class="balance num" id="gram">0</div>
+            <div class="small"><span id="league">🥉 Giải Đồng</span> • <span id="league-next"></span></div>
+          </div>
+          <div style="text-align:right">
+            <div class="label">Thợ mỏ / giờ</div>
+            <div class="num" style="font-weight:900;color:var(--up);font-size:18px" id="gram-hour">+0</div>
+            <div class="small">Tự đào cả khi vắng (tối đa 3 giờ)</div>
+          </div>
+        </div>
+        <div class="progress"><div id="league-fill"></div></div>
+      </div>
+      <div class="nugget-zone">
+        <button type="button" class="nugget" id="nugget" aria-label="Chạm để đào vàng"><span>🪙</span></button>
+        <div id="tap-floats"></div>
+        <div class="turbo-badge hidden" id="turbo-badge">🚀 TURBO x5</div>
+      </div>
+      <div class="row between small" style="font-weight:800;margin:6px 2px">
+        <span>⚡ <span id="energy" class="num">500</span> / <span id="energy-max" class="num">500</span></span>
+        <span>+<span id="per-tap">1</span> gram mỗi chạm</span>
+      </div>
+      <div class="progress" style="margin-bottom:10px"><div id="energy-fill" style="background:linear-gradient(90deg,#38bdf8,#a78bfa)"></div></div>
+      <div class="opt-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:10px">
+        <button type="button" class="btn ghost" id="boost-full">🔋 Đầy năng lượng<br><small id="boost-full-left">3/3 hôm nay</small></button>
+        <button type="button" class="btn ghost" id="boost-turbo">🚀 Turbo 15s<br><small id="boost-turbo-left">1/1 hôm nay</small></button>
+        <button type="button" class="btn" id="exchange-btn">🔁 Đổi xu<br><small>500 gram = 10 xu</small></button>
+      </div>
+      <div class="section-title">🛠️ Nâng cấp máy đào</div>
+      <div id="upgrade-list"></div>
+      <div class="section-title">🏭 Thẻ thợ mỏ (đào tự động)</div>
+      <div id="card-list"></div>
+    </section>
+
     <!-- ================= TAB NHIỆM VỤ ================= -->
     <section id="view-missions" class="hidden">
       <div class="card">
@@ -175,6 +213,7 @@
   <nav class="tabbar">
     <div class="inner">
       <button type="button" data-tab="play" class="on"><span class="ico">🎮</span>Chơi</button>
+      <button type="button" data-tab="mine"><span class="ico">⛏️</span>Đào vàng</button>
       <button type="button" data-tab="missions"><span class="ico">🎯</span>Nhiệm vụ<span class="dot hidden" id="mission-dot"></span></button>
       <button type="button" data-tab="shop"><span class="ico">🛒</span>Cửa hàng</button>
       <button type="button" data-tab="stats"><span class="ico">🏆</span>Thành tích</button>

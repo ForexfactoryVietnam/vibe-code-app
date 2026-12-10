@@ -5,6 +5,20 @@ Chỉ gồm 3 file tĩnh (`index.html`, `style.css`, `game.js`), không cần bu
 
 > Game giải trí, không có nạp/rút tiền thật, không phải lời khuyên đầu tư.
 
+## Khu Đào vàng (lối chơi kiểu game Telegram)
+
+Lấy cảm hứng từ cách các mini game trên hệ Telegram/Gram (TON) giữ chân người chơi, nhưng tự thiết kế và **không có token, không quy ra tiền**:
+
+- Chạm cục vàng để đào **gram**, mỗi chạm tốn năng lượng, năng lượng tự hồi.
+- Nâng cấp Cuốc vàng (gram mỗi chạm), Bình năng lượng, Hồi sức.
+- 6 **thẻ thợ mỏ** đào tự động theo giờ, kể cả khi đóng game (tính tối đa 3 giờ).
+- Mỗi ngày 3 lần 🔋 Đầy năng lượng và 1 lần 🚀 Turbo (15 giây x5).
+- 6 **giải đấu** theo tổng gram: Đồng → Bạc → Vàng → Bạch Kim → Kim Cương → Huyền Thoại.
+- Đổi 500 gram = 10 xu (tối đa 10 lần/ngày) để mua vật phẩm cho game lướt sóng.
+- Nhiệm vụ ngày có thêm "chạm 300 lần", "nâng 1 thẻ".
+
+Muốn góp code hoặc ý tưởng: xem [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Có gì mới so với bản 1 (frogvu.com/quan-net/)
 
 | Bản 1 | Bản 2.0 |
