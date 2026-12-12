@@ -31,6 +31,7 @@ const STEAL_PCT = 0.10;        // Bắt Cóc Con Cóc Vàng: 10% công đức h�
 const STEAL_MAX = 300;         // tối đa mỗi lần
 const STEAL_MIN_GAIN = 50;     // bạn phải có >= 50 công đức hôm nay mới bắt được
 const STOLEN_DAY = 2;          // mỗi người bị bắt tối đa 2 lần / ngày
+const QUE_DAY = 5;             // Lắc Quẻ Ngay: tối đa 5 lần / ngày
 const VOUCHER_ON = true;       // đặt false để tắt voucher quán net FrogGaming
 const VOUCHER_DAY = 3;         // tối đa số voucher phát ra mỗi ngày (toàn chùa)
 const VOUCHER_GAP = 7 * 86400; // mỗi người tối đa 1 voucher / 7 ngày
@@ -439,6 +440,22 @@ if ($action === 'friends' || $action === 'social') {
         $save = true;
         $res['friend'] = friend_view($db, $pid, $fid, $now);
         return $res;
+    }));
+}
+
+/* ---------- Lắc Quẻ Ngay: giới hạn mỗi ngày ---------- */
+if ($action === 'que') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $now) {
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        $p = &$db['players'][$pid];
+        $today = date('Ymd', $now);
+        if (($p['que_day'] ?? '') !== $today) { $p['que_day'] = $today; $p['que_n'] = 0; }
+        if ($p['que_n'] >= QUE_DAY) out(['ok' => false, 'error' => 'Hôm nay bạn đã lắc đủ ' . QUE_DAY . ' quẻ rồi, mai quay lại nhé!', 'left' => 0]);
+        $p['que_n']++;
+        $save = true;
+        return ['ok' => true, 'left' => QUE_DAY - $p['que_n']];
     }));
 }
 

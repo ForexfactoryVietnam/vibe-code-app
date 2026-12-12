@@ -812,7 +812,7 @@
                 <div class="temple-card rounded-2xl p-3 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-xs text-gold-300">🤝 Nhiệm Vụ Đối Tác</span>
-                        <span class="text-[10px] text-amber-200/70">+50 $FROG khi mở link</span>
+                        <span class="text-[10px] text-amber-200/70">+500 $FROG khi mở link</span>
                     </div>
                     <div id="fvAffQuests" class="space-y-1.5"></div>
                     <p class="text-[10px] text-amber-100/80 leading-snug">🌐 Không vào được Exness? Một số nhà mạng chặn trang này. Tải app <strong>1.1.1.1</strong> (Cloudflare, miễn phí) trên <a href="https://apps.apple.com/app/id1423538627" target="_blank" rel="noopener" class="underline text-frog-400">iPhone</a> hoặc <a href="https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone" target="_blank" rel="noopener" class="underline text-frog-400">Android</a>, bật lên rồi mở lại link.</p>
@@ -1971,9 +1971,26 @@
                 });
 
                 let shakingFortune = false;
+                const QUE_PER_DAY = 5;
+                function queDay() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+                function queLeft() { if (state.queDay !== queDay()) { state.queDay = queDay(); state.queN = 0; } return Math.max(0, QUE_PER_DAY - (state.queN || 0)); }
+                function renderQueBtn() { const b = document.getElementById('shakeFortuneBtn'); if (b && !shakingFortune) b.textContent = queLeft() ? 'Lắc Quẻ Ngay (' + queLeft() + '/' + QUE_PER_DAY + ')' : 'Hết lượt, mai lắc tiếp'; }
                 function shakeFortuneStick() {
                     if (shakingFortune) return;
+                    if (!queLeft()) { showToast('🎋 Hôm nay bạn đã lắc đủ ' + QUE_PER_DAY + ' quẻ rồi, mai quay lại nhé!'); renderQueBtn(); return; }
                     shakingFortune = true;
+                    const check = (window.__fvAuthed && window.__fvApi) ? window.__fvApi('que', {}) : Promise.resolve({ ok: true });
+                    check.then(function (r) {
+                        if (!r || !r.ok) {
+                            shakingFortune = false;
+                            if (r && r.error) { showToast('🎋 ' + r.error); if (r.left === 0) { state.queDay = queDay(); state.queN = QUE_PER_DAY; persistState(); } }
+                            renderQueBtn(); return;
+                        }
+                        state.queN = (state.queN || 0) + 1; persistState();
+                        doShakeFortune();
+                    }, function () { shakingFortune = false; showToast('Mạng chập chờn, thử lại nhé'); });
+                }
+                function doShakeFortune() {
                     const icon = document.getElementById('fortuneStickIcon');
                     const btn = document.getElementById('shakeFortuneBtn');
                     icon.classList.add('shaking');
@@ -1999,10 +2016,12 @@
                         SoundSystem.playTempleBell();
                         showToast(`🎋 ${card.rank}: Nhận ${card.label}!`);
                         renderAllUI();
+                        renderQueBtn();
                     }, 600);
                 }
 
                 document.getElementById('shakeFortuneBtn').addEventListener('click', shakeFortuneStick);
+                renderQueBtn(); setInterval(renderQueBtn, 60000);
                 document.getElementById('fortuneStickIcon').addEventListener('click', shakeFortuneStick);
 
                 document.getElementById('copyInviteBtn').addEventListener('click', function () {
@@ -2257,9 +2276,9 @@
                 const STAKE_RATE_H = 0.001;
                 const STAKE_MIN = 10, STAKE_MAX = 100000;
                 const INVITE_QUESTS = [
-                    { id: 'inv1', need: 1, reward: 100, title: '👫 Mời 1 bạn tham gia' },
-                    { id: 'inv3', need: 3, reward: 300, title: '👨‍👩‍👦 Mời 3 bạn tham gia' },
-                    { id: 'inv8', need: 8, reward: 1200, title: '🏯 Mời 8 bạn lập hội' }
+                    { id: 'inv1', need: 1, reward: 500, title: '👫 Mời 1 bạn tham gia' },
+                    { id: 'inv3', need: 3, reward: 1500, title: '👨‍👩‍👦 Mời 3 bạn tham gia' },
+                    { id: 'inv8', need: 8, reward: 6000, title: '🏯 Mời 8 bạn lập hội' }
                 ];
                 function fvEnsure() {
                     if (!state.invQ) state.invQ = {};
@@ -2278,7 +2297,8 @@
                     { id: 'exness', group: 'aff', title: '📈 Mở tài khoản Exness (link FrogVu)', url: 'https://one.exnessonelink.com/a/uetastql' },
                     { id: 'binance', group: 'aff', title: '🟡 Đăng ký Binance (link FrogVu)', url: 'https://www.binance.com/activity/referral-entry/CPA?ref=CPA_00NLZJMTZV&utm_medium=web_share_copy' }
                 );
-                const FOLLOW_REWARD = 50, FOLLOW_WAIT_MS = 8000;
+                const FOLLOW_REWARD = 50, AFF_REWARD = 500, FOLLOW_WAIT_MS = 8000;
+                function followReward(id) { const q = FOLLOW_QUESTS.find(function (x) { return x.id === id; }); return q && q.group === 'aff' ? AFF_REWARD : FOLLOW_REWARD; }
                 function renderFollowQuests() {
                     if (!state.follow) state.follow = {};
                     const now = Date.now();
@@ -2289,7 +2309,7 @@
                         const st = state.follow[q.id];
                         let btn;
                         if (st === true) btn = '<span class="px-2 py-0.5 rounded bg-frog-900 text-frog-400 font-extrabold text-[10px]">✓ Đã nhận</span>';
-                        else if (typeof st === 'number' && now - st >= FOLLOW_WAIT_MS) btn = `<button type="button" data-fv-follow-claim="${q.id}" class="fv-follow-claim gold-btn px-2 py-0.5 rounded font-black text-[10px]">Nhận +${FOLLOW_REWARD}</button>`;
+                        else if (typeof st === 'number' && now - st >= FOLLOW_WAIT_MS) btn = `<button type="button" data-fv-follow-claim="${q.id}" class="fv-follow-claim gold-btn px-2 py-0.5 rounded font-black text-[10px]">Nhận +${followReward(q.id)}</button>`;
                         else if (typeof st === 'number') btn = '<span class="text-[10px] text-amber-200/60 font-semibold">Đang chờ...</span>';
                         else btn = `<button type="button" data-fv-follow-open="${q.id}" class="fv-follow-open px-2.5 py-0.5 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold text-[10px]">Mở</button>`;
                         return `<div class="bg-wood-950/80 border border-gold-400/20 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1"><div class="font-bold text-[11px] text-amber-100 truncate">${q.title}</div>${btn}</div>`;
@@ -2316,9 +2336,10 @@
                         const id = c.getAttribute('data-fv-follow-claim');
                         if (state.follow && typeof state.follow[id] === 'number' && Date.now() - state.follow[id] >= FOLLOW_WAIT_MS) {
                             state.follow[id] = true;
-                            state.balance += FOLLOW_REWARD; state.totalEarned += FOLLOW_REWARD;
+                            const rw = followReward(id);
+                            state.balance += rw; state.totalEarned += rw;
                             SoundSystem.playTempleBell();
-                            showToast(`🙏 Cảm ơn bạn đã ủng hộ FrogVu! +${FOLLOW_REWARD} $FROG`);
+                            showToast(`🙏 Cảm ơn bạn đã ủng hộ FrogVu! +${rw} $FROG`);
                             renderAllUI();
                         }
                     }
