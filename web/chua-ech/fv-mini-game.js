@@ -310,14 +310,14 @@
 
     /* ============ 3. VÒNG QUAY BÁT QUÁI ============ */
     var WHEEL = [
-        { w: 8, sym: '☰', name: 'x2 tốc độ 1h', k: 'mine1h' },
-        { w: 20, sym: '☱', name: 'Hòm Công Đức', k: 'box' },
-        { w: 4, sym: '☲', name: 'Voucher net 1h', k: 'voucher' },
-        { w: 25, sym: '☳', name: 'Túi lộc +20', k: 'p20' },
-        { w: 12, sym: '☴', name: 'Túi lộc +80', k: 'p80' },
-        { w: 15, sym: '☵', name: 'x2 gõ mõ 10p', k: 'tap' },
-        { w: 10, sym: '☶', name: '+1 lượt xăm', k: 'xam' },
-        { w: 6, sym: '☷', name: '+1 lượt thả cá', k: 'koi' }
+        { w: 8, sym: '☰', name: 'x2 tốc độ 1h', l1: 'x2 đào', l2: '1 giờ', k: 'mine1h' },
+        { w: 20, sym: '☱', name: 'Hòm Công Đức', l1: 'Hòm', l2: 'Công Đức', k: 'box' },
+        { w: 4, sym: '☲', name: 'Voucher net 1h', l1: 'Voucher', l2: 'net 1h', k: 'voucher' },
+        { w: 25, sym: '☳', name: 'Túi lộc +20', l1: 'Túi lộc', l2: '+20', k: 'p20' },
+        { w: 12, sym: '☴', name: 'Túi lộc +80', l1: 'Túi lộc', l2: '+80', k: 'p80' },
+        { w: 15, sym: '☵', name: 'x2 gõ mõ 10p', l1: 'x2 gõ mõ', l2: '10 phút', k: 'tap' },
+        { w: 10, sym: '☶', name: '+1 lượt xăm', l1: '+1 lượt', l2: 'lắc xăm', k: 'xam' },
+        { w: 6, sym: '☷', name: '+1 lượt thả cá', l1: '+1 lượt', l2: 'thả cá', k: 'koi' }
     ];
     var COLORS = ['#7f1d1d', '#92400e', '#7f1d1d', '#92400e', '#7f1d1d', '#92400e', '#7f1d1d', '#92400e'];
     function wheelSvg() {
@@ -326,7 +326,8 @@
             var a0 = (i * 45 - 90 - 22.5) * Math.PI / 180, a1 = ((i + 1) * 45 - 90 - 22.5) * Math.PI / 180;
             s += '<path d="M0 0 L' + (96 * Math.cos(a0)).toFixed(2) + ' ' + (96 * Math.sin(a0)).toFixed(2) + ' A96 96 0 0 1 ' + (96 * Math.cos(a1)).toFixed(2) + ' ' + (96 * Math.sin(a1)).toFixed(2) + ' Z" fill="' + COLORS[i] + '" stroke="#fde047" stroke-width="1.2"/>';
             s += '<g transform="rotate(' + (i * 45) + ')"><text x="0" y="-70" text-anchor="middle" fill="#fde047" font-size="16" font-weight="900">' + WHEEL[i].sym + '</text>' +
-                '<text x="0" y="-52" text-anchor="middle" fill="#fef3c7" font-size="7.2" font-weight="700">' + WHEEL[i].name + '</text></g>';
+                '<text x="0" y="-55" text-anchor="middle" fill="#fef3c7" font-size="6.6" font-weight="700">' + WHEEL[i].l1 + '</text>' +
+                '<text x="0" y="-47" text-anchor="middle" fill="#fef3c7" font-size="6.6" font-weight="700">' + WHEEL[i].l2 + '</text></g>';
         }
         return s + '<circle r="96" fill="none" stroke="#fde047" stroke-width="3"/></svg>';
     }
