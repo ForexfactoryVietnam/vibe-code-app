@@ -740,6 +740,16 @@
                     </div>
                 </div>
 
+                <!-- ===== NHIỆM VỤ THEO DÕI KÊNH & THAM GIA CỘNG ĐỒNG FROGVU ===== -->
+                <div class="temple-card rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-xs text-gold-300">📢 Theo Dõi Kênh &amp; Vào Cộng Đồng FrogVu</span>
+                        <span class="text-[10px] text-amber-200/70">+50 $FROG mỗi kênh</span>
+                    </div>
+                    <div id="fvFollowQuests" class="space-y-1.5"></div>
+                    <p class="text-[9px] text-amber-200/55 px-0.5">Bấm "Mở" để theo dõi/tham gia, quay lại sau vài giây để nhận thưởng (1 lần mỗi kênh).</p>
+                </div>
+
                 <!-- ===== NHIỆM VỤ MỜI BẠN • LỘC KHÓA • HỒ SEN STAKE (điểm trong game) ===== -->
                 <div class="temple-card rounded-2xl p-3 space-y-2">
                     <div class="flex items-center justify-between">
@@ -2126,6 +2136,57 @@
                     if (!Array.isArray(state.vest)) state.vest = [];
                     if (!state.stake) state.stake = { amount: 0, last: Date.now(), pending: 0 };
                 }
+                const FOLLOW_QUESTS = [
+                    { id: 'tg', title: '✈️ Vào nhóm Telegram cộng đồng', url: 'https://t.me/Forexfactoryvietnam' },
+                    { id: 'yt', title: '▶️ Đăng ký YouTube @Frogvu', url: 'https://www.youtube.com/@Frogvu' },
+                    { id: 'tt', title: '🎵 Theo dõi TikTok @frogvufx', url: 'https://www.tiktok.com/@frogvufx' },
+                    { id: 'fb', title: '📘 Theo dõi Facebook FrogVu', url: 'https://www.facebook.com/JRFrogVu' },
+                    { id: 'x', title: '✖️ Theo dõi X @FrogvuX', url: 'https://x.com/FrogvuX' },
+                    { id: 'bn', title: '🟡 Theo dõi Binance Square', url: 'https://www.binance.com/vi/square/profile/Jrfrogvutrader' }
+                ];
+                const FOLLOW_REWARD = 50, FOLLOW_WAIT_MS = 8000;
+                function renderFollowQuests() {
+                    if (!state.follow) state.follow = {};
+                    const box = document.getElementById('fvFollowQuests');
+                    if (!box) return;
+                    const now = Date.now();
+                    box.innerHTML = FOLLOW_QUESTS.map(function (q) {
+                        const st = state.follow[q.id];
+                        let btn;
+                        if (st === true) btn = '<span class="px-2 py-0.5 rounded bg-frog-900 text-frog-400 font-extrabold text-[10px]">✓ Đã nhận</span>';
+                        else if (typeof st === 'number' && now - st >= FOLLOW_WAIT_MS) btn = `<button type="button" data-fv-follow-claim="${q.id}" class="fv-follow-claim gold-btn px-2 py-0.5 rounded font-black text-[10px]">Nhận +${FOLLOW_REWARD}</button>`;
+                        else if (typeof st === 'number') btn = '<span class="text-[10px] text-amber-200/60 font-semibold">Đang chờ...</span>';
+                        else btn = `<button type="button" data-fv-follow-open="${q.id}" class="fv-follow-open px-2.5 py-0.5 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold text-[10px]">Mở</button>`;
+                        return `<div class="bg-wood-950/80 border border-gold-400/20 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1"><div class="font-bold text-[11px] text-amber-100 truncate">${q.title}</div>${btn}</div>`;
+                    }).join('');
+                }
+                document.addEventListener('click', function (e) {
+                    const o = e.target.closest('.fv-follow-open');
+                    if (o) {
+                        const q = FOLLOW_QUESTS.find(function (x) { return x.id === o.getAttribute('data-fv-follow-open'); });
+                        if (!q) return;
+                        if (!state.follow) state.follow = {};
+                        const tgApp = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData ? window.Telegram.WebApp : null;
+                        if (tgApp && q.url.indexOf('https://t.me/') === 0) tgApp.openTelegramLink(q.url);
+                        else if (tgApp) tgApp.openLink(q.url);
+                        else window.open(q.url, '_blank', 'noopener');
+                        if (state.follow[q.id] !== true) state.follow[q.id] = Date.now();
+                        persistState(); renderFollowQuests();
+                        setTimeout(function () { try { renderFollowQuests(); } catch (err) {} }, FOLLOW_WAIT_MS + 200);
+                        return;
+                    }
+                    const c = e.target.closest('.fv-follow-claim');
+                    if (c) {
+                        const id = c.getAttribute('data-fv-follow-claim');
+                        if (state.follow && typeof state.follow[id] === 'number' && Date.now() - state.follow[id] >= FOLLOW_WAIT_MS) {
+                            state.follow[id] = true;
+                            state.balance += FOLLOW_REWARD; state.totalEarned += FOLLOW_REWARD;
+                            SoundSystem.playTempleBell();
+                            showToast(`🙏 Cảm ơn bạn đã ủng hộ FrogVu! +${FOLLOW_REWARD} $FROG`);
+                            renderAllUI();
+                        }
+                    }
+                });
                 function fvTodayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
                 function fvAccrueStake() {
                     fvEnsure();
@@ -2151,6 +2212,7 @@
                 }
                 function renderFvExtras() {
                     fvEnsure();
+                    renderFollowQuests();
                     const refs = state.activePeers || 0;
                     const c = document.getElementById('fvInvCount'); if (c) c.textContent = refs;
                     const box = document.getElementById('fvInviteQuests');
@@ -2280,7 +2342,7 @@
             }
         });
     </script>
-<script src="/chua-ech/fv-online.js?v=3"></script>
+<script src="/chua-ech/fv-online.js?v=4"></script>
 <section id="gioi-thieu-game" style="flex:0 0 100%;max-width:100%;box-sizing:border-box;padding:28px max(16px, calc(50% - 360px)) 36px;font:15px/1.65 'Be Vietnam Pro',sans-serif;color:#eadfc4">
 <h1 style="font-size:24px;line-height:1.3;color:#fcd34d;margin:0 0 10px">Chùa Ếch Đào Coin: game gõ mõ tích lộc miễn phí</h1>
 <p style="margin:0">Chùa Ếch Đào Coin là game gõ mõ vui nhộn do FrogVu làm. Bạn chạm vào Sư Thầy Ếch để gõ mõ, tích công đức thành điểm <strong>$FROG</strong>, để chùa tự đào điểm mỗi giờ, gieo quẻ cầu lộc và đua tên trên Bảng Vàng. Game chạy ngay trên trình duyệt điện thoại hoặc máy tính, không cần tải app.</p>
