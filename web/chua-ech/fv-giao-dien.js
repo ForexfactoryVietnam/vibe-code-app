@@ -94,7 +94,7 @@
     /* ---------- CSS ---------- */
     var css = '\
 :root{--fv-cream:#f3e7cf;--fv-gold:#e8b84a;--fv-ink:#120c08}\
-.font-display,#fvMg h3,#gioi-thieu-game h1,#gioi-thieu-game h2,#fvWelcome h1{font-family:"Noto Serif",Georgia,serif!important;letter-spacing:.01em}\
+#fvMg h3,#gioi-thieu-game h1,#gioi-thieu-game h2,#fvWelcome h1{font-family:"Noto Serif",Georgia,serif!important;letter-spacing:.01em}\
 .temple-card{background:linear-gradient(160deg,rgba(58,34,22,.88),rgba(20,12,8,.95))!important;border-color:rgba(232,184,74,.32)!important}\
 #fvLive{border-radius:999px!important;background:rgba(18,12,8,.78)!important;border-color:rgba(232,184,74,.35)!important;color:var(--fv-cream)!important}\
 #fvLunar{flex:none;font-size:10.5px;font-weight:700;color:var(--fv-gold);padding-left:8px;border-left:1px solid rgba(232,184,74,.3)}\
