@@ -26,6 +26,16 @@ const CATCH_GAP = 90;
 const CATCH_DAY = 40;
 const LAN_DAY = 3;
 const LIKE_DAY = 15;
+const HH_REWARD = 500;        // Thắp Hương Hộ: mỗi bên +500, 1 lần / bạn / ngày
+const STEAL_PCT = 0.10;        // Bắt Cóc Con Cóc Vàng: 10% công đức hôm nay của bạn
+const STEAL_MAX = 300;         // tối đa mỗi lần
+const STEAL_MIN_GAIN = 50;     // bạn phải có >= 50 công đức hôm nay mới bắt được
+const STOLEN_DAY = 2;          // mỗi người bị bắt tối đa 2 lần / ngày
+const VOUCHER_ON = true;       // đặt false để tắt voucher quán net FrogGaming
+const VOUCHER_DAY = 3;         // tối đa số voucher phát ra mỗi ngày (toàn chùa)
+const VOUCHER_GAP = 7 * 86400; // mỗi người tối đa 1 voucher / 7 ngày
+const VOUCHER_DAYS_VALID = 14;
+$VOU_FILE = "$DIR/vouchers.json";
 $LAN_FILE = "$DIR/lanterns.json";
 
 function care_view($p) {
@@ -222,9 +232,14 @@ if ($action === 'sync') {
     $taps = max(0, (int)($_POST['taps'] ?? 0));
     $state = (string)($_POST['state'] ?? '');
     $staked = max(0, min(100000, (float)($_POST['staked'] ?? 0)));
-    out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $staked, $now) {
+    $beacon = !empty($_POST['b']);
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $staked, $now, $beacon) {
         if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
         $p = &$db['players'][$pid];
+        $taken = (float)($p['taken'] ?? 0);
+        if ($taken > 0) $total = max(0, $total - $taken);   // điểm bị bạn bè "bắt cóc" chưa trừ ở máy người chơi
+        $news = [];
+        if (!$beacon) { if ($taken > 0) $p['taken'] = 0; $news = $p['inbox'] ?? []; $p['inbox'] = []; } else { $taken = 0; }
         $dk = date('Ymd', $now); $wk = date('oW', $now);
         if (($p['dk'] ?? '') !== $dk) { $p['dk'] = $dk; $p['ds'] = $p['score']; }
         if (($p['wk'] ?? '') !== $wk) { $p['wk'] = $wk; $p['ws'] = $p['score']; }
@@ -242,7 +257,7 @@ if ($action === 'sync') {
         $p['seen'] = $now;
         if ($state !== '' && strlen($state) < 80000 && json_decode($state) !== null) save_state($pid, $state);
         $save = true;
-        return (['ok' => true, 'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'capped' => $total > $allowed, 'gift' => $gift]);
+        return (['ok' => true, 'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'capped' => $total > $allowed, 'gift' => $gift, 'taken' => round($taken, 4), 'news' => $news]);
     }));
 }
 
@@ -358,6 +373,108 @@ if ($action === 'act' || $action === 'lantern' || $action === 'like') {
         $res['care'] = care_view($p);
         return $res;
     }));
+}
+
+/* ---------- Vòng Tròn Thiện Duyên: thăm Am Tu bạn bè ---------- */
+function friends_of($db, $pid) {
+    $out = [];
+    $me = $db['players'][$pid] ?? null; if (!$me) return $out;
+    if (!empty($me['by']) && isset($db['players'][$me['by']])) $out[$me['by']] = true;
+    foreach ($db['players'] as $id => $p) if (($p['by'] ?? '') === $pid) $out[$id] = true;
+    unset($out[$pid]);
+    return array_keys($out);
+}
+function today_gain($p, $today) { return ($p['dk'] ?? '') === $today ? max(0, $p['score'] - ($p['ds'] ?? $p['score'])) : 0; }
+function push_news(&$p, $msg) { $p['inbox'] = array_slice(array_merge($p['inbox'] ?? [], [$msg]), -10); }
+function friend_view($db, $pid, $fid, $now) {
+    $f = $db['players'][$fid]; $me = $db['players'][$pid]; $today = date('Ymd', $now);
+    $g = today_gain($f, $today);
+    $amt = floor(min(STEAL_MAX, $g * STEAL_PCT));
+    $stolen = (($f['st_day'] ?? '') === $today) ? ($f['st_n'] ?? 0) : 0;
+    return ['pid' => $fid, 'name' => $f['name'], 'score' => round($f['score']), 'today' => round($g), 'on' => ($now - ($f['seen'] ?? 0)) < ONLINE_SEC,
+            'hh' => (($me['hh'][$fid] ?? '') !== $today), 'steal' => (($me['sc'][$fid] ?? '') !== $today) && $g >= STEAL_MIN_GAIN && $stolen < STOLEN_DAY && $amt >= 5,
+            'amt' => $amt, 'by' => ($me['by'] ?? '') === $fid];
+}
+if ($action === 'friends' || $action === 'social') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $fid = preg_replace('/[^a-z0-9]/i', '', $_POST['id'] ?? '');
+    $kind = (string)($_POST['kind'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($action, $pid, $tok, $fid, $kind, $now) {
+        if (!check_token($db, $pid, $tok)) fail('Đăng nhập để thăm Am Tu bạn bè', 401);
+        $list = friends_of($db, $pid);
+        if ($action === 'friends') {
+            $rows = [];
+            foreach ($list as $id) $rows[] = friend_view($db, $pid, $id, $now);
+            usort($rows, function ($a, $b) { return ($b['on'] <=> $a['on']) ?: ($b['today'] <=> $a['today']); });
+            return ['ok' => true, 'friends' => array_slice($rows, 0, 50)];
+        }
+        if (!in_array($fid, $list, true)) fail('Chỉ thăm được Am Tu của bạn trong Vòng Tròn Thiện Duyên');
+        $today = date('Ymd', $now);
+        $me = &$db['players'][$pid]; $f = &$db['players'][$fid];
+        $v = friend_view($db, $pid, $fid, $now);
+        $res = ['ok' => true, 'reward' => 0];
+        if ($kind === 'hh') {
+            if (!$v['hh']) fail('Hôm nay bạn đã thắp hương hộ ' . $f['name'] . ' rồi');
+            $me['hh'] = array_filter($me['hh'] ?? [], function ($d) use ($today) { return $d === $today; });
+            $me['hh'][$fid] = $today;
+            $res['reward'] = grant($me, HH_REWARD);
+            $f['gift'] = ($f['gift'] ?? 0) + HH_REWARD;
+            push_news($f, '🙏 ' . $me['name'] . ' vừa thắp hương hộ Am Tu của bạn: +' . HH_REWARD . ' $FROG');
+            $res['msg'] = '🙏 Đã thắp hương hộ ' . $f['name'] . ': cả hai cùng +' . HH_REWARD . ' $FROG';
+        } elseif ($kind === 'steal') {
+            if (($me['sc'][$fid] ?? '') === $today) fail('Hôm nay bạn đã bắt cóc ở Am Tu này rồi');
+            if (!$v['steal']) fail('Con Cóc Vàng của ' . $f['name'] . ' chưa đủ béo, quay lại sau nhé');
+            $amt = $v['amt'];
+            $me['sc'] = array_filter($me['sc'] ?? [], function ($d) use ($today) { return $d === $today; });
+            $me['sc'][$fid] = $today;
+            if (($f['st_day'] ?? '') !== $today) { $f['st_day'] = $today; $f['st_n'] = 0; }
+            $f['st_n']++;
+            $f['score'] = round(max(0, $f['score'] - $amt), 4);
+            $f['taken'] = ($f['taken'] ?? 0) + $amt;
+            push_news($f, '🐸 ' . $me['name'] . ' vừa bắt cóc Con Cóc Vàng của bạn: −' . $amt . ' $FROG. Ghé Am Tu họ bắt lại nhé!');
+            $res['reward'] = grant($me, $amt);
+            $res['msg'] = '🐸 Bắt được Con Cóc Vàng của ' . $f['name'] . ': +' . $amt . ' $FROG';
+        } else fail('Hành động không hợp lệ');
+        $save = true;
+        $res['friend'] = friend_view($db, $pid, $fid, $now);
+        return $res;
+    }));
+}
+
+/* ---------- Voucher 1 giờ chơi net FrogGaming (máy chủ cấp mã, quán xác nhận) ---------- */
+if ($action === 'voucher') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $src = ($_POST['src'] ?? '') === 'koi' ? 'koi' : 'wheel';
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $src, $now) {
+        global $VOU_FILE;
+        if (!VOUCHER_ON) return ['ok' => true, 'won' => false, 'why' => 'off'];
+        if (!check_token($db, $pid, $tok)) fail('Đăng nhập để nhận voucher', 401);
+        $p = &$db['players'][$pid];
+        if ($now - ($p['vou_t'] ?? 0) < VOUCHER_GAP) return ['ok' => true, 'won' => false, 'why' => 'gap'];
+        $list = is_file($VOU_FILE) ? json_decode(file_get_contents($VOU_FILE), true) : [];
+        if (!is_array($list)) $list = [];
+        $today = date('Ymd', $now); $n = 0;
+        foreach ($list as $v) if (date('Ymd', $v['t']) === $today) $n++;
+        if ($n >= VOUCHER_DAY) return ['ok' => true, 'won' => false, 'why' => 'cap'];
+        if (random_int(1, 100) > 50) return ['ok' => true, 'won' => false, 'why' => 'luck'];
+        $alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; $code = 'FG-';
+        for ($i = 0; $i < 6; $i++) $code .= $alpha[random_int(0, strlen($alpha) - 1)];
+        $exp = $now + VOUCHER_DAYS_VALID * 86400;
+        array_unshift($list, ['code' => $code, 'pid' => $pid, 'name' => $p['name'], 't' => $now, 'exp' => $exp, 'src' => $src, 'used' => false]);
+        file_put_contents($VOU_FILE, json_encode(array_slice($list, 0, 2000), JSON_UNESCAPED_UNICODE), LOCK_EX);
+        $p['vou_t'] = $now; $save = true;
+        return ['ok' => true, 'won' => true, 'code' => $code, 'name' => $p['name'], 'exp' => date('d/m/Y', $exp)];
+    }));
+}
+if ($action === 'vcheck') {
+    $code = strtoupper(preg_replace('/[^A-Z0-9-]/i', '', $_GET['code'] ?? ''));
+    $list = is_file($VOU_FILE) ? json_decode(file_get_contents($VOU_FILE), true) : [];
+    foreach ((array)$list as $v) {
+        if ($v['code'] === $code) out(['ok' => true, 'valid' => !$v['used'] && time() < $v['exp'], 'name' => $v['name'], 'issued' => date('d/m/Y H:i', $v['t']), 'exp' => date('d/m/Y', $v['exp']), 'used' => $v['used']]);
+    }
+    out(['ok' => true, 'valid' => false]);
 }
 
 if ($action === 'care') {

@@ -75,7 +75,7 @@
         var s = G().getState();
         var data = { pid: auth.pid, tok: auth.tok, total: (s.totalEarned || 0).toFixed(4), taps: s.tapCount || 0, staked: (s.stake && s.stake.amount) || 0, state: JSON.stringify(s) };
         if (beacon && navigator.sendBeacon) {
-            var fd = new FormData(); fd.append('action', 'sync');
+            var fd = new FormData(); fd.append('action', 'sync'); fd.append('b', '1');
             Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
             navigator.sendBeacon(API, fd);
             return;
@@ -84,7 +84,15 @@
         syncing = true;
         api('sync', data).then(function (r) {
             syncing = false;
-            if (r && r.ok) { G().setPeers(r.referrals); if (r.gift > 0) G().reward(r.gift, '❤️ Có người tiếp sức đèn hoa đăng của bạn: +' + fmt(r.gift) + ' $FROG'); }
+            if (r && r.ok) {
+                G().setPeers(r.referrals);
+                var news = r.news || [];
+                if (r.taken > 0) { var st = G().getState(); st.balance = Math.max(0, st.balance - r.taken); st.totalEarned = Math.max(0, st.totalEarned - r.taken); G().save(); }
+                if (r.gift > 0) G().reward(r.gift, news.length ? null : '❤️ Có người tiếp sức đèn hoa đăng của bạn: +' + fmt(r.gift) + ' $FROG');
+                else if (r.taken > 0) G().reward(0);
+                news.forEach(function (m, i) { setTimeout(function () { toast(m); }, i * 2600); });
+                if (news.length) window.dispatchEvent(new Event('fv-friends'));
+            }
             else if (r && /hết hạn/.test(r.error || '')) { auth = null; saveAuth(); updateAccountUI(); if (inTg) tgLogin(); }
         });
     }

@@ -17,6 +17,10 @@ Game gõ mõ tích công đức của FrogVu, chơi miễn phí trên web và tr
 - Nhiệm vụ theo dõi kênh FrogVu và nhiệm vụ đối tác.
 - Chăm chùa (`fv-cham-chua.js`): thắp hương theo chuỗi ngày, tưới cây bồ đề, thả đèn hoa đăng có thả tim, sự kiện Tâm Ma.
 - Hòm Công Đức: mã VietQR ủng hộ thật; ủng hộ không cộng điểm hay thứ hạng.
+- Hiệu ứng (`fv-hieu-ung.js`): dải số liệu trực tiếp, Sư Thầy Ếch tiến hóa 4 cấp, ngày/đêm theo giờ Việt Nam, mưa lộc, gõ nhịp Perfect x3–x5.
+- Mini-game (`fv-mini-game.js`): Lắc Ống Xăm (cảm biến chuyển động, vuốt khi không có), Thả Cá Vũ Môn, Vòng Quay Bát Quái (100 tiếng mõ = 1 lượt). Lượt miễn phí mỗi ngày, +1 lượt cho mỗi bạn đã mời.
+- Voucher 1 giờ chơi net FrogGaming: máy chủ cấp mã (giới hạn `VOUCHER_DAY`/ngày, 1 mã/người/7 ngày), quán kiểm tra tại `kiem-tra-voucher.html`. Tắt bằng `VOUCHER_ON = false` trong `api.php`; danh sách mã ở `~/fv-data/chua-ech/vouchers.json`.
+- Am Tu bạn bè (`fv-am-tu.js`): Thắp Hương Hộ (cả hai +500/ngày) và Bắt Cóc Con Cóc Vàng (10% công đức hôm nay, tối đa 300, mỗi người bị bắt tối đa 2 lần/ngày), chỉ giữa người mời và người được mời.
 - Mục SEO và tóm tắt sách trắng FrogVu PQC-BTC ở cuối trang (JSON-LD VideoGame, FAQPage, TechArticle).
 
 ## Cấu trúc
@@ -24,10 +28,14 @@ Game gõ mõ tích công đức của FrogVu, chơi miễn phí trên web và tr
 | File | Vai trò |
 |---|---|
 | `index.html` | Toàn bộ game (Tailwind CDN), mục giới thiệu/SEO |
-| `api.php` | API PHP: register, login, tg, sync, board, act, lantern, like, lanterns, care |
+| `api.php` | API PHP: register, login, tg, sync, board, act, lantern, like, lanterns, care, friends, social, voucher, vcheck |
 | `fv-online.js` | Đăng nhập, đồng bộ điểm, Bảng Vàng, link mời |
 | `fv-cham-chua.js` | Nhiệm vụ chăm chùa |
 | `fv-nhac-thien.js` | Nhạc thiền tự sinh |
+| `fv-hieu-ung.js` | Hiệu ứng hình ảnh, số liệu trực tiếp, gõ nhịp |
+| `fv-mini-game.js` | 3 mini-game ở sảnh chùa |
+| `fv-am-tu.js` | Am Tu bạn bè |
+| `kiem-tra-voucher.html` | Trang quán kiểm tra mã voucher |
 | `anh-chia-se.jpg`, `qr-ung-ho.jpg` | Ảnh chia sẻ và mã QR ủng hộ |
 
 ## Cài lên hosting PHP (cPanel)
