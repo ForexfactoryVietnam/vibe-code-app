@@ -21,6 +21,34 @@ const MAX_RATE_PER_SEC = 25;   // trần $FROG tăng mỗi giây giữa 2 lần 
 const GRACE = 300;             // dư thêm mỗi lần đồng bộ
 const ONLINE_SEC = 300;
 const MAX_REF = 8;
+const WATER_SEC = 4 * 3600;
+const CATCH_GAP = 90;
+const CATCH_DAY = 40;
+const LAN_DAY = 3;
+const LIKE_DAY = 15;
+$LAN_FILE = "$DIR/lanterns.json";
+
+function care_view($p) {
+    $c = $p['care'] ?? [];
+    return ['inc_day' => $c['inc_day'] ?? '', 'streak' => $c['streak'] ?? 0, 'w_last' => $c['w_last'] ?? 0,
+            'stage' => $c['stage'] ?? 0, 'lvl' => $c['lvl'] ?? 0, 'now' => time()];
+}
+function grant(&$p, $amt) { $p['bonus'] = ($p['bonus'] ?? 0) + $amt; return $amt; }
+function bad_text($t) {
+    if (preg_match('~(https?:|www\.|\.(com|net|vn|org|io|xyz|me|link|info)\b|t\.me|@\w|zalo|\d{8,})~iu', $t)) return 'Lời chúc không được chứa link, số điện thoại hay tài khoản';
+    $low = mb_strtolower($t);
+    $plain = preg_replace('/[^\p{L}\p{N} ]/u', '', $low);
+    $bad = ['địt','đụ','lồn','cặc','buồi','đéo','đĩ','fuck','shit','bitch','vcl','vkl','clm','dmm','đmm','đcm','dcm','con chó','óc chó','ngu như','súc vật','đm','dm','cc','vl','lừa đảo','scam'];
+    foreach ($bad as $w) {
+        if (preg_match('/(^|\s)' . preg_quote($w, '/') . '(\s|$)/u', ' ' . $plain . ' ')) return 'Lời chúc có từ ngữ không phù hợp';
+    }
+    return '';
+}
+function lan_load() { global $LAN_FILE; $a = is_file($LAN_FILE) ? json_decode(file_get_contents($LAN_FILE), true) : []; return is_array($a) ? $a : []; }
+function lan_public($l, $pid) {
+    return ['id' => $l['id'], 'name' => $l['name'], 'text' => $l['text'], 'likes' => count($l['by'] ?? []), 't' => $l['t'],
+            'mine' => $l['pid'] === $pid, 'liked' => in_array($pid, $l['by'] ?? [], true)];
+}
 
 function out($a, $code = 200) {
     http_response_code($code);
@@ -56,6 +84,11 @@ function clean_name($n) {
     $n = trim(preg_replace('/\s+/u', ' ', $n));
     return mb_substr($n, 0, 24);
 }
+function clean_name_long($t) {
+    $t = preg_replace('/[\x00-\x1F\x7F<>"\'&`\\\\]/u', '', (string)$t);
+    $t = trim(preg_replace('/\s+/u', ' ', $t));
+    return mb_substr($t, 0, 80);
+}
 function new_token(&$p) {
     $tok = bin2hex(random_bytes(24));
     $p['toks'] = array_slice(array_merge([hash('sha256', $tok)], $p['toks'] ?? []), 0, 5);
@@ -87,7 +120,7 @@ function save_state($pid, $json) {
 function auth_reply($db, $pid, $tok) {
     $p = $db['players'][$pid];
     return (['ok' => true, 'pid' => $pid, 'tok' => $tok, 'name' => $p['name'], 'src' => $p['src'],
-         'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'state' => load_state($pid)]);
+         'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'state' => load_state($pid), 'care' => care_view($p)]);
 }
 function new_player(&$db, $pid, $name, $src) {
     $now = time();
@@ -196,15 +229,20 @@ if ($action === 'sync') {
         if (($p['dk'] ?? '') !== $dk) { $p['dk'] = $dk; $p['ds'] = $p['score']; }
         if (($p['wk'] ?? '') !== $wk) { $p['wk'] = $wk; $p['ws'] = $p['score']; }
         $elapsed = min(3 * 86400, max(0, $now - ($p['sync'] ?? $now)));
-        $allowed = $p['score'] + $elapsed * MAX_RATE_PER_SEC + GRACE;
-        $p['score'] = round(max($p['score'], min($total, $allowed)), 4);
+        $base = $p['score'] + min($elapsed, 900) * MAX_RATE_PER_SEC + $elapsed * 0.5 + GRACE;
+        $allowed = $base + ($p['bonus'] ?? 0);
+        $newScore = max($p['score'], min($total, $allowed));
+        $p['bonus'] = max(0, ($p['bonus'] ?? 0) - max(0, $newScore - $base));
+        $p['score'] = round($newScore, 4);
+        $gift = $p['gift'] ?? 0;
+        if ($gift > 0) { $p['bonus'] = ($p['bonus'] ?? 0) + $gift; $p['gift'] = 0; }
         $p['taps'] = max($p['taps'] ?? 0, min($taps, ($p['taps'] ?? 0) + $elapsed * 15 + 200));
         $p['staked'] = round(min($staked, $p['score']), 2);
         $p['sync'] = $now;
         $p['seen'] = $now;
         if ($state !== '' && strlen($state) < 80000 && json_decode($state) !== null) save_state($pid, $state);
         $save = true;
-        return (['ok' => true, 'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'capped' => $total > $allowed]);
+        return (['ok' => true, 'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'capped' => $total > $allowed, 'gift' => $gift]);
     }));
 }
 
@@ -240,6 +278,102 @@ if ($action === 'board') {
              'stats' => ['players' => count($db['players']), 'online' => $online, 'today' => $today, 'total' => round($sum, 2), 'staked' => round($staked, 2), 'stakers' => $stakers],
              'me' => $me];
     }, false));
+}
+
+
+if ($action === 'act' || $action === 'lantern' || $action === 'like') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $kind = (string)($_POST['kind'] ?? '');
+    $text = clean_name_long($_POST['text'] ?? '');
+    $lid = preg_replace('/[^a-z0-9]/i', '', $_POST['id'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($action, $pid, $tok, $kind, $text, $lid, $now) {
+        global $LAN_FILE;
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        $p = &$db['players'][$pid];
+        if (!isset($p['care'])) $p['care'] = [];
+        $c = &$p['care'];
+        $today = date('Ymd', $now);
+        $res = ['ok' => true, 'reward' => 0];
+        if ($action === 'act' && $kind === 'incense') {
+            if (($c['inc_day'] ?? '') === $today) fail('Hôm nay bạn đã thắp hương rồi, mai quay lại nhé');
+            $yday = date('Ymd', $now - 86400);
+            $c['streak'] = (($c['inc_day'] ?? '') === $yday) ? ($c['streak'] ?? 0) + 1 : 1;
+            $c['inc_day'] = $today;
+            $m = $c['streak'] % 7;
+            $res['reward'] = grant($p, $m === 0 ? 1000 : ($m === 3 ? 300 : 30));
+            $res['chest'] = ($m === 0 || $m === 3);
+        } elseif ($action === 'act' && $kind === 'water') {
+            if (($c['stage'] ?? 0) >= 3) fail('Cây đã nở hoa, hãy thu hoạch trước');
+            if ($now - ($c['w_last'] ?? 0) < WATER_SEC) fail('Cây vừa được tưới, chờ thêm một lúc nhé');
+            $c['w_last'] = $now;
+            $c['stage'] = ($c['stage'] ?? 0) + 1;
+            $res['reward'] = grant($p, 10);
+        } elseif ($action === 'act' && $kind === 'harvest') {
+            if (($c['stage'] ?? 0) < 3) fail('Cây chưa nở hoa');
+            $c['stage'] = 0;
+            $c['lvl'] = ($c['lvl'] ?? 0) + 1;
+            $res['reward'] = grant($p, 500);
+        } elseif ($action === 'act' && $kind === 'catch') {
+            if (($c['catch_day'] ?? '') !== $today) { $c['catch_day'] = $today; $c['catch_n'] = 0; }
+            if ($now - ($c['catch_last'] ?? 0) < CATCH_GAP || ($c['catch_n'] ?? 0) >= CATCH_DAY) fail('Tâm Ma đã bỏ chạy');
+            $c['catch_last'] = $now;
+            $c['catch_n'] = ($c['catch_n'] ?? 0) + 1;
+            $res['reward'] = grant($p, max(0, min(80, (int)($_POST['amt'] ?? 0))));
+        } elseif ($action === 'lantern') {
+            if (mb_strlen($text) < 3) fail('Lời chúc cần ít nhất 3 ký tự');
+            $why = bad_text($text);
+            if ($why) fail($why);
+            if (($c['lan_day'] ?? '') !== $today) { $c['lan_day'] = $today; $c['lan_n'] = 0; }
+            if (($c['lan_n'] ?? 0) >= LAN_DAY) fail('Mỗi ngày thả tối đa ' . LAN_DAY . ' đèn');
+            $c['lan_n']++;
+            $lans = lan_load();
+            $l = ['id' => bin2hex(random_bytes(5)), 'pid' => $pid, 'name' => $p['name'], 'text' => $text, 't' => $now, 'by' => []];
+            array_unshift($lans, $l);
+            file_put_contents($LAN_FILE, json_encode(array_slice($lans, 0, 200), JSON_UNESCAPED_UNICODE), LOCK_EX);
+            $res['reward'] = grant($p, 20);
+            $res['lantern'] = lan_public($l, $pid);
+        } elseif ($action === 'like') {
+            if (($c['like_day'] ?? '') !== $today) { $c['like_day'] = $today; $c['like_n'] = 0; }
+            if (($c['like_n'] ?? 0) >= LIKE_DAY) fail('Hôm nay bạn đã tiếp sức đủ ' . LIKE_DAY . ' lần');
+            $lans = lan_load(); $found = false;
+            foreach ($lans as &$l) {
+                if ($l['id'] !== $lid) continue;
+                $found = true;
+                if ($l['pid'] === $pid) fail('Không thể tự tiếp sức đèn của mình');
+                if (in_array($pid, $l['by'] ?? [], true)) fail('Bạn đã tiếp sức đèn này rồi');
+                $l['by'][] = $pid;
+                if (isset($db['players'][$l['pid']])) $db['players'][$l['pid']]['gift'] = ($db['players'][$l['pid']]['gift'] ?? 0) + 10;
+                $res['lantern'] = lan_public($l, $pid);
+            }
+            unset($l);
+            if (!$found) fail('Đèn đã trôi xa');
+            file_put_contents($LAN_FILE, json_encode($lans, JSON_UNESCAPED_UNICODE), LOCK_EX);
+            $c['like_n']++;
+            $res['reward'] = grant($p, 10);
+        } else {
+            fail('Hành động không hợp lệ');
+        }
+        $save = true;
+        $res['care'] = care_view($p);
+        return $res;
+    }));
+}
+
+if ($action === 'care') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok) {
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        return ['ok' => true, 'care' => care_view($db['players'][$pid])];
+    }, false));
+}
+
+if ($action === 'lanterns') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_GET['pid'] ?? '');
+    $out = [];
+    foreach (lan_load() as $l) { if (time() - $l['t'] > 86400 * 2) break; $out[] = lan_public($l, $pid); if (count($out) >= 30) break; }
+    out(['ok' => true, 'lanterns' => $out]);
 }
 
 fail('Yêu cầu không hợp lệ');

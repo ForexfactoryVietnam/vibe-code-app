@@ -33,11 +33,14 @@
             .catch(function () { return { ok: false, error: 'Mất kết nối máy chủ' }; });
     }
 
+    window.__fvApi = function (action, data) { return api(action, Object.assign({ pid: auth ? auth.pid : '', tok: auth ? auth.tok : '' }, data || {})); };
     function saveAuth() { try { localStorage.setItem(LS_AUTH, JSON.stringify(auth)); } catch (e) {} }
 
     function onAuthed(res) {
         auth = { pid: res.pid, tok: res.tok, name: res.name, src: res.src };
         window.__fvAuthed = true;
+        window.__fvAuthInfo = auth;
+        if (res.care) { window.__fvCare = res.care; document.dispatchEvent(new CustomEvent('fv-care', { detail: res.care })); }
         saveAuth();
         if (res.state && G()) {
             try {
@@ -81,7 +84,7 @@
         syncing = true;
         api('sync', data).then(function (r) {
             syncing = false;
-            if (r && r.ok) { G().setPeers(r.referrals); }
+            if (r && r.ok) { G().setPeers(r.referrals); if (r.gift > 0) G().reward(r.gift, '❤️ Có người tiếp sức đèn hoa đăng của bạn: +' + fmt(r.gift) + ' $FROG'); }
             else if (r && /hết hạn/.test(r.error || '')) { auth = null; saveAuth(); updateAccountUI(); if (inTg) tgLogin(); }
         });
     }
@@ -157,7 +160,7 @@
         $('fvAuthClose').onclick = function () { m.remove(); };
         if (auth) {
             var lo = $('fvLogout');
-            if (lo) lo.onclick = function () { sync(); auth = null; window.__fvAuthed = false; saveAuth(); G().setPeers(0); updateAccountUI(); loadBoard(); m.remove(); toast('Đã đăng xuất'); };
+            if (lo) lo.onclick = function () { sync(); auth = null; window.__fvAuthed = false; window.__fvAuthInfo = null; saveAuth(); G().setPeers(0); updateAccountUI(); loadBoard(); m.remove(); toast('Đã đăng xuất'); };
             return;
         }
         function go(action) {
@@ -184,6 +187,8 @@
             tgLogin();
         } else if (auth) {
             window.__fvAuthed = true;
+            window.__fvAuthInfo = auth;
+            api('care', { pid: auth.pid, tok: auth.tok }).then(function (r) { if (r && r.ok) { window.__fvCare = r.care; document.dispatchEvent(new CustomEvent('fv-care', { detail: r.care })); } });
             sync();
         } else {
             G().setPeers(0);
