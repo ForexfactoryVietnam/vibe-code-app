@@ -69,7 +69,7 @@
     function sync(beacon) {
         if (!auth || !G()) return;
         var s = G().getState();
-        var data = { pid: auth.pid, tok: auth.tok, total: (s.totalEarned || 0).toFixed(4), taps: s.tapCount || 0, state: JSON.stringify(s) };
+        var data = { pid: auth.pid, tok: auth.tok, total: (s.totalEarned || 0).toFixed(4), taps: s.tapCount || 0, staked: (s.stake && s.stake.amount) || 0, state: JSON.stringify(s) };
         if (beacon && navigator.sendBeacon) {
             var fd = new FormData(); fd.append('action', 'sync');
             Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });

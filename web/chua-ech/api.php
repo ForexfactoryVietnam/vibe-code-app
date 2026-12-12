@@ -186,13 +186,15 @@ if ($action === 'sync') {
     $total = max(0, (float)($_POST['total'] ?? 0));
     $taps = max(0, (int)($_POST['taps'] ?? 0));
     $state = (string)($_POST['state'] ?? '');
-    out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $now) {
+    $staked = max(0, min(100000, (float)($_POST['staked'] ?? 0)));
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $staked, $now) {
         if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
         $p = &$db['players'][$pid];
         $elapsed = min(3 * 86400, max(0, $now - ($p['sync'] ?? $now)));
         $allowed = $p['score'] + $elapsed * MAX_RATE_PER_SEC + GRACE;
         $p['score'] = round(max($p['score'], min($total, $allowed)), 4);
         $p['taps'] = max($p['taps'] ?? 0, min($taps, ($p['taps'] ?? 0) + $elapsed * 15 + 200));
+        $p['staked'] = round(min($staked, $p['score']), 2);
         $p['sync'] = $now;
         $p['seen'] = $now;
         if ($state !== '' && strlen($state) < 80000 && json_decode($state) !== null) save_state($pid, $state);
@@ -206,11 +208,12 @@ if ($action === 'board') {
     out(db_tx(function (&$db, &$save) use ($pid, $now) {
         $ps = $db['players'];
         uasort($ps, function ($a, $b) { return $b['score'] <=> $a['score']; });
-        $top = []; $rank = 0; $myRank = null; $sum = 0; $online = 0; $today = 0;
+        $top = []; $rank = 0; $myRank = null; $sum = 0; $online = 0; $today = 0; $staked = 0; $stakers = 0;
         $dayStart = strtotime('today', $now);
         foreach ($ps as $id => $p) {
             $rank++;
             $sum += $p['score'];
+            if (($p['staked'] ?? 0) > 0) { $staked += $p['staked']; $stakers++; }
             if ($now - ($p['seen'] ?? 0) <= ONLINE_SEC) $online++;
             if (($p['created'] ?? 0) >= $dayStart) $today++;
             if ($id === $pid) $myRank = $rank;
@@ -221,7 +224,7 @@ if ($action === 'board') {
         $recent = [];
         foreach (array_slice($recentArr, 0, 6, true) as $id => $p) $recent[] = ['name' => $p['name'], 'score' => round($p['score'], 2)];
         return (['ok' => true, 'top' => $top, 'recent' => $recent,
-             'stats' => ['players' => count($ps), 'online' => $online, 'today' => $today, 'total' => round($sum, 2)],
+             'stats' => ['players' => count($ps), 'online' => $online, 'today' => $today, 'total' => round($sum, 2), 'staked' => round($staked, 2), 'stakers' => $stakers],
              'me' => $myRank ? ['pid' => $pid, 'rank' => $myRank] : null]);
     }, false));
 }
