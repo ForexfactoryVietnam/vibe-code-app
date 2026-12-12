@@ -86,8 +86,16 @@
         });
     }
 
+    var period = 'day';
+    try { period = localStorage.getItem('fv_board_period') || 'day'; } catch (e) {}
+    function styleperiod() {
+        document.querySelectorAll('.fv-period-btn').forEach(function (b) {
+            var on = b.getAttribute('data-fv-period') === period;
+            b.className = 'fv-period-btn py-1.5 rounded-lg cursor-pointer ' + (on ? 'bg-vermilion-800 text-gold-300 border border-gold-400/40' : 'text-amber-100/70');
+        });
+    }
     function loadBoard() {
-        fetch(API + '?action=board&pid=' + encodeURIComponent(auth ? auth.pid : ''), { cache: 'no-store' })
+        fetch(API + '?action=board&period=' + period + '&pid=' + encodeURIComponent(auth ? auth.pid : ''), { cache: 'no-store' })
             .then(function (r) { return r.json(); })
             .then(function (b) {
                 if (!b || !b.ok) return;
@@ -98,9 +106,16 @@
                 if ($('fvStatOnline')) $('fvStatOnline').textContent = fmt(st.online);
                 if ($('fvStatToday')) $('fvStatToday').textContent = fmt(st.today);
                 if ($('fvStatTotal')) $('fvStatTotal').textContent = fmt(st.total);
-                if ($('fvStatMyRank')) $('fvStatMyRank').textContent = auth ? (b.me ? '#' + b.me.rank + ' / ' + fmt(st.players) : 'đang cập nhật') : 'Chưa đăng nhập';
+                var label = { day: 'hôm nay', week: 'tuần này', all: 'mọi lúc' }[b.period] || '';
+                var rankTxt = !auth ? 'Đăng nhập để ghi danh'
+                    : (b.me && b.me.rank ? '#' + b.me.rank + ' ' + label + ' (' + (b.period === 'all' ? '' : '+') + fmt(b.me.score) + ' $FROG)' : 'Chưa có điểm ' + label + ', gõ mõ để lên top!');
+                if ($('fvMyRankText')) $('fvMyRankText').textContent = rankTxt;
+                if ($('fvStatMyRank')) $('fvStatMyRank').textContent = rankTxt;
+                if ($('fvBoardTime')) $('fvBoardTime').textContent = 'cập nhật ' + (b.time || '');
+                styleperiod();
             }).catch(function () {});
     }
+    function hallVisible() { var h = $('ledgerView-hall'); return h && !h.classList.contains('hidden') && h.offsetParent !== null; }
 
     function tgLogin() {
         return api('tg', { initData: tg.initData, ref: ref }).then(function (r) {
@@ -175,7 +190,18 @@
         }
         loadBoard();
         setInterval(sync, 30000);
-        setInterval(loadBoard, 60000);
+        var tick = 0;
+        setInterval(function () { tick++; if (hallVisible() || tick % 6 === 0) loadBoard(); }, 10000);
+        styleperiod();
+        document.addEventListener('click', function (e) {
+            var pb = e.target.closest('.fv-period-btn');
+            if (pb) { period = pb.getAttribute('data-fv-period'); try { localStorage.setItem('fv_board_period', period); } catch (er) {} styleperiod(); loadBoard(); return; }
+            if (e.target.closest('[data-fv-open-board]')) { G().openBoard(); loadBoard(); return; }
+            if (e.target.closest('#fvCopyStk')) {
+                var t = '1995889999999';
+                (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('📋 Đã copy số tài khoản MB Bank'); }, function () { toast('Số tài khoản: ' + t); });
+            }
+        });
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sync(true); else loadBoard(); });
         window.addEventListener('pagehide', function () { sync(true); });
         if (!inTg && !auth) {

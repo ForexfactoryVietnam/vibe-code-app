@@ -8,6 +8,7 @@
  *   setup-key.txt     khóa dùng 1 lần để dán token (tự xóa sau khi dùng)
  * $FROG chỉ là điểm trong game, không phải tiền thật.
  */
+date_default_timezone_set('Asia/Ho_Chi_Minh');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
@@ -91,7 +92,8 @@ function auth_reply($db, $pid, $tok) {
 function new_player(&$db, $pid, $name, $src) {
     $now = time();
     $db['players'][$pid] = ['name' => $name, 'src' => $src, 'score' => 0, 'taps' => 0,
-        'created' => $now, 'seen' => $now, 'sync' => $now, 'refs' => 0, 'toks' => []];
+        'created' => $now, 'seen' => $now, 'sync' => $now, 'refs' => 0, 'toks' => [],
+        'dk' => date('Ymd', $now), 'ds' => 0, 'wk' => date('oW', $now), 'ws' => 0];
 }
 
 /* ---------- Trang dán token bot (dùng 1 lần) ---------- */
@@ -190,6 +192,9 @@ if ($action === 'sync') {
     out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $staked, $now) {
         if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
         $p = &$db['players'][$pid];
+        $dk = date('Ymd', $now); $wk = date('oW', $now);
+        if (($p['dk'] ?? '') !== $dk) { $p['dk'] = $dk; $p['ds'] = $p['score']; }
+        if (($p['wk'] ?? '') !== $wk) { $p['wk'] = $wk; $p['ws'] = $p['score']; }
         $elapsed = min(3 * 86400, max(0, $now - ($p['sync'] ?? $now)));
         $allowed = $p['score'] + $elapsed * MAX_RATE_PER_SEC + GRACE;
         $p['score'] = round(max($p['score'], min($total, $allowed)), 4);
@@ -205,27 +210,35 @@ if ($action === 'sync') {
 
 if ($action === 'board') {
     $pid = preg_replace('/[^a-z0-9]/i', '', $_GET['pid'] ?? $_POST['pid'] ?? '');
-    out(db_tx(function (&$db, &$save) use ($pid, $now) {
-        $ps = $db['players'];
-        uasort($ps, function ($a, $b) { return $b['score'] <=> $a['score']; });
-        $top = []; $rank = 0; $myRank = null; $sum = 0; $online = 0; $today = 0; $staked = 0; $stakers = 0;
+    $period = $_GET['period'] ?? 'all';
+    if (!in_array($period, ['all', 'day', 'week'], true)) $period = 'all';
+    out(db_tx(function (&$db, &$save) use ($pid, $now, $period) {
+        $dk = date('Ymd', $now); $wk = date('oW', $now);
+        $rows = []; $sum = 0; $online = 0; $today = 0; $staked = 0; $stakers = 0;
         $dayStart = strtotime('today', $now);
-        foreach ($ps as $id => $p) {
-            $rank++;
+        foreach ($db['players'] as $id => $p) {
             $sum += $p['score'];
             if (($p['staked'] ?? 0) > 0) { $staked += $p['staked']; $stakers++; }
-            if ($now - ($p['seen'] ?? 0) <= ONLINE_SEC) $online++;
+            $on = ($now - ($p['seen'] ?? 0)) <= ONLINE_SEC;
+            if ($on) $online++;
             if (($p['created'] ?? 0) >= $dayStart) $today++;
-            if ($id === $pid) $myRank = $rank;
-            if ($rank <= 20) $top[] = ['pid' => $id, 'name' => $p['name'], 'score' => round($p['score'], 2), 'src' => $p['src']];
+            if ($period === 'day') $v = (($p['dk'] ?? '') === $dk) ? $p['score'] - ($p['ds'] ?? 0) : 0;
+            elseif ($period === 'week') $v = (($p['wk'] ?? '') === $wk) ? $p['score'] - ($p['ws'] ?? 0) : 0;
+            else $v = $p['score'];
+            if ($period !== 'all' && $v <= 0 && $id !== $pid) continue;
+            $rows[] = ['pid' => $id, 'name' => $p['name'], 'score' => round($v, 2), 'total' => round($p['score'], 2), 'src' => $p['src'], 'on' => $on];
         }
+        usort($rows, function ($a, $b) { return $b['score'] <=> $a['score']; });
+        $me = null;
+        foreach ($rows as $k => $r) if ($r['pid'] === $pid) { $me = ['pid' => $pid, 'rank' => ($r['score'] > 0 || $period === 'all') ? $k + 1 : null, 'score' => $r['score'], 'of' => count($rows)]; break; }
+        $top = array_values(array_filter(array_slice($rows, 0, 20), function ($r) use ($period) { return $period === 'all' || $r['score'] > 0; }));
         $recentArr = $db['players'];
         uasort($recentArr, function ($a, $b) { return ($b['seen'] ?? 0) <=> ($a['seen'] ?? 0); });
         $recent = [];
         foreach (array_slice($recentArr, 0, 6, true) as $id => $p) $recent[] = ['name' => $p['name'], 'score' => round($p['score'], 2)];
-        return (['ok' => true, 'top' => $top, 'recent' => $recent,
-             'stats' => ['players' => count($ps), 'online' => $online, 'today' => $today, 'total' => round($sum, 2), 'staked' => round($staked, 2), 'stakers' => $stakers],
-             'me' => $myRank ? ['pid' => $pid, 'rank' => $myRank] : null]);
+        return ['ok' => true, 'period' => $period, 'top' => $top, 'recent' => $recent, 'time' => date('H:i:s', $now),
+             'stats' => ['players' => count($db['players']), 'online' => $online, 'today' => $today, 'total' => round($sum, 2), 'staked' => round($staked, 2), 'stakers' => $stakers],
+             'me' => $me];
     }, false));
 }
 
