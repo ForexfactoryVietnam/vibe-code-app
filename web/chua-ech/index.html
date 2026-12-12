@@ -257,6 +257,29 @@
             white-space: nowrap;
         }
 
+        /* Ánh vàng khi gõ mõ & combo */
+        @keyframes tapFlash {
+            0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.6); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+        }
+        .tap-flash {
+            position: absolute; top: 66%; left: 34%; width: 150px; height: 150px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(253, 224, 71, 0) 70%);
+            pointer-events: none; animation: tapFlash 0.42s ease-out forwards;
+        }
+        @keyframes comboPop {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+            20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+            80% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -26px) scale(0.95); }
+        }
+        .combo-pop {
+            position: absolute; top: 12%; left: 50%; z-index: 31; pointer-events: none; white-space: nowrap;
+            font-weight: 900; font-size: 14px; color: #fde047;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 14px rgba(250, 204, 21, 0.9);
+            animation: comboPop 1.1s ease-out forwards;
+        }
+
         /* Lắc ống xăm */
         @keyframes tubeShake {
             0%, 100% { transform: rotate(0deg); }
@@ -343,6 +366,10 @@
                     class="px-2.5 h-8 rounded-full bg-frog-700 hover:bg-frog-600 border border-gold-400/50 text-white font-extrabold text-[10px] flex items-center gap-1 active:scale-90 transition cursor-pointer max-w-[110px]">
                     <span>👤</span><span id="fvLoginText" class="truncate">Đăng nhập</span>
                 </button>
+
+                <!-- Nút nhạc thiền -->
+                <button type="button" id="fvMusicBtn" title="Bật / Tắt nhạc thiền"
+                    class="w-8 h-8 rounded-full bg-wood-800 hover:bg-wood-900 border border-gold-400/50 text-gold-300 text-sm flex items-center justify-center active:scale-90 transition cursor-pointer">🎵</button>
 
                 <!-- Nút Bật/Tắt Âm Thanh Chủ Động -->
                 <button type="button" id="audioToggleBtn" title="Bật / Tắt Âm Thanh Chuông Mõ"
@@ -524,7 +551,7 @@
                     </div>
 
                     <div class="text-[11px] text-gold-200 font-bold bg-wood-950/80 px-3.5 py-1 rounded-full border border-gold-400/35 pointer-events-none shadow">
-                        👆 Chạm Sư Thầy Ếch hoặc nhấn SPACE để gõ mõ!
+                        👆 Chạm để gõ mõ • Đã gõ <strong id="fvTapCounter" class="text-frog-400">0</strong> tiếng
                     </div>
                 </div>
 
@@ -1024,49 +1051,62 @@
                         try {
                             this.unlock();
                             if (!this.ctx) return;
-                            const now = this.ctx.currentTime;
+                            const ctx = this.ctx;
+                            const now = ctx.currentTime;
+                            const out = ctx.createGain();
+                            out.gain.value = 0.95;
+                            out.connect(ctx.destination);
+                            const base = 540 * (0.97 + Math.random() * 0.06);
 
-                            // Tiếng Mõ Gỗ trầm ấm ("Cốc!")
-                            const woodOsc = this.ctx.createOscillator();
-                            const woodGain = this.ctx.createGain();
-                            const filter = this.ctx.createBiquadFilter();
+                            // Tiếng "cốc" của dùi chạm gỗ (nhiễu rất ngắn)
+                            if (!this._noise) {
+                                const len = Math.floor(ctx.sampleRate * 0.04);
+                                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                                const d = buf.getChannelData(0);
+                                for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+                                this._noise = buf;
+                            }
+                            const hit = ctx.createBufferSource();
+                            hit.buffer = this._noise;
+                            const hitBp = ctx.createBiquadFilter();
+                            hitBp.type = 'bandpass'; hitBp.frequency.value = 2200; hitBp.Q.value = 0.9;
+                            const hitG = ctx.createGain(); hitG.gain.value = 0.45;
+                            hit.connect(hitBp); hitBp.connect(hitG); hitG.connect(out);
+                            hit.start(now);
 
-                            const freq = 325 * (0.96 + Math.random() * 0.08);
-                            woodOsc.type = 'triangle';
-                            woodOsc.frequency.setValueAtTime(freq * 1.48, now);
-                            woodOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.035);
+                            // Khoang gỗ rỗng cộng hưởng (nhiễu qua bộ lọc hẹp)
+                            const body = ctx.createBufferSource();
+                            body.buffer = this._noise;
+                            const bodyBp = ctx.createBiquadFilter();
+                            bodyBp.type = 'bandpass'; bodyBp.frequency.value = base; bodyBp.Q.value = 28;
+                            const bodyG = ctx.createGain(); bodyG.gain.value = 3.2;
+                            body.connect(bodyBp); bodyBp.connect(bodyG); bodyG.connect(out);
+                            body.start(now);
 
-                            filter.type = 'bandpass';
-                            filter.frequency.setValueAtTime(460, now);
-                            filter.Q.setValueAtTime(3.0, now);
+                            // Các mode âm của mõ gỗ (tắt nhanh, hơi trầm xuống)
+                            [[1, 0.55, 0.13], [1.51, 0.2, 0.08], [2.43, 0.07, 0.05]].forEach(function (m) {
+                                const o = ctx.createOscillator();
+                                const g = ctx.createGain();
+                                o.type = 'sine';
+                                o.frequency.setValueAtTime(base * m[0] * 1.04, now);
+                                o.frequency.exponentialRampToValueAtTime(base * m[0], now + 0.03);
+                                g.gain.setValueAtTime(0.0001, now);
+                                g.gain.linearRampToValueAtTime(m[1], now + 0.003);
+                                g.gain.exponentialRampToValueAtTime(0.0001, now + m[2]);
+                                o.connect(g); g.connect(out);
+                                o.start(now); o.stop(now + m[2] + 0.02);
+                            });
 
-                            woodGain.gain.setValueAtTime(0.001, now);
-                            woodGain.gain.linearRampToValueAtTime(0.65, now + 0.005);
-                            woodGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-
-                            woodOsc.connect(filter);
-                            filter.connect(woodGain);
-                            woodGain.connect(this.ctx.destination);
-
-                            woodOsc.start(now);
-                            woodOsc.stop(now + 0.17);
-
-                            // Tiếng Xu $FROG leng keng
-                            const coinOsc = this.ctx.createOscillator();
-                            const coinGain = this.ctx.createGain();
+                            // Tiếng xu rất nhẹ phía sau
+                            const coinOsc = ctx.createOscillator();
+                            const coinGain = ctx.createGain();
                             coinOsc.type = 'sine';
-                            coinOsc.frequency.setValueAtTime(1318.5, now + 0.02);
-                            coinOsc.frequency.setValueAtTime(1760.0, now + 0.065);
-
-                            coinGain.gain.setValueAtTime(0.001, now + 0.02);
-                            coinGain.gain.linearRampToValueAtTime(0.18, now + 0.03);
-                            coinGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
-
-                            coinOsc.connect(coinGain);
-                            coinGain.connect(this.ctx.destination);
-
-                            coinOsc.start(now + 0.02);
-                            coinOsc.stop(now + 0.3);
+                            coinOsc.frequency.setValueAtTime(1760, now + 0.05);
+                            coinGain.gain.setValueAtTime(0.0001, now + 0.05);
+                            coinGain.gain.linearRampToValueAtTime(0.05, now + 0.06);
+                            coinGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+                            coinOsc.connect(coinGain); coinGain.connect(out);
+                            coinOsc.start(now + 0.05); coinOsc.stop(now + 0.32);
                         } catch (e) {}
                     },
 
@@ -1327,6 +1367,7 @@
                    5. XỬ LÝ GÕ MÕ SƯ THẦY ẾCH (TAP / CLICK / SPACE)
                    ----------------------------------------------------------------- */
                 let lastTapMs = 0;
+                let fvCombo = 0, fvLastTap = 0;
 
                 function handleFrogTap(clientX, clientY) {
                     lastTapMs = Date.now();
@@ -1371,9 +1412,29 @@
                         const rect = zone.getBoundingClientRect();
                         const coin = document.createElement('div');
                         coin.className = 'floating-coin text-sm text-gold-300';
-                        const phrases = ['+{v} $FROG', 'Cốc! +{v}', 'Tâm Tịnh +{v}', 'Phúc Lộc +{v}'];
+                        const phrases = ['Công đức +{v}', 'Phước báu +{v}', 'Bình an +{v}', 'Tâm tịnh +{v}', 'Trí tuệ +{v}'];
                         const tpl = phrases[Math.floor(Math.random() * phrases.length)];
-                        coin.textContent = '🪙 ' + tpl.replace('{v}', gain.toFixed(2));
+                        coin.textContent = tpl.replace('{v}', gain.toFixed(2));
+
+                        const flash = document.createElement('div');
+                        flash.className = 'tap-flash';
+                        fxLayer.appendChild(flash);
+                        setTimeout(function () { flash.remove(); }, 420);
+
+                        const nowMs = Date.now();
+                        fvCombo = (nowMs - fvLastTap < 900) ? fvCombo + 1 : 1;
+                        fvLastTap = nowMs;
+                        if (fvCombo > 0 && fvCombo % 10 === 0) {
+                            const cb = document.createElement('div');
+                            cb.className = 'combo-pop';
+                            cb.textContent = '🪷 ' + fvCombo + ' tiếng mõ liên hoàn!';
+                            fxLayer.appendChild(cb);
+                            setTimeout(function () { cb.remove(); }, 1100);
+                        }
+                        const tgw = window.Telegram && window.Telegram.WebApp;
+                        if (!(tgw && tgw.initData) && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+                        const cnt = document.getElementById('fvTapCounter');
+                        if (cnt) cnt.textContent = (state.tapCount || 0).toLocaleString('vi-VN');
 
                         let x = rect.width * 0.5 + (Math.random() * 60 - 30);
                         let y = rect.height * 0.42;
@@ -2389,6 +2450,7 @@
         });
     </script>
 <script src="/chua-ech/fv-online.js?v=5"></script>
+<script src="/chua-ech/fv-nhac-thien.js?v=1"></script>
 <section id="gioi-thieu-game" style="flex:0 0 100%;max-width:100%;box-sizing:border-box;padding:28px max(16px, calc(50% - 360px)) 36px;font:15px/1.65 'Be Vietnam Pro',sans-serif;color:#eadfc4">
 <h1 style="font-size:24px;line-height:1.3;color:#fcd34d;margin:0 0 10px">Chùa Ếch Đào Coin: game gõ mõ tích lộc miễn phí</h1>
 <p style="margin:0">Chùa Ếch Đào Coin là game gõ mõ vui nhộn do FrogVu làm. Bạn chạm vào Sư Thầy Ếch để gõ mõ, tích công đức thành điểm <strong>$FROG</strong>, để chùa tự đào điểm mỗi giờ, gieo quẻ cầu lộc và đua tên trên Bảng Vàng. Game chạy ngay trên trình duyệt điện thoại hoặc máy tính, không cần tải app.</p>
