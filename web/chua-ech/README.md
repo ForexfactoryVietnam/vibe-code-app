@@ -35,6 +35,7 @@ Game gõ mõ tích công đức của FrogVu, chơi miễn phí trên web và tr
 | `fv-hieu-ung.js` | Hiệu ứng hình ảnh, số liệu trực tiếp, gõ nhịp |
 | `fv-mini-game.js` | 3 mini-game ở sảnh chùa |
 | `fv-am-tu.js` | Am Tu bạn bè |
+| `fv-giao-dien.js` | Màn hình bước vào chùa, lịch âm, câu chánh niệm, kiểu chữ |
 | `kiem-tra-voucher.html` | Trang quán kiểm tra mã voucher |
 | `anh-chia-se.jpg`, `qr-ung-ho.jpg` | Ảnh chia sẻ và mã QR ủng hộ |
 
