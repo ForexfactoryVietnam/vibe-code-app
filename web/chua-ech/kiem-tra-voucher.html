@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Kiểm tra voucher FrogGaming | Chùa Ếch</title>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#1c0a00;color:#fde68a;display:flex;justify-content:center;padding:24px}
+.b{max-width:380px;width:100%;background:#3b0d0a;border:1px solid #facc15;border-radius:16px;padding:18px}
+h1{font-size:20px;margin:0 0 10px;color:#fcd34d}input{width:100%;box-sizing:border-box;padding:12px;font:700 20px monospace;text-transform:uppercase;border-radius:10px;border:1px solid #facc15;background:#000;color:#fde047}
+button{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:0;background:#ca8a04;color:#fff;font-weight:800;font-size:16px}
+#r{margin-top:12px;padding:12px;border-radius:10px;background:rgba(0,0,0,.35)}.ok{color:#86efac}.no{color:#fca5a5}</style></head>
+<body><div class="b"><h1>🎫 Kiểm tra voucher 1 giờ chơi net</h1>
+<p style="font-size:13px;opacity:.8">Dành cho quán FrogGaming: nhập mã người chơi đưa (dạng FG-XXXXXX).</p>
+<input id="c" placeholder="FG-XXXXXX" autocomplete="off"><button id="k">Kiểm tra</button><div id="r" hidden></div></div>
+<script>
+document.getElementById('k').onclick=function(){var c=document.getElementById('c').value.trim(),r=document.getElementById('r');r.hidden=false;r.textContent='Đang kiểm tra…';
+fetch('/chua-ech/api.php?action=vcheck&code='+encodeURIComponent(c),{cache:'no-store'}).then(function(x){return x.json()}).then(function(d){
+r.innerHTML=d.valid?'<b class="ok">✅ Mã hợp lệ</b><br>Người chơi: '+d.name.replace(/[<>&]/g,'')+'<br>Cấp lúc: '+d.issued+'<br>Hạn: '+d.exp:'<b class="no">❌ Mã không hợp lệ hoặc đã hết hạn</b>';}).catch(function(){r.textContent='Lỗi mạng, thử lại';});};
+</script></body></html>
