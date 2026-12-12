@@ -1,0 +1,229 @@
+<?php
+/*
+ * Chùa Ếch Đào Coin - API người chơi (đăng nhập, ghi danh, bảng xếp hạng thật)
+ * Dữ liệu lưu ngoài public_html: ~/fv-data/chua-ech/
+ *   players.json      danh sách người chơi
+ *   state/<pid>.json  bản lưu game của từng người
+ *   bot-token.txt     token bot Telegram (chỉ máy chủ đọc)
+ *   setup-key.txt     khóa dùng 1 lần để dán token (tự xóa sau khi dùng)
+ * $FROG chỉ là điểm trong game, không phải tiền thật.
+ */
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+
+$DIR = dirname(__DIR__, 2) . '/fv-data/chua-ech';
+if (!is_dir($DIR)) { @mkdir($DIR, 0700, true); }
+if (!is_dir("$DIR/state")) { @mkdir("$DIR/state", 0700, true); }
+$DB_FILE = "$DIR/players.json";
+
+const MAX_RATE_PER_SEC = 25;   // trần $FROG tăng mỗi giây giữa 2 lần đồng bộ
+const GRACE = 300;             // dư thêm mỗi lần đồng bộ
+const ONLINE_SEC = 300;
+const MAX_REF = 8;
+
+function out($a, $code = 200) {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($a, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+function fail($msg, $code = 400) { out(['ok' => false, 'error' => $msg], $code); }
+
+function db_tx($fn, $write = true) {
+    global $DB_FILE;
+    $fp = fopen($DB_FILE, 'c+');
+    if (!$fp) fail('Máy chủ chưa sẵn sàng', 500);
+    flock($fp, $write ? LOCK_EX : LOCK_SH);
+    $raw = stream_get_contents($fp);
+    $db = $raw ? json_decode($raw, true) : null;
+    if (!is_array($db)) $db = ['seq' => 0, 'players' => [], 'names' => []];
+    $save = false;
+    $res = $fn($db, $save);
+    if ($write && $save) {
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($db, JSON_UNESCAPED_UNICODE));
+        fflush($fp);
+    }
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return $res;
+}
+
+function clean_name($n) {
+    $n = preg_replace('/[\x00-\x1F\x7F<>"\'&`\\\\]/u', '', (string)$n);
+    $n = trim(preg_replace('/\s+/u', ' ', $n));
+    return mb_substr($n, 0, 24);
+}
+function new_token(&$p) {
+    $tok = bin2hex(random_bytes(24));
+    $p['toks'] = array_slice(array_merge([hash('sha256', $tok)], $p['toks'] ?? []), 0, 5);
+    return $tok;
+}
+function check_token($db, $pid, $tok) {
+    if (!$pid || !$tok || !isset($db['players'][$pid])) return false;
+    $h = hash('sha256', $tok);
+    foreach ($db['players'][$pid]['toks'] ?? [] as $t) if (hash_equals($t, $h)) return true;
+    return false;
+}
+function add_ref(&$db, $ref, $newPid) {
+    $ref = preg_replace('/[^a-z0-9]/i', '', (string)$ref);
+    if ($ref && $ref !== $newPid && isset($db['players'][$ref])) {
+        $db['players'][$ref]['refs'] = min(999, ($db['players'][$ref]['refs'] ?? 0) + 1);
+        $db['players'][$newPid]['by'] = $ref;
+    }
+}
+function load_state($pid) {
+    global $DIR;
+    $f = "$DIR/state/" . preg_replace('/[^a-z0-9]/i', '', $pid) . '.json';
+    return is_file($f) ? file_get_contents($f) : null;
+}
+function save_state($pid, $json) {
+    global $DIR;
+    $f = "$DIR/state/" . preg_replace('/[^a-z0-9]/i', '', $pid) . '.json';
+    file_put_contents($f, $json, LOCK_EX);
+}
+function auth_reply($db, $pid, $tok) {
+    $p = $db['players'][$pid];
+    return (['ok' => true, 'pid' => $pid, 'tok' => $tok, 'name' => $p['name'], 'src' => $p['src'],
+         'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'state' => load_state($pid)]);
+}
+function new_player(&$db, $pid, $name, $src) {
+    $now = time();
+    $db['players'][$pid] = ['name' => $name, 'src' => $src, 'score' => 0, 'taps' => 0,
+        'created' => $now, 'seen' => $now, 'sync' => $now, 'refs' => 0, 'toks' => []];
+}
+
+/* ---------- Trang dán token bot (dùng 1 lần) ---------- */
+if (($_GET['setup'] ?? '') !== '') {
+    header('Content-Type: text/html; charset=utf-8');
+    $keyFile = "$DIR/setup-key.txt";
+    $key = is_file($keyFile) ? trim(file_get_contents($keyFile)) : '';
+    if (!$key || !hash_equals($key, (string)$_GET['setup'])) { http_response_code(403); exit('Liên kết cài đặt đã hết hạn.'); }
+    $msg = '';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $t = trim($_POST['token'] ?? '');
+        if (preg_match('/^\d{6,12}:[A-Za-z0-9_-]{30,50}$/', $t)) {
+            file_put_contents("$DIR/bot-token.txt", $t, LOCK_EX);
+            @chmod("$DIR/bot-token.txt", 0600);
+            @unlink($keyFile);
+            exit('<meta name="viewport" content="width=device-width"><p style="font:18px sans-serif;padding:24px">✅ Đã lưu token. Đăng nhập Telegram cho Chùa Ếch đã bật. Bạn có thể đóng trang này.</p>');
+        }
+        $msg = '<p style="color:#b91c1c">Token không đúng dạng. Hãy copy lại từ BotFather.</p>';
+    }
+    exit('<meta name="viewport" content="width=device-width"><div style="font:16px sans-serif;max-width:520px;margin:30px auto;padding:0 16px">'
+        . '<h2>Cài token bot cho Chùa Ếch</h2><p>Trong Telegram mở <b>@BotFather</b> → <b>/mybots</b> → <b>@ChuaEchFrogBot</b> → <b>API Token</b>, copy token rồi dán vào ô dưới.</p>'
+        . $msg . '<form method="post"><input name="token" autocomplete="off" style="width:100%;padding:10px;font-size:15px" placeholder="123456789:AA..."><br><br>'
+        . '<button style="padding:10px 18px;font-size:15px">Lưu token</button></form><p style="color:#666;font-size:13px">Token chỉ lưu trên máy chủ, không hiện lại ở đâu.</p></div>');
+}
+
+/* ---------- API ---------- */
+$action = $_POST['action'] ?? $_GET['action'] ?? '';
+$now = time();
+
+if ($action === 'register' || $action === 'login') {
+    $name = clean_name($_POST['name'] ?? '');
+    $pass = (string)($_POST['pass'] ?? '');
+    if (mb_strlen($name) < 2) fail('Tên cần ít nhất 2 ký tự');
+    if (strlen($pass) < 6 || strlen($pass) > 72) fail('Mật khẩu cần 6–72 ký tự');
+    $key = mb_strtolower($name);
+    out(db_tx(function (&$db, &$save) use ($action, $name, $pass, $key, $now) {
+        if ($action === 'register') {
+            if (isset($db['names'][$key])) fail('Tên này đã có người dùng, hãy chọn tên khác');
+            $db['seq'] = ($db['seq'] ?? 0) + 1;
+            $pid = 'w' . $db['seq'];
+            new_player($db, $pid, $name, 'w');
+            $db['players'][$pid]['pw'] = password_hash($pass, PASSWORD_DEFAULT);
+            $db['names'][$key] = $pid;
+            add_ref($db, $_POST['ref'] ?? '', $pid);
+        } else {
+            $pid = $db['names'][$key] ?? '';
+            if (!$pid || !password_verify($pass, $db['players'][$pid]['pw'] ?? '')) fail('Sai tên hoặc mật khẩu');
+            $db['players'][$pid]['seen'] = $now;
+        }
+        $tok = new_token($db['players'][$pid]);
+        $save = true;
+        return auth_reply($db, $pid, $tok);
+    }));
+}
+
+if ($action === 'tg') {
+    $tokFile = "$DIR/bot-token.txt";
+    if (!is_file($tokFile)) fail('Đăng nhập Telegram chưa được bật', 503);
+    $botToken = trim(file_get_contents($tokFile));
+    $initData = (string)($_POST['initData'] ?? '');
+    parse_str($initData, $d);
+    $hash = $d['hash'] ?? '';
+    unset($d['hash']);
+    ksort($d);
+    $lines = [];
+    foreach ($d as $k => $v) $lines[] = "$k=$v";
+    $secret = hash_hmac('sha256', $botToken, 'WebAppData', true);
+    if (!$hash || !hash_equals(hash_hmac('sha256', implode("\n", $lines), $secret), $hash)) fail('Không xác thực được Telegram', 401);
+    if ($now - (int)($d['auth_date'] ?? 0) > 86400 * 2) fail('Phiên Telegram đã cũ, mở lại game', 401);
+    $u = json_decode($d['user'] ?? '{}', true);
+    if (empty($u['id'])) fail('Thiếu thông tin Telegram', 401);
+    $pid = 't' . preg_replace('/\D/', '', (string)$u['id']);
+    $name = clean_name(trim(($u['first_name'] ?? '') . ' ' . ($u['last_name'] ?? '')));
+    if (mb_strlen($name) < 2) $name = clean_name($u['username'] ?? ('Ếch ' . substr($pid, -4)));
+    out(db_tx(function (&$db, &$save) use ($pid, $name, $d, $now) {
+        if (!isset($db['players'][$pid])) {
+            new_player($db, $pid, $name, 't');
+            add_ref($db, $d['start_param'] ?? ($_POST['ref'] ?? ''), $pid);
+        } else {
+            $db['players'][$pid]['name'] = $name;
+            $db['players'][$pid]['seen'] = $now;
+        }
+        $tok = new_token($db['players'][$pid]);
+        $save = true;
+        return auth_reply($db, $pid, $tok);
+    }));
+}
+
+if ($action === 'sync') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $total = max(0, (float)($_POST['total'] ?? 0));
+    $taps = max(0, (int)($_POST['taps'] ?? 0));
+    $state = (string)($_POST['state'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $total, $taps, $state, $now) {
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        $p = &$db['players'][$pid];
+        $elapsed = min(3 * 86400, max(0, $now - ($p['sync'] ?? $now)));
+        $allowed = $p['score'] + $elapsed * MAX_RATE_PER_SEC + GRACE;
+        $p['score'] = round(max($p['score'], min($total, $allowed)), 4);
+        $p['taps'] = max($p['taps'] ?? 0, min($taps, ($p['taps'] ?? 0) + $elapsed * 15 + 200));
+        $p['sync'] = $now;
+        $p['seen'] = $now;
+        if ($state !== '' && strlen($state) < 80000 && json_decode($state) !== null) save_state($pid, $state);
+        $save = true;
+        return (['ok' => true, 'score' => $p['score'], 'referrals' => min(MAX_REF, $p['refs'] ?? 0), 'capped' => $total > $allowed]);
+    }));
+}
+
+if ($action === 'board') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_GET['pid'] ?? $_POST['pid'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $now) {
+        $ps = $db['players'];
+        uasort($ps, function ($a, $b) { return $b['score'] <=> $a['score']; });
+        $top = []; $rank = 0; $myRank = null; $sum = 0; $online = 0; $today = 0;
+        $dayStart = strtotime('today', $now);
+        foreach ($ps as $id => $p) {
+            $rank++;
+            $sum += $p['score'];
+            if ($now - ($p['seen'] ?? 0) <= ONLINE_SEC) $online++;
+            if (($p['created'] ?? 0) >= $dayStart) $today++;
+            if ($id === $pid) $myRank = $rank;
+            if ($rank <= 20) $top[] = ['pid' => $id, 'name' => $p['name'], 'score' => round($p['score'], 2), 'src' => $p['src']];
+        }
+        $recentArr = $db['players'];
+        uasort($recentArr, function ($a, $b) { return ($b['seen'] ?? 0) <=> ($a['seen'] ?? 0); });
+        $recent = [];
+        foreach (array_slice($recentArr, 0, 6, true) as $id => $p) $recent[] = ['name' => $p['name'], 'score' => round($p['score'], 2)];
+        return (['ok' => true, 'top' => $top, 'recent' => $recent,
+             'stats' => ['players' => count($ps), 'online' => $online, 'today' => $today, 'total' => round($sum, 2)],
+             'me' => $myRank ? ['pid' => $pid, 'rank' => $myRank] : null]);
+    }, false));
+}
+
+fail('Yêu cầu không hợp lệ');
