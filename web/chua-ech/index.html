@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chùa Ếch Đào Coin ($FROG) - Gõ Mõ Tích Lộc | FrogVu</title>
+    <meta name="description" content="Chùa Ếch Đào Coin: game gõ mõ tích lộc vui nhộn của FrogVu. Gõ mõ, đào $FROG, mở quẻ may mắn, chơi miễn phí ngay trên trình duyệt.">
+    <link rel="canonical" href="https://frogvu.com/chua-ech/">
+    <meta property="og:title" content="Chùa Ếch Đào Coin ($FROG) - Gõ Mõ Tích Lộc | FrogVu">
+    <meta property="og:description" content="Game gõ mõ tích lộc miễn phí của FrogVu. Chơi ngay trên điện thoại.">
+    <meta property="og:url" content="https://frogvu.com/chua-ech/">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Cinzel Decorative -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        frog: {
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        gold: {
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        },
+                        vermilion: {
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        wood: {
+                            800: '#3e2723',
+                            900: '#271714',
+                            950: '#170d0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Cinzel Decorative"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Reset & Chống chọn văn bản gây kẹt thao tác trên Mobile/Desktop */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+
+        input, textarea {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 15%, #3b0d0c 0%, #1a0907 55%, #090403 100%);
+            color: #fefce8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Họa tiết vân mây chùa cổ nền ngoài trên PC */
+        .pc-backdrop-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.14;
+            background-image: radial-gradient(#facc15 1px, transparent 1px), radial-gradient(#22c55e 1px, #090403 1px);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
+        }
+
+        /* Khung chuẩn Mini App 9:16 trên Desktop & Full-screen mượt mà trên Mobile */
+        .app-shell {
+            width: 100%;
+            max-width: 448px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 890px;
+            background: linear-gradient(180deg, #420e0c 0%, #260a08 45%, #160c0a 100%);
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(234, 179, 8, 0.22), 0 25px 70px rgba(0, 0, 0, 0.95);
+        }
+
+        @media (min-width: 480px) {
+            .app-shell {
+                height: 94vh;
+                border-radius: 32px;
+                border: 2px solid rgba(250, 204, 21, 0.42);
+            }
+        }
+
+        /* Thẻ phong cách chùa chiền vàng kim */
+        .temple-card {
+            background: linear-gradient(145deg, rgba(62, 39, 35, 0.85), rgba(23, 13, 11, 0.94));
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Nút bấm vàng tài lộc 3D */
+        .gold-btn {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+            color: #271714;
+            border: 1.5px solid #fef9c3;
+            box-shadow: 0 4px 0 #854d0e, 0 8px 18px rgba(234, 179, 8, 0.35);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            cursor: pointer;
+        }
+        .gold-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #854d0e, 0 3px 10px rgba(234, 179, 8, 0.25);
+        }
+        .gold-btn:disabled {
+            background: linear-gradient(180deg, #57534e 0%, #44403c 100%);
+            border-color: #78716c;
+            color: #a8a29e;
+            box-shadow: 0 3px 0 #292524;
+            cursor: not-allowed;
+        }
+
+        /* Nút đào xanh ngọc lục bảo kiểu Pi Network */
+        .pi-green-btn {
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            border: 2px solid #86efac;
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.45), 0 4px 0 #14532d;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            cursor: pointer;
+        }
+        .pi-green-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.35), 0 1px 0 #14532d;
+        }
+
+        /* Hiệu ứng hào quang xoay sau lưng Sư Thầy Ếch */
+        @keyframes haloRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .halo-wheel {
+            animation: haloRotate 26s linear infinite;
+        }
+
+        /* Hiệu ứng nảy Sư Thầy Ếch & Mõ Gỗ */
+        @keyframes frogTapBounce {
+            0% { transform: scale(1) translateY(0); }
+            35% { transform: scale(0.93, 1.06) translateY(5px); }
+            70% { transform: scale(1.04, 0.96) translateY(-2px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        .frog-tapped {
+            animation: frogTapBounce 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Hiệu ứng vung dùi gõ mõ */
+        @keyframes malletSwing {
+            0% { transform: rotate(0deg); }
+            35% { transform: rotate(-34deg) translate(-7px, 9px); }
+            100% { transform: rotate(0deg); }
+        }
+        .mallet-swinging {
+            transform-origin: 85% 85%;
+            animation: malletSwing 0.18s ease-out;
+        }
+
+        /* Sóng âm lan tỏa */
+        @keyframes soundWaveExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.15);
+                opacity: 0;
+            }
+        }
+        .sound-wave {
+            position: absolute;
+            top: 66%;
+            left: 34%;
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 3px solid #fde047;
+            pointer-events: none;
+            animation: soundWaveExpand 0.68s ease-out forwards;
+        }
+
+        /* Đồng xu $FROG & chữ bay lên */
+        @keyframes coinFloatUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(0.8);
+            }
+            25% {
+                transform: translate(-50%, -24px) scale(1.12);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -110px) scale(0.92);
+            }
+        }
+        .floating-coin {
+            position: absolute;
+            pointer-events: none;
+            z-index: 30;
+            font-weight: 900;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(250, 204, 21, 0.8);
+            animation: coinFloatUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            white-space: nowrap;
+        }
+
+        /* Lắc ống xăm */
+        @keyframes tubeShake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-16deg) translateY(-6px); }
+            40% { transform: rotate(15deg) translateY(-3px); }
+            60% { transform: rotate(-13deg) translateY(-7px); }
+            80% { transform: rotate(13deg) translateY(-2px); }
+        }
+        .shaking {
+            animation: tubeShake 0.6s ease-in-out infinite;
+        }
+
+        /* Dòng chữ chạy Marquee trên sảnh chùa */
+        @keyframes templeMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-wrapper {
+            display: flex;
+            width: max-content;
+            animation: templeMarquee 26s linear infinite;
+        }
+        .marquee-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(250, 204, 21, 0.38);
+            border-radius: 999px;
+        }
+        body { flex-wrap: wrap; align-content: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Nền trang trí ngoài khung trên PC -->
+    <div class="pc-backdrop-pattern"></div>
+
+    <!-- KHUNG ỨNG DỤNG CHÍNH (9:16 MINI APP) -->
+    <div class="app-shell">
+        
+        <!-- Canvas Hiệu Ứng Cánh Hoa Mai/Đào & Pháo Hoa Vàng (pointer-events-none tuyệt đối) -->
+        <canvas id="ambientCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Hộp Thông Báo Toast Nổi -->
+        <div id="toastContainer" class="absolute top-16 left-1/2 -translate-x-1/2 z-50 w-11/12 flex flex-col items-center gap-1.5 pointer-events-none"></div>
+
+        <!-- HEADER: Logo, Cấp Bậc Tu Tập, Nút Bật/Tắt Tiếng & Reset -->
+        <header class="relative z-20 px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-gold-400/25 bg-wood-950/75 backdrop-blur-md">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-frog-400 to-frog-700 border-2 border-gold-300 flex items-center justify-center text-lg shadow-md">
+                    🐸
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-black text-xs text-gold-300 tracking-wide">CHÙA ẾCH $FROG</span>
+                        <span id="monkRankBadge" class="text-[10px] px-1.5 py-0.2 rounded bg-vermilion-800 border border-gold-400/45 text-gold-200 font-bold">
+                            Chú Tiểu Ếch
+                        </span>
+                    </div>
+                    <div class="text-[11px] text-frog-400 font-semibold flex items-center gap-1.5">
+                        <span id="livePulseDot" class="w-2 h-2 rounded-full bg-frog-400 animate-ping"></span>
+                        <span id="headerSpeedLabel">+1.25 $FROG/giờ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <!-- Huy hiệu Đại Ngộ x2 -->
+                <div id="enlightenedBadge" class="hidden px-2 py-1 rounded-full bg-gold-400 text-wood-950 font-black text-[10px] animate-bounce shadow">
+                    ⚡ x2 TỐC ĐỘ
+                </div>
+
+                <!-- Nút Bật/Tắt Âm Thanh Chủ Động -->
+                <button type="button" id="audioToggleBtn" title="Bật / Tắt Âm Thanh Chuông Mõ"
+                    class="px-2.5 h-8 rounded-full bg-wood-800 hover:bg-wood-900 border border-gold-400/50 text-gold-300 font-extrabold text-xs flex items-center gap-1 active:scale-90 transition cursor-pointer">
+                    <span id="audioIcon">🔊</span>
+                    <span id="audioText" class="text-[10px]">Tiếng</span>
+                </button>
+
+                <!-- Nút Reset dữ liệu test -->
+                <button type="button" id="openResetBtn" title="Đặt lại dữ liệu chơi thử"
+                    class="w-8 h-8 rounded-full bg-wood-900/90 hover:bg-vermilion-900 border border-gold-400/30 text-amber-200/80 text-xs flex items-center justify-center active:scale-90 transition cursor-pointer">
+                    🔄
+                </button>
+            </div>
+        </header>
+
+        <!-- MARQUEE BẢNG VÀNG TOÀN CHÙA -->
+        <div class="relative z-20 bg-vermilion-950/95 border-b border-gold-400/30 py-1.5 px-2 overflow-hidden flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-gold-400 text-wood-950 font-black text-[9px] shrink-0 uppercase shadow">
+                📢 Bảng Vàng
+            </span>
+            <div class="flex-1 overflow-hidden relative">
+                <div id="marqueeScroller" class="marquee-wrapper text-[11px] text-gold-200 font-medium">
+                    <!-- Nội dung chạy chữ cập nhật động bằng JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- KHU VỰC NỘI DUNG CHÍNH (4 TAB) -->
+        <main class="relative z-10 flex-1 overflow-y-auto px-3.5 py-2.5 flex flex-col">
+
+            <!-- ================= TAB 1: SẢNH CHÙA (GÕ MÕ & ĐÀO COIN) ================= -->
+            <section id="view-temple" class="main-tab flex-1 flex flex-col justify-between gap-2">
+                
+                <!-- Bảng Số Dư Công Đức $FROG -->
+                <div class="temple-card rounded-2xl p-3 text-center relative">
+                    <div class="flex items-center justify-between px-1 mb-1">
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-wood-950/90 border border-gold-400/35 text-gold-300 font-bold">
+                            Danh hiệu: <strong id="donorHonorTitle">Thiện Nam Tín Nữ</strong>
+                        </span>
+                        <button type="button" data-go-tab="donate" class="nav-jump-btn text-[10px] font-extrabold text-gold-300 underline hover:text-white cursor-pointer">
+                            🧧 Hòm Công Đức &gt;
+                        </button>
+                    </div>
+
+                    <div class="text-[10px] uppercase tracking-widest text-gold-300/80 font-bold">
+                        Tổng Công Đức Tích Lũy ($FROG)
+                    </div>
+                    <div class="flex items-center justify-center gap-2 my-0.5">
+                        <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-gold-600 to-gold-300 border border-yellow-100 flex items-center justify-center text-wood-950 font-black text-sm shadow">
+                            🐸
+                        </span>
+                        <span id="coinBalanceText" class="font-black text-3xl text-gold-300 tracking-tight tabular-nums drop-shadow">
+                            12.5000
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-center gap-3 text-[11px] text-amber-100/85">
+                        <span>Đào tự động: <strong id="autoRateText" class="text-frog-400">+1.25</strong>/h</span>
+                        <span>•</span>
+                        <span>Gõ mõ: <strong id="clickPowerText" class="text-gold-300">+0.05</strong>/lần</span>
+                    </div>
+                </div>
+
+                <!-- SÂN CHÙA TRUNG TÂM: SƯ THẦY ẾCH PEPE GÕ MÕ TRÊN ĐÀI SEN -->
+                <div id="frogTapZone" role="button" tabindex="0" aria-label="Chạm Sư Thầy Ếch để gõ mõ đào $FROG"
+                    class="relative flex-1 min-h-[235px] flex flex-col items-center justify-center cursor-pointer select-none my-0.5 rounded-2xl active:bg-white/[0.02] transition">
+                    
+                    <!-- Mái Chùa Cổ Kính Phía Sau -->
+                    <div class="absolute top-0 inset-x-4 opacity-40 pointer-events-none flex justify-center">
+                        <svg viewBox="0 0 320 110" class="w-full max-w-[290px]">
+                            <path d="M10 75 Q160 20 310 75 L285 85 Q160 40 35 85 Z" fill="#ca8a04"/>
+                            <path d="M35 52 Q160 5 285 52 L265 60 Q160 22 55 60 Z" fill="#eab308"/>
+                            <rect x="65" y="75" width="12" height="35" fill="#7f1d1d"/>
+                            <rect x="243" y="75" width="12" height="35" fill="#7f1d1d"/>
+                            <rect x="120" y="65" width="80" height="22" rx="4" fill="#7f1d1d" stroke="#fde047" stroke-width="1.5"/>
+                            <text x="160" y="80" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold" font-family="serif">CHÙA ẾCH TỰ</text>
+                        </svg>
+                    </div>
+
+                    <!-- Hào Quang Phật Pháp Xoay Tròn -->
+                    <div class="absolute top-1/2 left-1/2 w-60 h-60 pointer-events-none halo-wheel opacity-45">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <defs>
+                                <radialGradient id="frogHaloGrad">
+                                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
+                                    <stop offset="65%" stop-color="#22c55e" stop-opacity="0.25"/>
+                                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="92" fill="url(#frogHaloGrad)"/>
+                            <circle cx="100" cy="100" r="76" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="5 5"/>
+                            <circle cx="100" cy="100" r="58" fill="none" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>
+                        </svg>
+                    </div>
+
+                    <!-- Layer Sóng Âm & Đồng Xu Bay (pointer-events-none tuyệt đối) -->
+                    <div id="tapEffectsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+                    <!-- NHÂN VẬT SƯ THẦY ẾCH PEPE NGỒI THIỀN TRÊN ĐÀI SEN -->
+                    <div id="frogAvatarSprite" class="relative z-10 w-56 h-56 flex items-center justify-center pointer-events-none">
+                        <svg viewBox="0 0 280 270" class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.8)]">
+                            <defs>
+                                <linearGradient id="frogSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#4ade80"/>
+                                    <stop offset="100%" stop-color="#15803d"/>
+                                </linearGradient>
+                                <linearGradient id="robeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="50%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#a16207"/>
+                                </linearGradient>
+                                <radialGradient id="mokugyoWoodGrad" cx="40%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#d97706"/>
+                                    <stop offset="65%" stop-color="#78350f"/>
+                                    <stop offset="100%" stop-color="#451a03"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- ĐÀI SEN HỒNG DƯỚI CHÂN -->
+                            <g transform="translate(0, 12)">
+                                <ellipse cx="140" cy="232" rx="92" ry="18" fill="#831843" stroke="#fbcfe8" stroke-width="1.5"/>
+                                <path d="M65 225 Q80 192 105 222 Z" fill="#f472b6" stroke="#fdf2f8" stroke-width="1"/>
+                                <path d="M215 225 Q200 192 175 222 Z" fill="#f472b6" stroke="#fdf2f8" stroke-width="1"/>
+                                <path d="M88 230 Q112 190 132 230 Z" fill="#ec4899" stroke="#fce7f3" stroke-width="1.2"/>
+                                <path d="M192 230 Q168 190 148 230 Z" fill="#ec4899" stroke="#fce7f3" stroke-width="1.2"/>
+                                <path d="M115 234 Q140 188 165 234 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- THÂN SƯ THẦY ẾCH MẶC ÁO CÀ SA VÀNG -->
+                            <path d="M78 198 C75 142, 102 122, 140 122 C178 122, 205 142, 202 198 C202 215, 78 215, 78 198 Z" 
+                                  fill="url(#robeGoldGrad)" stroke="#fef08a" stroke-width="2"/>
+                            <path d="M98 130 L175 198" stroke="#991b1b" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M98 130 L175 198" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                            <!-- CHUỖI TRÀNG HẠT BỒ ĐỀ -->
+                            <g fill="#78350f" stroke="#fde047" stroke-width="1">
+                                <circle cx="115" cy="134" r="5"/>
+                                <circle cx="125" cy="142" r="5.5"/>
+                                <circle cx="136" cy="146" r="6"/>
+                                <circle cx="148" cy="145" r="5.5"/>
+                                <circle cx="159" cy="139" r="5"/>
+                            </g>
+
+                            <!-- ĐẦU ẾCH PEPE THANH TỊNH -->
+                            <g>
+                                <ellipse cx="116" cy="64" rx="22" ry="18" fill="url(#frogSkinGrad)" stroke="#14532d" stroke-width="2"/>
+                                <ellipse cx="164" cy="64" rx="22" ry="18" fill="url(#frogSkinGrad)" stroke="#14532d" stroke-width="2"/>
+                                <ellipse cx="140" cy="95" rx="54" ry="38" fill="url(#frogSkinGrad)" stroke="#14532d" stroke-width="2"/>
+                                <ellipse cx="116" cy="66" rx="15" ry="11" fill="#fefce8"/>
+                                <ellipse cx="164" cy="66" rx="15" ry="11" fill="#fefce8"/>
+                                <path d="M101 66 Q116 74 131 66" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M149 66 Q164 74 179 66" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="140" cy="74" r="4" fill="#dc2626" stroke="#fde047" stroke-width="1"/>
+                                <path d="M106 108 Q140 120 174 108" fill="none" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M110 109 Q140 118 170 109" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.7"/>
+                            </g>
+
+                            <!-- CHUÔNG VÀNG CẦM TAY TRÁI -->
+                            <g transform="translate(198, 132)">
+                                <path d="M14 12 C4 12, 2 34, 0 38 L28 38 C26 34, 24 12, 14 12 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+                                <rect x="11" y="0" width="6" height="12" rx="2" fill="#92400e"/>
+                                <circle cx="14" cy="40" r="3.5" fill="#dc2626"/>
+                            </g>
+
+                            <!-- MÕ GỖ ĐẶT TRƯỚC MẶT -->
+                            <g transform="translate(36, 162)">
+                                <ellipse cx="38" cy="42" rx="34" ry="8" fill="#991b1b" stroke="#facc15" stroke-width="1.5"/>
+                                <path d="M10 24 C10 4, 66 4, 66 24 C66 38, 10 38, 10 24 Z" fill="url(#mokugyoWoodGrad)" stroke="#facc15" stroke-width="1.8"/>
+                                <path d="M18 24 Q38 28 58 24" stroke="#1c0a00" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- TAY CẦM DÙI GÕ MÕ -->
+                            <g id="malletArmGroup">
+                                <path d="M112 162 L76 178" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="72" cy="179" r="9" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+                                <circle cx="110" cy="162" r="10" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="text-[11px] text-gold-200 font-bold bg-wood-950/80 px-3.5 py-1 rounded-full border border-gold-400/35 pointer-events-none shadow">
+                        👆 Chạm Sư Thầy Ếch hoặc nhấn SPACE để gõ mõ!
+                    </div>
+                </div>
+
+                <!-- THANH TÂM TỊNH, NÚT PHIÊN ĐÀO 24H & NHIỆM VỤ NHANH -->
+                <div class="space-y-2">
+                    <!-- Thanh Tâm Tịnh -->
+                    <div class="temple-card rounded-xl px-3 py-2">
+                        <div class="flex justify-between items-center text-[11px] mb-1">
+                            <span class="font-bold text-amber-100">🧘 Thanh Tâm Tịnh (Đầy 100% = x2 Tốc Độ 30s)</span>
+                            <span class="font-extrabold text-gold-300"><span id="zenPercentLabel">15</span>%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-wood-950 rounded-full overflow-hidden border border-gold-400/30 p-0.5">
+                            <div id="zenFillBar" class="h-full rounded-full bg-gradient-to-r from-frog-500 via-gold-400 to-vermilion-700 transition-all duration-150" style="width: 15%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nút Phiên Đào 24H kiểu Pi Network -->
+                    <button type="button" id="miningSessionActionBtn" class="pi-green-btn w-full rounded-2xl py-2.5 px-4 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl animate-pulse">⚡</span>
+                            <div class="text-left">
+                                <div id="sessionMainTitle" class="font-black text-xs sm:text-sm tracking-wide uppercase">
+                                    ĐANG ĐÀO PHIÊN 24H
+                                </div>
+                                <div id="sessionSubLabel" class="text-[11px] text-emerald-100 font-medium">
+                                    Tự động cộng $FROG từng giây (cả khi thoát web)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-wood-950/70 border border-emerald-300/40 rounded-xl px-2.5 py-1 text-right">
+                            <div class="text-[9px] uppercase text-emerald-200">Còn lại</div>
+                            <div id="sessionCountdownLabel" class="font-mono font-extrabold text-xs sm:text-sm text-gold-300">24:00:00</div>
+                        </div>
+                    </button>
+
+                    <!-- Nhiệm vụ hằng ngày nhận thưởng $FROG nhanh -->
+                    <div class="temple-card rounded-xl p-2.5">
+                        <div class="text-[11px] font-extrabold text-gold-300 mb-1.5 flex items-center justify-between">
+                            <span>🎁 Nhiệm Vụ Tu Tập Hằng Ngày</span>
+                            <span class="text-[10px] text-amber-200/70">Nhận thưởng tức thì</span>
+                        </div>
+                        <div id="dailyQuestsGrid" class="grid grid-cols-2 gap-1.5">
+                            <!-- Render động bằng JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: HÒM CÔNG ĐỨC (NẠP DONATE TĂNG CÔNG ĐỨC) ================= -->
+            <section id="view-donate" class="main-tab hidden flex-1 flex flex-col gap-2.5">
+                <div class="temple-card rounded-2xl p-3 text-center">
+                    <div class="inline-block px-2.5 py-0.5 rounded-full bg-vermilion-800 border border-gold-400/40 text-gold-300 text-[10px] font-extrabold mb-1">
+                        HÒM CÔNG ĐỨC CHÙA ẾCH TỰ
+                    </div>
+                    <h2 class="font-display font-bold text-base text-gold-300">Dâng Lễ Vật — Tích Công Đức Lớn</h2>
+                    <p class="text-[11px] text-amber-100/80 mt-0.5">
+                        Nhận ngay <strong class="text-gold-300">$FROG Công Đức</strong>, buff tốc độ đào vĩnh viễn và ghi danh Bảng Vàng!
+                    </p>
+                </div>
+
+                <!-- 4 Gói Công Đức Tâm Linh -->
+                <div id="donatePackagesContainer" class="grid grid-cols-2 gap-2">
+                    <!-- Render động bằng JS -->
+                </div>
+
+                <!-- Form Nhập Thông Tin Thí Chủ & Lời Cầu Nguyện -->
+                <div class="temple-card rounded-2xl p-3 space-y-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-gold-300 mb-1">1. Kênh Thanh Toán Công Đức:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-pay-method="VIETQR" id="btnPayVietQR"
+                                class="pay-method-btn py-2 px-2.5 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-vermilion-800 border-gold-300 text-gold-300 cursor-pointer">
+                                <span>🏦</span>
+                                <span>VietQR (VND)</span>
+                            </button>
+                            <button type="button" data-pay-method="USDT_TON" id="btnPayUSDT"
+                                class="pay-method-btn py-2 px-2.5 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-wood-950/80 border-gold-400/25 text-amber-100/70 cursor-pointer">
+                                <span>💎</span>
+                                <span>USDT (TON/BEP20)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="donorNameInput" class="block text-[11px] font-bold text-gold-300 mb-1">2. Tên Hiển Thị Trên Bảng Vàng:</label>
+                        <input id="donorNameInput" type="text" maxlength="30" value="Thí Chủ FrogVu"
+                            placeholder="Nhập tên hoặc biệt danh của bạn..."
+                            class="w-full bg-wood-950 border border-gold-400/30 rounded-xl px-3 py-1.5 text-xs text-amber-100 outline-none focus:border-gold-400">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="donorWishInput" class="text-[11px] font-bold text-gold-300">3. Lời Cầu Nguyện (Chạy chữ Bảng Vàng):</label>
+                            <span id="wishLengthCounter" class="text-[10px] text-amber-200/60">0/80</span>
+                        </div>
+                        <input id="donorWishInput" type="text" maxlength="80"
+                            placeholder="VD: Cầu tài lộc hanh thông, cả nhà bình an..."
+                            class="w-full bg-wood-950 border border-gold-400/30 rounded-xl px-3 py-1.5 text-xs text-amber-100 placeholder-amber-100/40 outline-none focus:border-gold-400">
+                    </div>
+
+                    <label class="flex items-center gap-2 cursor-pointer text-xs text-amber-100/90">
+                        <input id="anonDonateCheck" type="checkbox" class="w-4 h-4 accent-gold-400 rounded cursor-pointer">
+                        <span>Công đức ẩn danh (Hiển thị là <em>"Thí Chủ Ẩn Danh"</em>)</span>
+                    </label>
+
+                    <button type="button" id="createDonationOrderBtn" class="gold-btn w-full py-2.5 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+                        <span>🧧 Tạo Lệnh Công Đức & Nhận Mã QR</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: SỔ CÔNG ĐỨC (HỒ SƠ LỊCH SỬ 3 TAB MINH BẠCH) ================= -->
+            <section id="view-ledger" class="main-tab hidden flex-1 flex flex-col gap-2 min-h-0">
+                <!-- Thanh chuyển 3 Sub-tab của Sổ Công Đức -->
+                <div class="grid grid-cols-3 gap-1 bg-wood-950/90 p-1 rounded-xl border border-gold-400/25 text-[11px] font-extrabold">
+                    <button type="button" data-ledger-sub="personal" id="subLedgerBtn-personal"
+                        class="ledger-sub-btn py-1.5 rounded-lg bg-vermilion-800 text-gold-300 border border-gold-400/40 cursor-pointer">
+                        👤 Sổ Cá Nhân
+                    </button>
+                    <button type="button" data-ledger-sub="hall" id="subLedgerBtn-hall"
+                        class="ledger-sub-btn py-1.5 rounded-lg text-amber-100/70 cursor-pointer">
+                        🏆 Bảng Vàng
+                    </button>
+                    <button type="button" data-ledger-sub="fund" id="subLedgerBtn-fund"
+                        class="ledger-sub-btn py-1.5 rounded-lg text-amber-100/70 cursor-pointer">
+                        📊 Quỹ Minh Bạch
+                    </button>
+                </div>
+
+                <!-- SUB-TAB 1: SỔ CÔNG ĐỨC CÁ NHÂN (ĐẦY ĐỦ 14 TRƯỜNG HỒ SƠ) -->
+                <div id="ledgerView-personal" class="ledger-sub-view flex-1 flex flex-col gap-2 overflow-y-auto pr-0.5">
+                    <div class="temple-card rounded-xl p-2.5 grid grid-cols-3 gap-2 text-center">
+                        <div>
+                            <div class="text-[10px] text-amber-200/70">Đã Công Đức</div>
+                            <div id="personalTotalVndLabel" class="font-black text-xs text-gold-300 mt-0.5">50.000đ</div>
+                        </div>
+                        <div class="border-x border-gold-400/20">
+                            <div class="text-[10px] text-amber-200/70">Điểm Nhận</div>
+                            <div id="personalTotalMeritLabel" class="font-black text-xs text-frog-400 mt-0.5">+60.000</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-amber-200/70">Buff Tốc Độ</div>
+                            <div id="personalTotalBoostLabel" class="font-black text-xs text-amber-200 mt-0.5">+0.25/h</div>
+                        </div>
+                    </div>
+
+                    <div id="personalRecordsContainer" class="space-y-2 pb-2">
+                        <!-- Render động bằng JS -->
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 2: BẢNG VÀNG CÔNG ĐỨC TOÀN CHÙA -->
+                <div id="ledgerView-hall" class="ledger-sub-view hidden flex-1 flex flex-col gap-2 overflow-y-auto pr-0.5">
+                    <div class="temple-card rounded-xl p-2.5">
+                        <div class="text-[11px] font-extrabold text-gold-300 mb-2 text-center">👑 TOP 3 ĐẠI THÍ CHỦ HỘ PHÁP 👑</div>
+                        <div id="top3DonorsGrid" class="grid grid-cols-3 gap-1.5 text-center">
+                            <!-- Render động bằng JS -->
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] font-bold text-gold-300 px-1">🔴 Dòng Chảy Công Đức Thời Gian Thực:</div>
+                    <div id="globalLiveFeedContainer" class="space-y-2 pb-2">
+                        <!-- Render động bằng JS -->
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 3: QUỸ MINH BẠCH CỘNG ĐỒNG -->
+                <div id="ledgerView-fund" class="ledger-sub-view hidden flex-1 flex flex-col gap-2 overflow-y-auto pr-0.5">
+                    <div class="temple-card rounded-xl p-3 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-gold-300">Tổng Quỹ Hòm Công Đức Tháng</span>
+                            <span id="monthlyPoolAmountLabel" class="font-black text-sm text-frog-400">18.450.000đ</span>
+                        </div>
+                        <p class="text-[11px] text-amber-100/75 leading-relaxed">
+                            Toàn bộ ngân sách công đức được phân bổ công khai tự động theo tỷ lệ chuẩn của Chùa Ếch Tự:
+                        </p>
+
+                        <!-- Biểu đồ thanh tỷ lệ phân bổ -->
+                        <div class="w-full h-3.5 rounded-full overflow-hidden flex border border-gold-400/35">
+                            <div class="bg-frog-500 h-full" style="width: 50%" title="50% Pool Airdrop $FROG"></div>
+                            <div class="bg-gold-400 h-full" style="width: 30%" title="30% Server & Phát triển"></div>
+                            <div class="bg-vermilion-700 h-full" style="width: 20%" title="20% Thiện nguyện thực tế"></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 text-[10px] pt-1">
+                            <div class="bg-wood-950/85 p-1.5 rounded-lg border border-frog-500/35">
+                                <div class="font-bold text-frog-400">50% Airdrop</div>
+                                <div class="text-amber-100/80">Quỹ thưởng cộng đồng</div>
+                            </div>
+                            <div class="bg-wood-950/85 p-1.5 rounded-lg border border-gold-400/35">
+                                <div class="font-bold text-gold-300">30% Server</div>
+                                <div class="text-amber-100/80">Vận hành & Nâng cấp</div>
+                            </div>
+                            <div class="bg-wood-950/85 p-1.5 rounded-lg border border-vermilion-700/50">
+                                <div class="font-bold text-red-300">20% Thiện Tâm</div>
+                                <div class="text-amber-100/80">Phóng sinh & Từ thiện</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] font-bold text-gold-300 px-1">🧾 Nhật Ký Giải Ngân Minh Bạch:</div>
+                    <div class="space-y-1.5 text-[11px] pb-2">
+                        <div class="temple-card rounded-xl p-2.5 flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-amber-100">Bơm Pool Thưởng Sự Kiện Rằm Tháng Giêng</div>
+                                <div class="text-[10px] text-amber-200/60">TxRef: POOL-2026-009 • 10/12/2026</div>
+                            </div>
+                            <span class="font-extrabold text-frog-400">-5.000.000đ</span>
+                        </div>
+                        <div class="temple-card rounded-xl p-2.5 flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-amber-100">Ủng Hộ Quỹ Phóng Sinh & Cây Xanh Thái Nguyên</div>
+                                <div class="text-[10px] text-amber-200/60">TxRef: CHARITY-2026-004 • 05/12/2026</div>
+                            </div>
+                            <span class="font-extrabold text-gold-300">-3.200.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: PHÁP BẢO, QUẺ XĂM & THIỆN DUYÊN ================= -->
+            <section id="view-relics" class="main-tab hidden flex-1 flex flex-col gap-2.5 overflow-y-auto pr-0.5">
+                
+                <!-- Khu vực Gieo Quẻ Xin Xăm -->
+                <div class="temple-card rounded-2xl p-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-gold-300">🎋 Gieo Quẻ Linh Xăm Cầu Lộc</h3>
+                            <p class="text-[10px] text-amber-100/75">Lắc ống tre nhận thơ chúc lành & thưởng $FROG</p>
+                        </div>
+                        <button type="button" id="shakeFortuneBtn" class="gold-btn px-3 py-1.5 rounded-xl font-extrabold text-xs">
+                            Lắc Quẻ Ngay
+                        </button>
+                    </div>
+
+                    <div class="mt-2 flex items-center gap-3 bg-wood-950/80 rounded-xl p-2.5 border border-gold-400/25">
+                        <div id="fortuneStickIcon" class="text-4xl shrink-0 cursor-pointer">🎋</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span id="fortuneRankBadge" class="px-2 py-0.5 rounded bg-vermilion-700 text-gold-300 font-black text-[10px]">
+                                    ĐẠI CÁT
+                                </span>
+                                <span id="fortunePrizeLabel" class="text-[11px] font-bold text-frog-400 truncate">
+                                    Sẵn sàng gieo quẻ!
+                                </span>
+                            </div>
+                            <p id="fortunePoemLabel" class="text-[11px] text-amber-100 italic mt-1 leading-snug">
+                                "Sư thầy ếch gõ mõ vang trời, lắc nhẹ ống xăm lộc tới nơi!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vòng Tròn Thiện Duyên (Mời đồng tu Pi-style) -->
+                <div class="temple-card rounded-2xl p-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-extrabold text-xs text-gold-300">🤝 Vòng Tròn Thiện Duyên (+25%/đồng tu)</span>
+                        <span id="circleBoostBadge" class="text-[11px] font-black text-frog-400">+50% Tốc Độ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mb-2">
+                        <input id="inviteUrlField" type="text" readonly value="https://frogvu.com/chua-ech?ref=FROGVU"
+                            class="flex-1 bg-wood-950 border border-gold-400/30 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-100 font-mono outline-none">
+                        <button type="button" id="copyInviteBtn" class="gold-btn px-3 py-1.5 rounded-xl font-extrabold text-[11px] shrink-0">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-amber-100/80">Đồng tu đang online: <strong id="peerCountLabel" class="text-gold-300">2</strong> người</span>
+                        <button type="button" id="addPeerTestBtn" class="px-2.5 py-1 rounded-lg bg-vermilion-800 hover:bg-vermilion-700 border border-gold-400/40 text-gold-200 font-bold text-[10px] cursor-pointer">
+                            ➕ Thỉnh Thêm Đệ Tử (+25%)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tàng Kinh Các Pháp Bảo -->
+                <div class="space-y-1.5 pb-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="font-display font-bold text-xs text-gold-300">🏯 Tàng Kinh Các Pháp Bảo</span>
+                        <span id="relicShopBalanceLabel" class="text-[11px] font-extrabold text-frog-400">12.50 $FROG</span>
+                    </div>
+                    <div id="relicUpgradesContainer" class="space-y-2">
+                        <!-- Render động bằng JS -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- MODAL THANH TOÁN QR & MÔ PHỎNG XÁC NHẬN CHUYỂN KHOẢN -->
+        <div id="qrCheckoutModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm p-3.5 flex items-center justify-center">
+            <div class="temple-card rounded-3xl p-4 w-full max-w-sm border-2 border-gold-400/60 shadow-2xl space-y-3 relative">
+                <button type="button" id="closeQrModalBtn"
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-wood-950 border border-gold-400/40 text-gold-300 font-bold text-xs flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+
+                <div class="text-center">
+                    <span id="qrStatusPill" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-[10px] font-extrabold uppercase">
+                        ⏳ PENDING • Giữ lệnh <span id="qrTimerText">15:00</span>
+                    </span>
+                    <h3 id="qrPkgNameText" class="font-display font-bold text-base text-gold-300 mt-1">Đèn Hoa Đăng Đại Cát</h3>
+                    <p id="qrPkgBenefitText" class="text-xs text-frog-400 font-bold">+60.000 $FROG • +0.25 $FROG/giờ</p>
+                </div>
+
+                <!-- Mã QR Thanh Toán SVG Sắc Nét -->
+                <div class="bg-white rounded-2xl p-3 flex flex-col items-center justify-center mx-auto w-40 h-40 shadow-inner">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <rect width="120" height="120" fill="#ffffff"/>
+                        <rect x="10" y="10" width="28" height="28" fill="none" stroke="#170d0b" stroke-width="5"/>
+                        <rect x="17" y="17" width="14" height="14" fill="#991b1b"/>
+                        <rect x="82" y="10" width="28" height="28" fill="none" stroke="#170d0b" stroke-width="5"/>
+                        <rect x="89" y="17" width="14" height="14" fill="#991b1b"/>
+                        <rect x="10" y="82" width="28" height="28" fill="none" stroke="#170d0b" stroke-width="5"/>
+                        <rect x="17" y="89" width="14" height="14" fill="#991b1b"/>
+                        <g fill="#170d0b">
+                            <rect x="46" y="12" width="6" height="6"/><rect x="58" y="12" width="12" height="6"/>
+                            <rect x="46" y="24" width="12" height="6"/><rect x="64" y="24" width="6" height="12"/>
+                            <rect x="12" y="46" width="12" height="6"/><rect x="30" y="46" width="6" height="12"/>
+                            <rect x="46" y="46" width="28" height="28" rx="4" fill="#15803d"/>
+                            <text x="60" y="64" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">🐸</text>
+                            <rect x="82" y="46" width="12" height="6"/><rect x="100" y="46" width="8" height="12"/>
+                            <rect x="82" y="64" width="18" height="6"/><rect x="46" y="82" width="6" height="18"/>
+                            <rect x="58" y="88" width="12" height="6"/><rect x="76" y="96" width="14" height="12"/>
+                            <rect x="96" y="84" width="12" height="8"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Chi tiết lệnh chuyển khoản -->
+                <div class="bg-wood-950/90 rounded-xl p-2.5 border border-gold-400/30 space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-amber-200/70">Kênh thanh toán:</span>
+                        <span id="qrChannelText" class="font-bold text-amber-100">VietQR • MB Bank (Chùa Ếch)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-amber-200/70">Số tiền thanh toán:</span>
+                        <span id="qrAmountText" class="font-black text-gold-300">50.000đ</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 border-t border-gold-400/20">
+                        <span class="text-amber-200/70">Mã nội dung CK:</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="qrTxCodeText" class="font-mono font-black text-frog-400">CD-20261212-8891</span>
+                            <button type="button" id="copyQrTxCodeBtn" class="px-2 py-0.5 rounded bg-gold-400 text-wood-950 font-extrabold text-[10px] cursor-pointer">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="space-y-1.5">
+                    <button type="button" id="confirmSimDonationBtn" class="pi-green-btn w-full py-2.5 rounded-xl font-black text-xs text-white flex items-center justify-center gap-1.5">
+                        <span>✅ MÔ PHỎNG XÁC NHẬN ĐÃ CHUYỂN KHOẢN</span>
+                    </button>
+                    <button type="button" id="savePendingOrderBtn" class="w-full py-1.5 rounded-xl bg-wood-900 hover:bg-wood-800 border border-gold-400/25 text-amber-200/85 font-bold text-[11px] cursor-pointer">
+                        Lưu vào Sổ Cá Nhân ở trạng thái Chờ Duyệt (PENDING)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL XÁC NHẬN RESET DỮ LIỆU CHƠI THỬ -->
+        <div id="resetConfirmModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center">
+            <div class="temple-card rounded-3xl p-5 max-w-xs w-full text-center border border-gold-400/50 space-y-3">
+                <div class="text-4xl">🙏</div>
+                <h3 class="font-display font-bold text-base text-gold-300">Đặt Lại Dữ Liệu Chơi Thử?</h3>
+                <p class="text-xs text-amber-100/80">
+                    Toàn bộ số dư $FROG, pháp bảo và lịch sử nạp test sẽ trở về trạng thái ban đầu.
+                </p>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" id="cancelResetBtn" class="flex-1 py-2 rounded-xl bg-stone-700 hover:bg-stone-600 text-white font-bold text-xs cursor-pointer">
+                        Hủy Bỏ
+                    </button>
+                    <button type="button" id="executeResetBtn" class="flex-1 py-2 rounded-xl bg-vermilion-700 hover:bg-vermilion-600 text-gold-200 font-bold text-xs cursor-pointer">
+                        Đồng Ý Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR (4 TAB CHÍNH) -->
+        <nav class="relative z-20 grid grid-cols-4 gap-1 px-2.5 py-2 bg-wood-950/95 border-t border-gold-400/30 backdrop-blur-md">
+            <button type="button" data-tab="temple" id="navBtn-temple" class="bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                <span class="text-base">⛏️</span>
+                <span class="text-[10px] font-extrabold">Sảnh Chùa</span>
+            </button>
+            <button type="button" data-tab="donate" id="navBtn-donate" class="bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                <span class="text-base">🧧</span>
+                <span class="text-[10px] font-extrabold">Hòm Công Đức</span>
+            </button>
+            <button type="button" data-tab="ledger" id="navBtn-ledger" class="bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                <span class="text-base">📜</span>
+                <span class="text-[10px] font-extrabold">Sổ Công Đức</span>
+            </button>
+            <button type="button" data-tab="relics" id="navBtn-relics" class="bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                <span class="text-base">🏯</span>
+                <span class="text-[10px] font-extrabold">Pháp Bảo & Quẻ</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        /* =========================================================================
+           CHÙA ẾCH ĐÀO COIN ($FROG) - CORE ENGINE (SELF-CONTAINED & CRASH-PROOF)
+           ========================================================================= */
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                /* -----------------------------------------------------------------
+                   1. HỆ THỐNG ÂM THANH WEB AUDIO API (TỰ ĐỘNG MỞ KHÓA & TRY-CATCH)
+                   ----------------------------------------------------------------- */
+                const SoundSystem = {
+                    ctx: null,
+                    enabled: true,
+
+                    unlock() {
+                        try {
+                            if (!this.ctx) {
+                                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                                if (AudioCtx) {
+                                    this.ctx = new AudioCtx();
+                                }
+                            }
+                            if (this.ctx && this.ctx.state === 'suspended') {
+                                this.ctx.resume().catch(function () {});
+                            }
+                        } catch (e) {
+                            // Bỏ qua lỗi AudioContext nếu trình duyệt chặn hoàn toàn để không kẹt game
+                        }
+                    },
+
+                    playMokugyoAndCoin() {
+                        if (!this.enabled) return;
+                        try {
+                            this.unlock();
+                            if (!this.ctx) return;
+                            const now = this.ctx.currentTime;
+
+                            // Tiếng Mõ Gỗ trầm ấm ("Cốc!")
+                            const woodOsc = this.ctx.createOscillator();
+                            const woodGain = this.ctx.createGain();
+                            const filter = this.ctx.createBiquadFilter();
+
+                            const freq = 325 * (0.96 + Math.random() * 0.08);
+                            woodOsc.type = 'triangle';
+                            woodOsc.frequency.setValueAtTime(freq * 1.48, now);
+                            woodOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.035);
+
+                            filter.type = 'bandpass';
+                            filter.frequency.setValueAtTime(460, now);
+                            filter.Q.setValueAtTime(3.0, now);
+
+                            woodGain.gain.setValueAtTime(0.001, now);
+                            woodGain.gain.linearRampToValueAtTime(0.65, now + 0.005);
+                            woodGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+                            woodOsc.connect(filter);
+                            filter.connect(woodGain);
+                            woodGain.connect(this.ctx.destination);
+
+                            woodOsc.start(now);
+                            woodOsc.stop(now + 0.17);
+
+                            // Tiếng Xu $FROG leng keng
+                            const coinOsc = this.ctx.createOscillator();
+                            const coinGain = this.ctx.createGain();
+                            coinOsc.type = 'sine';
+                            coinOsc.frequency.setValueAtTime(1318.5, now + 0.02);
+                            coinOsc.frequency.setValueAtTime(1760.0, now + 0.065);
+
+                            coinGain.gain.setValueAtTime(0.001, now + 0.02);
+                            coinGain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+                            coinGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+                            coinOsc.connect(coinGain);
+                            coinGain.connect(this.ctx.destination);
+
+                            coinOsc.start(now + 0.02);
+                            coinOsc.stop(now + 0.3);
+                        } catch (e) {}
+                    },
+
+                    playTempleBell() {
+                        if (!this.enabled) return;
+                        try {
+                            this.unlock();
+                            if (!this.ctx) return;
+                            const now = this.ctx.currentTime;
+                            [523.25, 783.99, 1046.5].forEach(function (f, idx) {
+                                const osc = SoundSystem.ctx.createOscillator();
+                                const gain = SoundSystem.ctx.createGain();
+                                osc.type = 'sine';
+                                osc.frequency.setValueAtTime(f, now);
+
+                                gain.gain.setValueAtTime(0.001, now);
+                                gain.gain.linearRampToValueAtTime(0.22 / (idx + 1), now + 0.02);
+                                gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+                                osc.connect(gain);
+                                gain.connect(SoundSystem.ctx.destination);
+                                osc.start(now);
+                                osc.stop(now + 1.5);
+                            });
+                        } catch (e) {}
+                    }
+                };
+
+                // Mở khóa âm thanh ngay ở cú chạm đầu tiên bất kỳ đâu trên trang
+                ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evtName) {
+                    document.addEventListener(evtName, function () {
+                        SoundSystem.unlock();
+                    }, { passive: true });
+                });
+
+                /* -----------------------------------------------------------------
+                   2. DỮ LIỆU KHỞI TẠO & CẤU HÌNH GAME
+                   ----------------------------------------------------------------- */
+                const STORAGE_KEY = 'frogVu_temple_v2_data';
+                const SESSION_DURATION_MS = 24 * 60 * 60 * 1000;
+
+                const DONATE_PACKAGES = [
+                    {
+                        id: 'pkg_incense',
+                        name: 'Nhang Trầm Khởi Tâm',
+                        icon: '🕯️',
+                        vnd: 20000,
+                        usdt: 1,
+                        meritBase: 20000,
+                        meritBonus: 2000,
+                        hourlyBoost: 0.00,
+                        honorTitle: null,
+                        badge: '+10% Bonus'
+                    },
+                    {
+                        id: 'pkg_lantern',
+                        name: 'Đèn Hoa Đăng Đại Cát',
+                        icon: '🏮',
+                        vnd: 50000,
+                        usdt: 2,
+                        meritBase: 50000,
+                        meritBonus: 10000,
+                        hourlyBoost: 0.25,
+                        honorTitle: 'Thiện Nam Hộ Pháp',
+                        badge: 'Hot +20%'
+                    },
+                    {
+                        id: 'pkg_bell',
+                        name: 'Chuông Đồng Đại Hồng',
+                        icon: '🔔',
+                        vnd: 100000,
+                        usdt: 4,
+                        meritBase: 100000,
+                        meritBonus: 25000,
+                        hourlyBoost: 0.60,
+                        honorTitle: 'Hộ Pháp Kim Cang',
+                        badge: 'VIP +25%'
+                    },
+                    {
+                        id: 'pkg_stupa',
+                        name: 'Tháp Xá Lợi Vàng',
+                        icon: '🏯',
+                        vnd: 200000,
+                        usdt: 8,
+                        meritBase: 200000,
+                        meritBonus: 60000,
+                        hourlyBoost: 1.50,
+                        honorTitle: 'Đại Thí Chủ Trấn Tự',
+                        badge: 'Đại Lộc +30%'
+                    }
+                ];
+
+                const RELIC_ITEMS = [
+                    { id: 'beads', name: 'Tràng Hạt Bồ Đề', icon: '📿', desc: '+0.03 $FROG/gõ & +0.40 $FROG/h', baseCost: 15, scale: 1.45, hourly: 0.40, tap: 0.03 },
+                    { id: 'woodMoku', name: 'Mõ Gỗ Trầm Hương', icon: '🪵', desc: '+0.08 $FROG/gõ & +1.10 $FROG/h', baseCost: 45, scale: 1.5, hourly: 1.10, tap: 0.08 },
+                    { id: 'bronzeBell', name: 'Chuông Đồng Đại Hồng', icon: '🔔', desc: 'Ngân vang tự động +2.80 $FROG/h', baseCost: 120, scale: 1.55, hourly: 2.80, tap: 0.05 },
+                    { id: 'lotusLamp', name: 'Đèn Hoa Đăng Tài Lộc', icon: '🏮', desc: 'Soi sáng đường tu +6.50 $FROG/h', baseCost: 300, scale: 1.6, hourly: 6.50, tap: 0.12 },
+                    { id: 'goldenBuddha', name: 'Tượng Phật Ngọc Vàng', icon: '🧘', desc: 'Phật quang phổ chiếu +18.00 $FROG/h', baseCost: 850, scale: 1.65, hourly: 18.00, tap: 0.35 }
+                ];
+
+                const FORTUNE_CARDS = [
+                    { rank: 'ĐẠI CÁT', verse: '"Ếch xanh ngồi thiền trên đài sen, tài lộc ùn ùn kéo tới bên!"', type: 'coin', amount: 25, label: '+25.00 $FROG Lộc Trời' },
+                    { rank: 'THƯỢNG CÁT', verse: '"Gõ một tiếng mõ vàng rực rỡ, ví tiền căng phồng chẳng lo âu!"', type: 'boost', amount: 30, label: 'Đại Ngộ x2 Tốc Độ (30s)' },
+                    { rank: 'TRUNG CÁT', verse: '"Tâm tịnh như nước hồ thu, quý nhân phù trợ chốt đơn mỏi tay!"', type: 'coin', amount: 15, label: '+15.00 $FROG Bình An' },
+                    { rank: 'THẦN TÀI GÕ CỬA', verse: '"Chuông chùa ngân vang đón lộc trời, $FROG nhân đôi rạng ngời!"', type: 'coin', amount: 50, label: '+50.00 $FROG Đại Lộc' }
+                ];
+
+                function createInitialState() {
+                    return {
+                        balance: 12.5000,
+                        totalEarned: 12.5000,
+                        tapCount: 0,
+                        sessionEnd: Date.now() + SESSION_DURATION_MS,
+                        lastUpdate: Date.now(),
+                        zen: 15,
+                        enlightenedUntil: 0,
+                        activePeers: 2,
+                        relics: { beads: 0, woodMoku: 0, bronzeBell: 0, lotusLamp: 0, goldenBuddha: 0 },
+                        quests: {
+                            checkin: false,
+                            tap50: false,
+                            fortune: false,
+                            share: false
+                        },
+                        donateStats: {
+                            totalVnd: 50000,
+                            totalMerit: 60000,
+                            hourlyBoost: 0.25,
+                            honorTitle: 'Thiện Nam Hộ Pháp'
+                        },
+                        personalRecords: [
+                            {
+                                id: 1002,
+                                tx_code: 'CD-20261212-8891',
+                                user_id: 'tg_frogvu_01',
+                                username: 'Thí Chủ FrogVu',
+                                avatar_url: '🐸',
+                                package_name: 'Đèn Hoa Đăng Đại Cát',
+                                payment_method: 'VIETQR',
+                                amount_paid: 50000,
+                                vnd_val: 50000,
+                                currency: 'VND',
+                                merit_base: 50000,
+                                merit_bonus: 10000,
+                                hourly_boost: 0.25,
+                                speed_boost: '+0.25 $FROG/giờ',
+                                wish_message: 'Cầu tài lộc hanh thông, cả nhà bình an!',
+                                status: 'SUCCESS',
+                                tx_hash_or_ref: 'FT26346918273',
+                                created_at: '12/12/2026 09:15',
+                                completed_at: '12/12/2026 09:16'
+                            },
+                            {
+                                id: 1001,
+                                tx_code: 'CD-20261211-4520',
+                                user_id: 'tg_frogvu_01',
+                                username: 'Thí Chủ FrogVu',
+                                avatar_url: '🐸',
+                                package_name: 'Nhang Trầm Khởi Tâm',
+                                payment_method: 'USDT_TON',
+                                amount_paid: 1,
+                                vnd_val: 20000,
+                                currency: 'USDT',
+                                merit_base: 20000,
+                                merit_bonus: 2000,
+                                hourly_boost: 0,
+                                speed_boost: 'Không kèm buff',
+                                wish_message: 'Gõ mõ tích đức đầu tuần',
+                                status: 'PENDING',
+                                tx_hash_or_ref: 'TON_98a7f...31c',
+                                created_at: '11/12/2026 20:40',
+                                completed_at: 'Đang chờ xác nhận'
+                            }
+                        ],
+                        globalFeed: [
+                            { username: 'FrogVu_95', avatar: '👑', pkg: 'Tháp Xá Lợi Vàng', merit: 260000, wish: 'Chúc anh em cộng đồng năm mới thắng lớn, vạn sự như ý!', time: 'Vừa xong' },
+                            { username: 'TraderSôngCông', avatar: '🐸', pkg: 'Chuông Đồng Đại Hồng', merit: 125000, wish: 'Xanh tài khoản cuối năm, gia đạo bình an!', time: '3 phút trước' },
+                            { username: 'Thí Chủ Ẩn Danh', avatar: '🪷', pkg: 'Đèn Hoa Đăng Đại Cát', merit: 60000, wish: 'Cầu sức khỏe bình an cho cha mẹ', time: '8 phút trước' }
+                        ]
+                    };
+                }
+
+                let state = null;
+                try {
+                    const savedRaw = localStorage.getItem(STORAGE_KEY);
+                    state = savedRaw ? JSON.parse(savedRaw) : createInitialState();
+                } catch (e) {
+                    state = createInitialState();
+                }
+
+                // Tính bù thu nhập offline kể từ lần mở trang gần nhất
+                (function applyOfflineEarnings() {
+                    const now = Date.now();
+                    const validUntil = Math.min(now, state.sessionEnd || 0);
+                    if (validUntil > (state.lastUpdate || now)) {
+                        const sec = (validUntil - state.lastUpdate) / 1000;
+                        const earned = (computeHourlyRate(false) / 3600) * sec;
+                        if (earned > 0) {
+                            state.balance += earned;
+                            state.totalEarned += earned;
+                        }
+                    }
+                    state.lastUpdate = now;
+                })();
+
+                function persistState() {
+                    try {
+                        state.lastUpdate = Date.now();
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    } catch (e) {}
+                }
+
+                /* -----------------------------------------------------------------
+                   3. TÍNH TOÁN CHỈ SỐ TỐC ĐỘ ĐÀO & CẤP BẬC
+                   ----------------------------------------------------------------- */
+                function isSessionRunning() {
+                    return Date.now() < state.sessionEnd;
+                }
+
+                function isEnlightened() {
+                    return Date.now() < state.enlightenedUntil;
+                }
+
+                function computeHourlyRate(checkSession) {
+                    if (checkSession && !isSessionRunning()) return 0;
+                    let base = 1.25 + (state.donateStats.hourlyBoost || 0);
+                    RELIC_ITEMS.forEach(function (item) {
+                        base += (state.relics[item.id] || 0) * item.hourly;
+                    });
+                    const peerMult = 1 + (state.activePeers * 0.25);
+                    const zenMult = isEnlightened() ? 2 : 1;
+                    return base * peerMult * zenMult;
+                }
+
+                function computeClickPower() {
+                    let power = 0.05;
+                    RELIC_ITEMS.forEach(function (item) {
+                        power += (state.relics[item.id] || 0) * item.tap;
+                    });
+                    return power * (isEnlightened() ? 2 : 1);
+                }
+
+                function getRankName(total) {
+                    if (total >= 10000) return 'Đại Thí Chủ';
+                    if (total >= 3000) return 'Thiền Sư Ếch';
+                    if (total >= 800) return 'Đại Đức Ếch';
+                    if (total >= 150) return 'Sư Huynh Ếch';
+                    return 'Chú Tiểu Ếch';
+                }
+
+                /* -----------------------------------------------------------------
+                   4. THÔNG BÁO TOAST & PHÁO HOA VÀNG
+                   ----------------------------------------------------------------- */
+                function showToast(msg) {
+                    const box = document.getElementById('toastContainer');
+                    if (!box) return;
+                    const el = document.createElement('div');
+                    el.className = 'bg-wood-950/95 border border-gold-400 text-gold-300 px-3.5 py-2 rounded-full text-xs font-bold shadow-2xl text-center transition-all duration-300';
+                    el.textContent = msg;
+                    box.appendChild(el);
+                    setTimeout(function () {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(-8px)';
+                        setTimeout(function () { el.remove(); }, 300);
+                    }, 2400);
+                }
+
+                let burstParticles = [];
+                function triggerGoldenFireworks() {
+                    const canvas = document.getElementById('ambientCanvas');
+                    if (!canvas) return;
+                    for (let i = 0; i < 45; i++) {
+                        const angle = (Math.PI * 2 * i) / 45;
+                        const speed = 2 + Math.random() * 4.5;
+                        burstParticles.push({
+                            x: canvas.width / 2,
+                            y: canvas.height * 0.42,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed - 1.5,
+                            alpha: 1,
+                            size: 3 + Math.random() * 3
+                        });
+                    }
+                }
+
+                /* -----------------------------------------------------------------
+                   5. XỬ LÝ GÕ MÕ SƯ THẦY ẾCH (TAP / CLICK / SPACE)
+                   ----------------------------------------------------------------- */
+                let lastTapMs = 0;
+
+                function handleFrogTap(clientX, clientY) {
+                    lastTapMs = Date.now();
+                    const gain = computeClickPower();
+                    state.balance += gain;
+                    state.totalEarned += gain;
+                    state.tapCount += 1;
+
+                    // Thanh Tâm Tịnh
+                    if (!isEnlightened()) {
+                        state.zen = Math.min(100, state.zen + 6);
+                        if (state.zen >= 100) {
+                            state.enlightenedUntil = Date.now() + 30000;
+                            state.zen = 0;
+                            SoundSystem.playTempleBell();
+                            showToast('⚡ ĐẠI NGỘ VIÊN MÃN! Nhân đôi tốc độ đào trong 30 giây!');
+                        }
+                    }
+
+                    SoundSystem.playMokugyoAndCoin();
+
+                    // Hoạt họa nhân vật & dùi gõ
+                    const sprite = document.getElementById('frogAvatarSprite');
+                    const arm = document.getElementById('malletArmGroup');
+                    if (sprite && arm) {
+                        sprite.classList.remove('frog-tapped');
+                        arm.classList.remove('mallet-swinging');
+                        void sprite.offsetWidth;
+                        sprite.classList.add('frog-tapped');
+                        arm.classList.add('mallet-swinging');
+                    }
+
+                    // Sóng âm & chữ bay lên
+                    const fxLayer = document.getElementById('tapEffectsLayer');
+                    const zone = document.getElementById('frogTapZone');
+                    if (fxLayer && zone) {
+                        const wave = document.createElement('div');
+                        wave.className = 'sound-wave';
+                        fxLayer.appendChild(wave);
+                        setTimeout(function () { wave.remove(); }, 680);
+
+                        const rect = zone.getBoundingClientRect();
+                        const coin = document.createElement('div');
+                        coin.className = 'floating-coin text-sm text-gold-300';
+                        const phrases = ['+{v} $FROG', 'Cốc! +{v}', 'Tâm Tịnh +{v}', 'Phúc Lộc +{v}'];
+                        const tpl = phrases[Math.floor(Math.random() * phrases.length)];
+                        coin.textContent = '🪙 ' + tpl.replace('{v}', gain.toFixed(2));
+
+                        let x = rect.width * 0.5 + (Math.random() * 60 - 30);
+                        let y = rect.height * 0.42;
+                        if (typeof clientX === 'number' && typeof clientY === 'number') {
+                            x = Math.max(45, Math.min(rect.width - 45, clientX - rect.left));
+                            y = Math.max(28, Math.min(rect.height - 35, clientY - rect.top - 12));
+                        }
+                        coin.style.left = x + 'px';
+                        coin.style.top = y + 'px';
+                        fxLayer.appendChild(coin);
+                        setTimeout(function () { coin.remove(); }, 950);
+                    }
+
+                    renderAllUI();
+                }
+
+                const frogZone = document.getElementById('frogTapZone');
+                if (frogZone) {
+                    frogZone.addEventListener('pointerdown', function (e) {
+                        e.preventDefault();
+                        handleFrogTap(e.clientX, e.clientY);
+                    });
+                }
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+                        const activeTab = document.querySelector('.main-tab:not(.hidden)');
+                        if (activeTab && activeTab.id === 'view-temple') {
+                            e.preventDefault();
+                            handleFrogTap(null, null);
+                        }
+                    }
+                });
+
+                /* -----------------------------------------------------------------
+                   6. NHIỆM VỤ HẰNG NGÀY & PHIÊN ĐÀO 24H
+                   ----------------------------------------------------------------- */
+                function renderDailyQuests() {
+                    const grid = document.getElementById('dailyQuestsGrid');
+                    if (!grid) return;
+
+                    const items = [
+                        { id: 'checkin', title: '🕯️ Dâng Hương', reward: 20, ready: true, sub: 'Điểm danh ngày' },
+                        { id: 'tap50', title: '🪵 Gõ 50 Tiếng Mõ', reward: 35, ready: state.tapCount >= 50, sub: `${Math.min(50, state.tapCount)}/50 lần` },
+                        { id: 'fortune', title: '🎋 Gieo Quẻ Đầu Ngày', reward: 25, ready: true, sub: 'Nhận lộc xăm' },
+                        { id: 'share', title: '🔗 Mời Đồng Tu', reward: 40, ready: true, sub: 'Copy link chùa' }
+                    ];
+
+                    grid.innerHTML = items.map(function (q) {
+                        const done = state.quests[q.id];
+                        let btnHtml = '';
+                        if (done) {
+                            btnHtml = `<span class="px-2 py-0.5 rounded bg-frog-900 text-frog-400 font-extrabold text-[10px]">✓ Đã Nhận</span>`;
+                        } else if (q.ready) {
+                            btnHtml = `<button type="button" data-quest-id="${q.id}" data-quest-reward="${q.reward}" class="claim-quest-btn gold-btn px-2 py-0.5 rounded font-black text-[10px]">+${q.reward}</button>`;
+                        } else {
+                            btnHtml = `<span class="text-[10px] text-amber-200/60 font-semibold">${q.sub}</span>`;
+                        }
+
+                        return `
+                            <div class="bg-wood-950/80 border border-gold-400/20 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[11px] text-amber-100 truncate">${q.title}</div>
+                                    <div class="text-[9px] text-amber-200/60">${q.sub}</div>
+                                </div>
+                                ${btnHtml}
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                document.addEventListener('click', function (e) {
+                    const questBtn = e.target.closest('.claim-quest-btn');
+                    if (questBtn) {
+                        const qid = questBtn.getAttribute('data-quest-id');
+                        const reward = Number(questBtn.getAttribute('data-quest-reward') || 20);
+                        if (!state.quests[qid]) {
+                            state.quests[qid] = true;
+                            state.balance += reward;
+                            state.totalEarned += reward;
+                            SoundSystem.playTempleBell();
+                            showToast(`🎁 Hoàn thành nhiệm vụ! Nhận +${reward} $FROG!`);
+                            renderAllUI();
+                        }
+                    }
+                });
+
+                document.getElementById('miningSessionActionBtn').addEventListener('click', function () {
+                    if (isSessionRunning()) {
+                        handleFrogTap(null, null);
+                        showToast('⚡ Phiên đào 24h đang chạy! Sư Thầy Ếch vẫn đang gõ mõ!');
+                    } else {
+                        state.sessionEnd = Date.now() + SESSION_DURATION_MS;
+                        SoundSystem.playTempleBell();
+                        showToast('⚡ Đã thỉnh chuông khai khóa phiên đào 24 giờ mới!');
+                        renderAllUI();
+                    }
+                });
+
+                /* -----------------------------------------------------------------
+                   7. HÒM CÔNG ĐỨC (NẠP DONATE) & MODAL QR MÔ PHỎNG
+                   ----------------------------------------------------------------- */
+                let selectedPkgId = 'pkg_lantern';
+                let selectedPayChannel = 'VIETQR';
+                let pendingOrderDraft = null;
+                let qrCountdownTimer = null;
+
+                function renderDonatePackages() {
+                    const container = document.getElementById('donatePackagesContainer');
+                    if (!container) return;
+
+                    container.innerHTML = DONATE_PACKAGES.map(function (pkg) {
+                        const selected = pkg.id === selectedPkgId;
+                        const totalMerit = pkg.meritBase + pkg.meritBonus;
+                        const priceDisplay = selectedPayChannel === 'VIETQR'
+                            ? pkg.vnd.toLocaleString('vi-VN') + 'đ'
+                            : pkg.usdt + ' USDT';
+                        const boostText = pkg.hourlyBoost > 0
+                            ? `+${pkg.hourlyBoost.toFixed(2)} $FROG/giờ`
+                            : 'Gói khởi tâm cơ bản';
+
+                        return `
+                            <div data-pkg-id="${pkg.id}" class="donate-pkg-card rounded-2xl p-2.5 cursor-pointer transition flex flex-col justify-between ${
+                                selected
+                                    ? 'bg-gradient-to-b from-vermilion-800 to-wood-950 border-2 border-gold-300 shadow-[0_0_16px_rgba(250,204,21,0.32)]'
+                                    : 'temple-card opacity-85 hover:opacity-100'
+                            }">
+                                <div class="flex items-start justify-between">
+                                    <span class="text-2xl">${pkg.icon}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-gold-400/20 border border-gold-400/40 text-gold-300 font-extrabold text-[9px]">
+                                        ${pkg.badge}
+                                    </span>
+                                </div>
+                                <div class="my-1.5">
+                                    <div class="font-extrabold text-xs text-amber-100 leading-tight">${pkg.name}</div>
+                                    <div class="font-black text-xs text-gold-300 mt-1">+${totalMerit.toLocaleString('vi-VN')} Công Đức</div>
+                                    <div class="text-[10px] text-frog-400 font-semibold">${boostText}</div>
+                                </div>
+                                <div class="pt-1.5 border-t border-gold-400/20 flex items-center justify-between">
+                                    <span class="font-black text-xs text-white">${priceDisplay}</span>
+                                    <span class="text-[10px] font-bold ${selected ? 'text-gold-300' : 'text-amber-200/50'}">
+                                        ${selected ? '● Đã chọn' : 'Chọn'}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                document.addEventListener('click', function (e) {
+                    const pkgCard = e.target.closest('.donate-pkg-card');
+                    if (pkgCard) {
+                        selectedPkgId = pkgCard.getAttribute('data-pkg-id');
+                        renderDonatePackages();
+                    }
+
+                    const payBtn = e.target.closest('.pay-method-btn');
+                    if (payBtn) {
+                        selectedPayChannel = payBtn.getAttribute('data-pay-method');
+                        document.querySelectorAll('.pay-method-btn').forEach(function (b) {
+                            const active = b.getAttribute('data-pay-method') === selectedPayChannel;
+                            b.className = active
+                                ? 'pay-method-btn py-2 px-2.5 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-vermilion-800 border-gold-300 text-gold-300 cursor-pointer'
+                                : 'pay-method-btn py-2 px-2.5 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-wood-950/80 border-gold-400/25 text-amber-100/70 cursor-pointer';
+                        });
+                        renderDonatePackages();
+                    }
+                });
+
+                document.getElementById('donorWishInput').addEventListener('input', function () {
+                    document.getElementById('wishLengthCounter').textContent = this.value.length + '/80';
+                });
+
+                document.getElementById('createDonationOrderBtn').addEventListener('click', function () {
+                    const pkg = DONATE_PACKAGES.find(function (p) { return p.id === selectedPkgId; }) || DONATE_PACKAGES[1];
+                    const nameInput = document.getElementById('donorNameInput').value.trim();
+                    const wishInput = document.getElementById('donorWishInput').value.trim();
+                    const isAnon = document.getElementById('anonDonateCheck').checked;
+
+                    const rand4 = Math.floor(1000 + Math.random() * 9000);
+                    const txCode = 'CD-20261212-' + rand4;
+                    const now = new Date();
+                    const timeStr = '12/12/2026 ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+                    pendingOrderDraft = {
+                        id: Date.now(),
+                        tx_code: txCode,
+                        user_id: 'tg_frogvu_01',
+                        username: isAnon ? 'Thí Chủ Ẩn Danh' : (nameInput || 'Thí Chủ FrogVu'),
+                        avatar_url: isAnon ? '🪷' : '🐸',
+                        package_name: pkg.name,
+                        payment_method: selectedPayChannel,
+                        amount_paid: selectedPayChannel === 'VIETQR' ? pkg.vnd : pkg.usdt,
+                        vnd_val: pkg.vnd,
+                        currency: selectedPayChannel === 'VIETQR' ? 'VND' : 'USDT',
+                        merit_base: pkg.meritBase,
+                        merit_bonus: pkg.meritBonus,
+                        hourly_boost: pkg.hourlyBoost,
+                        honor_title: pkg.honorTitle,
+                        speed_boost: pkg.hourlyBoost > 0 ? `+${pkg.hourlyBoost.toFixed(2)} $FROG/giờ` : 'Không kèm buff',
+                        wish_message: wishInput || 'Cầu vạn sự bình an, công đức viên mãn!',
+                        status: 'PENDING',
+                        tx_hash_or_ref: selectedPayChannel === 'VIETQR' ? 'FT26346' + rand4 : 'TON_92x...' + rand4,
+                        created_at: timeStr,
+                        completed_at: 'Đang chờ thanh toán'
+                    };
+
+                    const totalMerit = pkg.meritBase + pkg.meritBonus;
+                    document.getElementById('qrPkgNameText').textContent = pkg.name;
+                    document.getElementById('qrPkgBenefitText').textContent = `+${totalMerit.toLocaleString('vi-VN')} Công Đức • ${pendingOrderDraft.speed_boost}`;
+                    document.getElementById('qrChannelText').textContent = selectedPayChannel === 'VIETQR' ? 'VietQR • MB Bank (Chùa Ếch)' : 'USDT • Mạng TON / BEP20';
+                    document.getElementById('qrAmountText').textContent = selectedPayChannel === 'VIETQR' ? pkg.vnd.toLocaleString('vi-VN') + 'đ' : pkg.usdt + ' USDT';
+                    document.getElementById('qrTxCodeText').textContent = txCode;
+                    document.getElementById('qrStatusPill').innerHTML = '⏳ PENDING • Giữ lệnh <span id="qrTimerText">15:00</span>';
+
+                    const confirmBtn = document.getElementById('confirmSimDonationBtn');
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<span>✅ MÔ PHỎNG XÁC NHẬN ĐÃ CHUYỂN KHOẢN</span>';
+
+                    document.getElementById('qrCheckoutModal').classList.remove('hidden');
+
+                    let remainSec = 15 * 60;
+                    clearInterval(qrCountdownTimer);
+                    qrCountdownTimer = setInterval(function () {
+                        remainSec--;
+                        const tEl = document.getElementById('qrTimerText');
+                        if (!tEl || remainSec <= 0) {
+                            clearInterval(qrCountdownTimer);
+                            return;
+                        }
+                        tEl.textContent = String(Math.floor(remainSec / 60)).padStart(2, '0') + ':' + String(remainSec % 60).padStart(2, '0');
+                    }, 1000);
+                });
+
+                function closeQrModal() {
+                    clearInterval(qrCountdownTimer);
+                    document.getElementById('qrCheckoutModal').classList.add('hidden');
+                }
+
+                document.getElementById('closeQrModalBtn').addEventListener('click', closeQrModal);
+
+                function copyTextSafe(text, successMsg) {
+                    const tmp = document.createElement('input');
+                    tmp.value = text;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(successMsg);
+                    } catch (e) {
+                        showToast('📋 Mã: ' + text);
+                    }
+                    document.body.removeChild(tmp);
+                }
+
+                document.getElementById('copyQrTxCodeBtn').addEventListener('click', function () {
+                    if (pendingOrderDraft) {
+                        copyTextSafe(pendingOrderDraft.tx_code, '📋 Đã copy mã nội dung CK: ' + pendingOrderDraft.tx_code);
+                    }
+                });
+
+                document.getElementById('savePendingOrderBtn').addEventListener('click', function () {
+                    if (!pendingOrderDraft) return;
+                    state.personalRecords.unshift(Object.assign({}, pendingOrderDraft));
+                    closeQrModal();
+                    switchMainTab('ledger');
+                    switchLedgerSubTab('personal');
+                    renderAllUI();
+                    showToast('⏳ Đã lưu lệnh vào Sổ Cá Nhân ở trạng thái PENDING');
+                });
+
+                document.getElementById('confirmSimDonationBtn').addEventListener('click', function () {
+                    if (!pendingOrderDraft) return;
+                    const btn = this;
+                    btn.disabled = true;
+                    btn.innerHTML = '<span>🔄 ĐANG ĐỐI SOÁT GIAO DỊCH (VERIFYING)...</span>';
+                    document.getElementById('qrStatusPill').textContent = '🔄 VERIFYING • Đang xác nhận...';
+
+                    setTimeout(function () {
+                        const now = new Date();
+                        const doneTime = '12/12/2026 ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                        const totalAdded = pendingOrderDraft.merit_base + pendingOrderDraft.merit_bonus;
+
+                        pendingOrderDraft.status = 'SUCCESS';
+                        pendingOrderDraft.completed_at = doneTime;
+                        state.personalRecords.unshift(Object.assign({}, pendingOrderDraft));
+
+                        state.balance += totalAdded;
+                        state.totalEarned += totalAdded;
+                        state.donateStats.totalVnd += pendingOrderDraft.vnd_val;
+                        state.donateStats.totalMerit += totalAdded;
+                        state.donateStats.hourlyBoost += pendingOrderDraft.hourly_boost;
+                        if (pendingOrderDraft.honor_title) {
+                            state.donateStats.honorTitle = pendingOrderDraft.honor_title;
+                        }
+
+                        state.globalFeed.unshift({
+                            username: pendingOrderDraft.username,
+                            avatar: pendingOrderDraft.avatar_url,
+                            pkg: pendingOrderDraft.package_name,
+                            merit: totalAdded,
+                            wish: pendingOrderDraft.wish_message,
+                            time: 'Vừa xong'
+                        });
+
+                        SoundSystem.playTempleBell();
+                        triggerGoldenFireworks();
+                        closeQrModal();
+                        switchMainTab('ledger');
+                        switchLedgerSubTab('personal');
+                        renderAllUI();
+                        showToast(`🎉 Công đức viên mãn! +${totalAdded.toLocaleString('vi-VN')} $FROG & ${pendingOrderDraft.speed_boost}!`);
+                    }, 750);
+                });
+
+                /* -----------------------------------------------------------------
+                   8. SỔ CÔNG ĐỨC 3 TAB (SỔ CÁ NHÂN, BẢNG VÀNG, QUỸ MINH BẠCH)
+                   ----------------------------------------------------------------- */
+                function switchLedgerSubTab(subKey) {
+                    document.querySelectorAll('.ledger-sub-view').forEach(function (v) { v.classList.add('hidden'); });
+                    document.getElementById('ledgerView-' + subKey).classList.remove('hidden');
+
+                    document.querySelectorAll('.ledger-sub-btn').forEach(function (b) {
+                        const active = b.getAttribute('data-ledger-sub') === subKey;
+                        b.className = active
+                            ? 'ledger-sub-btn py-1.5 rounded-lg bg-vermilion-800 text-gold-300 border border-gold-400/40 cursor-pointer'
+                            : 'ledger-sub-btn py-1.5 rounded-lg text-amber-100/70 cursor-pointer';
+                    });
+                }
+
+                document.addEventListener('click', function (e) {
+                    const subBtn = e.target.closest('.ledger-sub-btn');
+                    if (subBtn) {
+                        switchLedgerSubTab(subBtn.getAttribute('data-ledger-sub'));
+                    }
+
+                    const approveBtn = e.target.closest('.approve-pending-btn');
+                    if (approveBtn) {
+                        const recId = Number(approveBtn.getAttribute('data-rec-id'));
+                        const rec = state.personalRecords.find(function (r) { return r.id === recId; });
+                        if (rec && rec.status !== 'SUCCESS') {
+                            const now = new Date();
+                            rec.status = 'SUCCESS';
+                            rec.completed_at = '12/12/2026 ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                            const totalAdded = rec.merit_base + rec.merit_bonus;
+                            state.balance += totalAdded;
+                            state.totalEarned += totalAdded;
+                            state.donateStats.totalVnd += (rec.vnd_val || 20000);
+                            state.donateStats.totalMerit += totalAdded;
+                            state.donateStats.hourlyBoost += (rec.hourly_boost || 0);
+                            SoundSystem.playTempleBell();
+                            triggerGoldenFireworks();
+                            renderAllUI();
+                            showToast(`✅ Đã duyệt đơn ${rec.tx_code} (+${totalAdded.toLocaleString('vi-VN')} $FROG)!`);
+                        }
+                    }
+
+                    const copyCodeBtn = e.target.closest('.copy-rec-code-btn');
+                    if (copyCodeBtn) {
+                        const code = copyCodeBtn.getAttribute('data-code');
+                        copyTextSafe(code, '📋 Đã copy mã đối soát: ' + code);
+                    }
+                });
+
+                function renderLedgerSection() {
+                    // Sub-tab 1: Sổ Cá Nhân
+                    document.getElementById('personalTotalVndLabel').textContent = state.donateStats.totalVnd.toLocaleString('vi-VN') + 'đ';
+                    document.getElementById('personalTotalMeritLabel').textContent = '+' + state.donateStats.totalMerit.toLocaleString('vi-VN');
+                    document.getElementById('personalTotalBoostLabel').textContent = '+' + state.donateStats.hourlyBoost.toFixed(2) + '/h';
+
+                    const recordsBox = document.getElementById('personalRecordsContainer');
+                    recordsBox.innerHTML = state.personalRecords.map(function (rec) {
+                        const totalMerit = rec.merit_base + rec.merit_bonus;
+                        const statusTag = rec.status === 'SUCCESS'
+                            ? `<span class="px-2 py-0.5 rounded bg-frog-900 text-frog-400 border border-frog-500/40 font-extrabold text-[10px]">✓ SUCCESS</span>`
+                            : `<span class="px-2 py-0.5 rounded bg-amber-900/80 text-amber-300 border border-amber-400/40 font-extrabold text-[10px]">⏳ ${rec.status}</span>`;
+
+                        const amountStr = rec.currency === 'VND'
+                            ? Number(rec.amount_paid).toLocaleString('vi-VN') + 'đ'
+                            : rec.amount_paid + ' USDT';
+
+                        return `
+                            <div class="temple-card rounded-2xl p-3 space-y-1.5 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-gold-300">${rec.package_name}</span>
+                                    ${statusTag}
+                                </div>
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="text-amber-100/85">Thí chủ: <strong>${rec.username}</strong> • ${amountStr} (${rec.payment_method})</span>
+                                    <span class="font-black text-frog-400">+${totalMerit.toLocaleString('vi-VN')}</span>
+                                </div>
+                                <div class="text-[10px] text-amber-200/75 flex flex-wrap gap-x-2">
+                                    <span>Gốc: ${rec.merit_base.toLocaleString('vi-VN')}</span>
+                                    <span>•</span>
+                                    <span>Bonus: +${rec.merit_bonus.toLocaleString('vi-VN')}</span>
+                                    <span>•</span>
+                                    <span class="text-gold-300">Buff: ${rec.speed_boost}</span>
+                                </div>
+                                <div class="bg-wood-950/85 rounded-lg px-2.5 py-1.5 border border-gold-400/20 flex items-center justify-between text-[10px]">
+                                    <span class="font-mono text-amber-100/90">Mã: <strong>${rec.tx_code}</strong> (${rec.tx_hash_or_ref})</span>
+                                    <button type="button" data-code="${rec.tx_code}" class="copy-rec-code-btn text-gold-300 font-bold underline cursor-pointer">Copy</button>
+                                </div>
+                                <div class="text-[11px] italic text-amber-100/90">"🙏 ${rec.wish_message}"</div>
+                                <div class="pt-1 border-t border-gold-400/15 flex items-center justify-between text-[10px] text-amber-200/60">
+                                    <span>Tạo: ${rec.created_at} • Xong: ${rec.completed_at}</span>
+                                    ${rec.status !== 'SUCCESS'
+                                        ? `<button type="button" data-rec-id="${rec.id}" class="approve-pending-btn px-2 py-0.5 rounded bg-frog-700 text-white font-bold cursor-pointer">Duyệt Test</button>`
+                                        : ''
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    // Sub-tab 2: Top 3 & Live Feed Bảng Vàng
+                    const top3 = [
+                        { rank: '🥇 Hạng 1', name: 'FrogVu_95', val: '260.000', style: 'border-gold-300 bg-gold-400/15' },
+                        { rank: '🥈 Hạng 2', name: 'TraderSôngCông', val: '125.000', style: 'border-slate-300 bg-slate-300/10' },
+                        { rank: '🥉 Hạng 3', name: 'Thí Chủ FrogVu', val: state.donateStats.totalMerit.toLocaleString('vi-VN'), style: 'border-amber-600 bg-amber-700/15' }
+                    ];
+                    document.getElementById('top3DonorsGrid').innerHTML = top3.map(function (t) {
+                        return `
+                            <div class="rounded-xl p-2 border ${t.style}">
+                                <div class="text-[10px] font-black text-gold-300">${t.rank}</div>
+                                <div class="font-bold text-[11px] text-white truncate mt-0.5">${t.name}</div>
+                                <div class="text-[10px] font-extrabold text-frog-400 mt-0.5">${t.val}</div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    document.getElementById('globalLiveFeedContainer').innerHTML = state.globalFeed.map(function (g) {
+                        return `
+                            <div class="temple-card rounded-xl p-2.5 flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-wood-950 border border-gold-400/40 flex items-center justify-center text-base shrink-0">
+                                    ${g.avatar}
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="font-extrabold text-xs text-gold-300 truncate">${g.username}</span>
+                                        <span class="text-[10px] text-amber-200/60 shrink-0">${g.time}</span>
+                                    </div>
+                                    <div class="text-[11px] text-amber-100">
+                                        Dâng <strong>${g.pkg}</strong> (<span class="text-frog-400 font-bold">+${g.merit.toLocaleString('vi-VN')}</span>)
+                                    </div>
+                                    <div class="text-[10px] italic text-amber-200/80 mt-0.5">"${g.wish}"</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    // Sub-tab 3: Quỹ Minh Bạch
+                    const totalPool = 18400000 + state.donateStats.totalVnd;
+                    document.getElementById('monthlyPoolAmountLabel').textContent = totalPool.toLocaleString('vi-VN') + 'đ';
+                }
+
+                /* -----------------------------------------------------------------
+                   9. PHÁP BẢO, QUẺ XĂM & VÒNG TRÒN THIỆN DUYÊN
+                   ----------------------------------------------------------------- */
+                function renderRelicShop() {
+                    const box = document.getElementById('relicUpgradesContainer');
+                    if (!box) return;
+                    box.innerHTML = RELIC_ITEMS.map(function (item) {
+                        const lvl = state.relics[item.id] || 0;
+                        const cost = Math.floor(item.baseCost * Math.pow(item.scale, lvl));
+                        const canAfford = state.balance >= cost;
+                        return `
+                            <div class="temple-card rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-xl bg-wood-950 border border-gold-400/35 flex items-center justify-center text-xl shrink-0">
+                                        ${item.icon}
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="font-extrabold text-xs text-gold-300">${item.name}</span>
+                                            <span class="px-1.5 py-0.2 rounded bg-vermilion-800 text-gold-200 text-[10px] font-bold">Cấp ${lvl}</span>
+                                        </div>
+                                        <p class="text-[10px] text-amber-100/75 mt-0.5">${item.desc}</p>
+                                    </div>
+                                </div>
+                                <button type="button" data-buy-relic="${item.id}" ${canAfford ? '' : 'disabled'}
+                                    class="buy-relic-btn gold-btn px-3 py-1.5 rounded-xl font-black text-xs shrink-0 min-w-[74px] flex flex-col items-center">
+                                    <span>Thỉnh</span>
+                                    <span class="text-[10px]">🪙 ${cost}</span>
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                document.addEventListener('click', function (e) {
+                    const buyBtn = e.target.closest('.buy-relic-btn');
+                    if (buyBtn && !buyBtn.disabled) {
+                        const rid = buyBtn.getAttribute('data-buy-relic');
+                        const item = RELIC_ITEMS.find(function (r) { return r.id === rid; });
+                        if (!item) return;
+                        const lvl = state.relics[rid] || 0;
+                        const cost = Math.floor(item.baseCost * Math.pow(item.scale, lvl));
+                        if (state.balance >= cost) {
+                            state.balance -= cost;
+                            state.relics[rid] = lvl + 1;
+                            SoundSystem.playTempleBell();
+                            showToast(`✨ Đã thỉnh ${item.name} Cấp ${lvl + 1}!`);
+                            renderAllUI();
+                        }
+                    }
+                });
+
+                let shakingFortune = false;
+                function shakeFortuneStick() {
+                    if (shakingFortune) return;
+                    shakingFortune = true;
+                    const icon = document.getElementById('fortuneStickIcon');
+                    const btn = document.getElementById('shakeFortuneBtn');
+                    icon.classList.add('shaking');
+                    btn.disabled = true;
+                    SoundSystem.playMokugyoAndCoin();
+
+                    setTimeout(function () {
+                        icon.classList.remove('shaking');
+                        btn.disabled = false;
+                        shakingFortune = false;
+
+                        const card = FORTUNE_CARDS[Math.floor(Math.random() * FORTUNE_CARDS.length)];
+                        document.getElementById('fortuneRankBadge').textContent = card.rank;
+                        document.getElementById('fortunePrizeLabel').textContent = card.label;
+                        document.getElementById('fortunePoemLabel').textContent = card.verse;
+
+                        if (card.type === 'coin') {
+                            state.balance += card.amount;
+                            state.totalEarned += card.amount;
+                        } else {
+                            state.enlightenedUntil = Date.now() + card.amount * 1000;
+                        }
+                        SoundSystem.playTempleBell();
+                        showToast(`🎋 ${card.rank}: Nhận ${card.label}!`);
+                        renderAllUI();
+                    }, 600);
+                }
+
+                document.getElementById('shakeFortuneBtn').addEventListener('click', shakeFortuneStick);
+                document.getElementById('fortuneStickIcon').addEventListener('click', shakeFortuneStick);
+
+                document.getElementById('copyInviteBtn').addEventListener('click', function () {
+                    const url = document.getElementById('inviteUrlField').value;
+                    copyTextSafe(url, '📋 Đã copy link mời đồng tu vào Chùa Ếch!');
+                });
+
+                document.getElementById('addPeerTestBtn').addEventListener('click', function () {
+                    state.activePeers += 1;
+                    state.balance += 25;
+                    state.totalEarned += 25;
+                    SoundSystem.playTempleBell();
+                    showToast('🎉 Đã thỉnh thêm 1 đệ tử ếch (+25 $FROG & +25% tốc độ đào)!');
+                    renderAllUI();
+                });
+
+                /* -----------------------------------------------------------------
+                   10. ĐIỀU HƯỚNG TAB, BẬT/TẮT TIẾNG, RESET & CẬP NHẬT GIAO DIỆN
+                   ----------------------------------------------------------------- */
+                function switchMainTab(tabName) {
+                    document.querySelectorAll('.main-tab').forEach(function (el) {
+                        el.classList.add('hidden');
+                    });
+                    const targetView = document.getElementById('view-' + tabName);
+                    if (targetView) targetView.classList.remove('hidden');
+
+                    document.querySelectorAll('.bottom-nav-btn').forEach(function (btn) {
+                        const active = btn.getAttribute('data-tab') === tabName;
+                        btn.className = active
+                            ? 'bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer bg-gold-400/20 text-gold-300 border border-gold-400/45'
+                            : 'bottom-nav-btn rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer text-amber-100/60';
+                    });
+
+                    if (tabName === 'donate') renderDonatePackages();
+                    if (tabName === 'ledger') renderLedgerSection();
+                    if (tabName === 'relics') renderRelicShop();
+                }
+
+                document.addEventListener('click', function (e) {
+                    const navBtn = e.target.closest('.bottom-nav-btn');
+                    if (navBtn) {
+                        switchMainTab(navBtn.getAttribute('data-tab'));
+                    }
+                    const jumpBtn = e.target.closest('.nav-jump-btn');
+                    if (jumpBtn) {
+                        switchMainTab(jumpBtn.getAttribute('data-go-tab'));
+                    }
+                });
+
+                document.getElementById('audioToggleBtn').addEventListener('click', function () {
+                    SoundSystem.enabled = !SoundSystem.enabled;
+                    document.getElementById('audioIcon').textContent = SoundSystem.enabled ? '🔊' : '🔇';
+                    document.getElementById('audioText').textContent = SoundSystem.enabled ? 'Tiếng' : 'Tắt';
+                    if (SoundSystem.enabled) {
+                        SoundSystem.playTempleBell();
+                        showToast('🔔 Đã bật âm thanh chuông mõ');
+                    } else {
+                        showToast('🔇 Đã tắt âm thanh');
+                    }
+                });
+
+                // Modal Reset
+                document.getElementById('openResetBtn').addEventListener('click', function () {
+                    document.getElementById('resetConfirmModal').classList.remove('hidden');
+                });
+                document.getElementById('cancelResetBtn').addEventListener('click', function () {
+                    document.getElementById('resetConfirmModal').classList.add('hidden');
+                });
+                document.getElementById('executeResetBtn').addEventListener('click', function () {
+                    state = createInitialState();
+                    persistState();
+                    document.getElementById('resetConfirmModal').classList.add('hidden');
+                    renderDonatePackages();
+                    renderLedgerSection();
+                    renderRelicShop();
+                    renderAllUI();
+                    showToast('🙏 Đã đặt lại toàn bộ dữ liệu chơi thử!');
+                });
+
+                function updateMarquee() {
+                    const scroller = document.getElementById('marqueeScroller');
+                    if (!scroller) return;
+                    const itemsHtml = state.globalFeed.slice(0, 5).map(function (item) {
+                        return `<span class="mx-4">🪷 <strong>${item.username}</strong> vừa dâng <strong>${item.pkg}</strong> (+${item.merit.toLocaleString('vi-VN')} $FROG) — <em>"${item.wish}"</em></span>`;
+                    }).join('•');
+                    scroller.innerHTML = itemsHtml + itemsHtml;
+                }
+
+                function formatTimeLeft(ms) {
+                    if (ms <= 0) return '00:00:00';
+                    const sec = Math.floor(ms / 1000);
+                    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+                    const s = String(sec % 60).padStart(2, '0');
+                    return `${h}:${m}:${s}`;
+                }
+
+                function renderAllUI() {
+                    const rate = computeHourlyRate(true);
+                    const tapPow = computeClickPower();
+                    const running = isSessionRunning();
+
+                    document.getElementById('coinBalanceText').textContent = state.balance.toFixed(4);
+                    document.getElementById('relicShopBalanceLabel').textContent = state.balance.toFixed(2) + ' $FROG';
+                    document.getElementById('headerSpeedLabel').textContent = running ? `+${rate.toFixed(2)} $FROG/giờ` : 'Đã tạm dừng';
+                    document.getElementById('autoRateText').textContent = `+${rate.toFixed(2)}`;
+                    document.getElementById('clickPowerText').textContent = `+${tapPow.toFixed(2)}`;
+                    document.getElementById('monkRankBadge').textContent = getRankName(state.totalEarned);
+                    document.getElementById('donorHonorTitle').textContent = state.donateStats.honorTitle;
+
+                    // Đại ngộ x2
+                    const badge = document.getElementById('enlightenedBadge');
+                    if (isEnlightened()) {
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+
+                    // Thanh Tâm Tịnh
+                    const zenPct = isEnlightened() ? 100 : Math.round(state.zen);
+                    document.getElementById('zenPercentLabel').textContent = zenPct;
+                    document.getElementById('zenFillBar').style.width = zenPct + '%';
+
+                    // Đồng hồ phiên đào 24h
+                    const leftMs = state.sessionEnd - Date.now();
+                    document.getElementById('sessionCountdownLabel').textContent = formatTimeLeft(leftMs);
+                    const sessionBtn = document.getElementById('miningSessionActionBtn');
+                    const sessionTitle = document.getElementById('sessionMainTitle');
+                    const dot = document.getElementById('livePulseDot');
+
+                    if (running) {
+                        sessionTitle.textContent = 'ĐANG ĐÀO PHIÊN 24H';
+                        dot.className = 'w-2 h-2 rounded-full bg-frog-400 animate-ping';
+                        sessionBtn.classList.remove('gold-btn');
+                        sessionBtn.classList.add('pi-green-btn');
+                    } else {
+                        sessionTitle.textContent = 'BẤM KHAI KHÓA PHIÊN 24H!';
+                        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+                        sessionBtn.classList.remove('pi-green-btn');
+                        sessionBtn.classList.add('gold-btn');
+                    }
+
+                    // Vòng tròn thiện duyên
+                    document.getElementById('peerCountLabel').textContent = state.activePeers;
+                    document.getElementById('circleBoostBadge').textContent = `+${state.activePeers * 25}% Tốc Độ`;
+
+                    renderDailyQuests();
+                    renderLedgerSection();
+                    updateMarquee();
+                    persistState();
+                }
+
+                /* -----------------------------------------------------------------
+                   11. HIỆU ỨNG CANVAS NỀN (HOA MAI/ĐÀO RƠI & PHÁO HOA VÀNG)
+                   ----------------------------------------------------------------- */
+                (function initAmbientCanvas() {
+                    const canvas = document.getElementById('ambientCanvas');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    const petals = [];
+
+                    function resize() {
+                        if (!canvas.parentElement) return;
+                        canvas.width = canvas.parentElement.clientWidth;
+                        canvas.height = canvas.parentElement.clientHeight;
+                    }
+                    window.addEventListener('resize', resize);
+                    resize();
+
+                    for (let i = 0; i < 22; i++) {
+                        petals.push({
+                            x: Math.random() * canvas.width,
+                            y: Math.random() * canvas.height,
+                            r: 3 + Math.random() * 4,
+                            vy: 0.45 + Math.random() * 0.75,
+                            vx: (Math.random() - 0.5) * 0.5,
+                            rot: Math.random() * Math.PI * 2,
+                            gold: Math.random() > 0.4
+                        });
+                    }
+
+                    function frame() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        // Cánh hoa mai vàng & đào hồng rơi
+                        petals.forEach(function (p) {
+                            p.y += p.vy;
+                            p.x += p.vx + Math.sin(p.rot) * 0.3;
+                            p.rot += 0.03;
+                            if (p.y > canvas.height + 10) {
+                                p.y = -10;
+                                p.x = Math.random() * canvas.width;
+                            }
+                            ctx.save();
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.rot);
+                            ctx.fillStyle = p.gold ? 'rgba(253, 224, 71, 0.55)' : 'rgba(244, 114, 182, 0.5)';
+                            ctx.beginPath();
+                            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        });
+
+                        // Pháo hoa vàng khi công đức thành công
+                        for (let i = burstParticles.length - 1; i >= 0; i--) {
+                            const b = burstParticles[i];
+                            b.x += b.vx;
+                            b.y += b.vy;
+                            b.vy += 0.08;
+                            b.alpha -= 0.018;
+                            if (b.alpha <= 0) {
+                                burstParticles.splice(i, 1);
+                                continue;
+                            }
+                            ctx.fillStyle = `rgba(253, 224, 71, ${b.alpha})`;
+                            ctx.beginPath();
+                            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        requestAnimationFrame(frame);
+                    }
+                    frame();
+                })();
+
+                /* -----------------------------------------------------------------
+                   12. VÒNG LẶP ĐÀO COIN REAL-TIME (CẬP NHẬT MỖI 250MS)
+                   ----------------------------------------------------------------- */
+                setInterval(function () {
+                    const rate = computeHourlyRate(true);
+                    if (rate > 0) {
+                        const add = (rate / 3600) * 0.25;
+                        state.balance += add;
+                        state.totalEarned += add;
+                    }
+                    if (!isEnlightened() && Date.now() - lastTapMs > 1500 && state.zen > 0) {
+                        state.zen = Math.max(0, state.zen - 2);
+                    }
+                    renderAllUI();
+                }, 250);
+
+                // Khởi động lần đầu
+                switchMainTab('temple');
+                renderDonatePackages();
+                renderLedgerSection();
+                renderRelicShop();
+                renderAllUI();
+
+            } catch (err) {
+                console.error('Lỗi khởi tạo Chùa Ếch:', err);
+            }
+        });
+    </script>
+<div style="flex-basis:100%;text-align:center;font:12px/1.5 sans-serif;color:#d6c7a1;padding:10px 12px 18px;opacity:.85">Trò chơi giải trí. $FROG chỉ là điểm trong game, không phải tiền thật, không quy đổi được; phần nạp/chuyển khoản là mô phỏng. · <a href="https://frogvu.com/" style="color:#fcd34d">Về trang chủ FrogVu</a></div>
+</body>
+</html>
