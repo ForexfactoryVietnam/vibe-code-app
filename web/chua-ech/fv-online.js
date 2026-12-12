@@ -37,6 +37,7 @@
 
     function onAuthed(res) {
         auth = { pid: res.pid, tok: res.tok, name: res.name, src: res.src };
+        window.__fvAuthed = true;
         saveAuth();
         if (res.state && G()) {
             try {
@@ -141,7 +142,7 @@
         $('fvAuthClose').onclick = function () { m.remove(); };
         if (auth) {
             var lo = $('fvLogout');
-            if (lo) lo.onclick = function () { sync(); auth = null; saveAuth(); updateAccountUI(); loadBoard(); m.remove(); toast('Đã đăng xuất'); };
+            if (lo) lo.onclick = function () { sync(); auth = null; window.__fvAuthed = false; saveAuth(); G().setPeers(0); updateAccountUI(); loadBoard(); m.remove(); toast('Đã đăng xuất'); };
             return;
         }
         function go(action) {
@@ -167,7 +168,10 @@
         if (inTg) {
             tgLogin();
         } else if (auth) {
+            window.__fvAuthed = true;
             sync();
+        } else {
+            G().setPeers(0);
         }
         loadBoard();
         setInterval(sync, 30000);
