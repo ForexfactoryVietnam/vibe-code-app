@@ -573,6 +573,33 @@ if ($action === 'hall') {
     }));
 }
 
+/* ---------- Nhiệm vụ Bổ Củi Công Quả: 1 lần / ngày, phải chơi ít nhất CHOP_MIN_SEC giây ---------- */
+const CHOP_REWARD = 50;
+const CHOP_MIN_SEC = 5;
+if ($action === 'chop') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $kind = (string)($_POST['kind'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $kind, $now) {
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        $p = &$db['players'][$pid];
+        $today = date('Ymd', $now);
+        $done = ($p['chop_day'] ?? '') === $today;
+        if ($kind === 'status') return ['ok' => true, 'done' => $done];
+        if ($done) return ['ok' => false, 'done' => true, 'error' => 'Hôm nay bạn đã bổ củi công quả rồi, mai quay lại nhé 🙏'];
+        if ($kind === 'start') { if (date('Ymd', (int)($p['chop_st'] ?? 0)) !== $today) { $p['chop_st'] = $now; $save = true; } return ['ok' => true, 'done' => false]; }
+        if ($kind === 'done') {
+            $st = (int)($p['chop_st'] ?? 0);
+            if (!$st || date('Ymd', $st) !== $today || $now - $st < CHOP_MIN_SEC) fail('Bổ củi chưa xong, thử lại nhé');
+            $p['chop_day'] = $today;
+            unset($p['chop_st']);
+            $save = true;
+            return ['ok' => true, 'done' => true, 'reward' => grant($p, CHOP_REWARD)];
+        }
+        fail('Hành động không hợp lệ');
+    }));
+}
+
 /* ---------- Quà mở màn 100 Công Đức: mỗi người chơi (Telegram hoặc web) chỉ nhận 1 lần ---------- */
 if ($action === 'welcome') {
     $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
