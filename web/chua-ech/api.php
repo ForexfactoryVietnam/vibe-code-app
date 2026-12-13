@@ -600,6 +600,43 @@ if ($action === 'chop') {
     }));
 }
 
+/* ---------- 4 mini-game Nhiệm Vụ Tu Tập Hằng Ngày (daily_minigames_2d.js) ----------
+ * kind=status: trạng thái hôm nay của cả 4 game (+ bổ củi); kind=start: ghi giờ bắt đầu lần đầu trong ngày;
+ * kind=done: cộng thưởng 1 lần / game / ngày (giờ Việt Nam), phải chơi ít nhất min giây kể từ lúc bắt đầu. */
+const DGAMES = ['tuoi' => [20, 6], 'quet' => [20, 6], 'thien' => [25, 10], 'tung' => [25, 10]];
+if ($action === 'dgame') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $kind = (string)($_POST['kind'] ?? '');
+    $game = (string)($_POST['g'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $kind, $game, $now) {
+        if (!check_token($db, $pid, $tok)) fail('Phiên đăng nhập hết hạn', 401);
+        $p = &$db['players'][$pid];
+        $today = date('Ymd', $now);
+        if (!isset($p['dg']) || ($p['dg']['d'] ?? '') !== $today) $p['dg'] = ['d' => $today, 'done' => [], 'st' => []];
+        if ($kind === 'status') {
+            $done = $p['dg']['done'];
+            if (($p['chop_day'] ?? '') === $today) $done[] = 'chop';
+            return ['ok' => true, 'done' => array_values($done)];
+        }
+        if (!isset(DGAMES[$game])) fail('Trò chơi không hợp lệ');
+        list($reward, $min) = DGAMES[$game];
+        if (in_array($game, $p['dg']['done'], true)) return ['ok' => false, 'done' => true, 'error' => 'Hôm nay bạn đã hoàn thành nhiệm vụ này rồi, mai quay lại nhé 🙏'];
+        if ($kind === 'start') {
+            if (empty($p['dg']['st'][$game])) { $p['dg']['st'][$game] = $now; $save = true; }
+            return ['ok' => true, 'done' => false];
+        }
+        if ($kind === 'done') {
+            $st = (int)($p['dg']['st'][$game] ?? 0);
+            if (!$st || $now - $st < $min) fail('Nhiệm vụ chưa xong, chơi tiếp nhé');
+            $p['dg']['done'][] = $game;
+            $save = true;
+            return ['ok' => true, 'done' => true, 'reward' => grant($p, $reward)];
+        }
+        fail('Hành động không hợp lệ');
+    }));
+}
+
 /* ---------- Quà mở màn 100 Công Đức: mỗi người chơi (Telegram hoặc web) chỉ nhận 1 lần ---------- */
 if ($action === 'welcome') {
     $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
