@@ -58,6 +58,8 @@
 @keyframes fvHsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}\
 #fvHScene .tree{position:absolute;top:28%;width:30%;height:30%;pointer-events:none;background:radial-gradient(circle at 50% 50%,#14532d 0 45%,transparent 46%),radial-gradient(circle at 25% 65%,#166534 0 30%,transparent 31%),radial-gradient(circle at 75% 60%,#15803d 0 30%,transparent 31%);filter:drop-shadow(0 0 6px rgba(250,204,21,.35))}\
 #fvHScene .tree:after{content:"";position:absolute;inset:10%;background-image:radial-gradient(2px 2px at 20% 30%,#fde047,transparent),radial-gradient(2px 2px at 60% 20%,#fde047,transparent),radial-gradient(2px 2px at 80% 55%,#fde047,transparent),radial-gradient(2px 2px at 35% 70%,#fde047,transparent),radial-gradient(2px 2px at 50% 45%,#fff,transparent);animation:fvHtw 1.6s ease-in-out infinite alternate}\
+#fvHall *{-webkit-tap-highlight-color:transparent}\
+#fvHBell,#fvHUrn{outline:none}\
 #fvHBell{position:absolute;left:3%;top:30%;width:64px;height:90px;cursor:pointer;z-index:3}\
 #fvHBell .bl{transform-origin:50% 14px}\
 #fvHBell.ring .bl{animation:fvHring 1.2s ease-out}\
@@ -97,7 +99,7 @@
 #fvHall .ft button{padding:7px 2px;border-radius:12px;border:1px solid rgba(232,184,74,.45);background:linear-gradient(180deg,rgba(127,29,29,.9),rgba(69,26,3,.95));color:#fde68a;font-weight:800;font-size:11px;cursor:pointer}\
 #fvHall .ft button i{display:block;font-style:normal;font-size:20px;margin-bottom:1px}\
 #fvHall .ft button:active{transform:scale(.94)}\
-#fvHPop{position:absolute;z-index:10;left:50%;bottom:8px;transform:translateX(-50%);width:min(94%,380px);padding:12px;border-radius:16px;background:#1f0c08;border:1px solid rgba(232,184,74,.6);box-shadow:0 -6px 30px rgba(0,0,0,.6)}\
+#fvHPop{position:absolute;z-index:40;left:50%;bottom:8px;transform:translateX(-50%);width:min(94%,380px);padding:12px;border-radius:16px;background:#1f0c08;border:1px solid rgba(232,184,74,.6);box-shadow:0 -6px 30px rgba(0,0,0,.6)}\
 #fvHPop .ps{display:grid;grid-template-columns:1fr 1fr;gap:6px}\
 #fvHPop .ps button,#fvHPop .go{padding:8px;border-radius:10px;border:1px solid rgba(232,184,74,.4);background:rgba(255,255,255,.05);color:#fde68a;font-size:12px;font-weight:700;cursor:pointer;text-align:left}\
 #fvHPop .row{display:flex;gap:6px;margin-top:8px}\
