@@ -445,6 +445,132 @@ if ($action === 'friends' || $action === 'social') {
     }));
 }
 
+/* ---------- Gian Chùa 2D: mọi người cùng có mặt, vái Phật, thỉnh chuông, chào nhau, thả đèn sen ---------- */
+const HALL_SEEN = 30;          // giây: quá thời gian này không gửi tín hiệu là rời chùa
+const HALL_EV_TTL = 90;        // giây: sự kiện giữ lại để người khác kịp thấy
+const HALL_LAN_TTL = 600;      // đèn sen trôi trên hồ 10 phút
+const HALL_BOW = [5, 10];      // vái Phật: +5, tối đa 10 lần / ngày
+const HALL_BELL = [30, 3];     // thỉnh chuông đồng tâm (2 người trong 15 giây): +30, 3 lần / ngày
+const HALL_GREET = [10, 5];    // chào nhau: mỗi bên +10, 5 lần / ngày, 1 lần / người / ngày
+const HALL_LAN = [10, 3];      // thả đèn sen: +10, 3 đèn / ngày
+$HALL_FILE = "$DIR/hall.json";
+function hall_cnt(&$p, $key, $today, $max) {
+    if (!isset($p['hall']) || ($p['hall']['d'] ?? '') !== $today) $p['hall'] = ['d' => $today];
+    $n = $p['hall'][$key] ?? 0;
+    if ($n >= $max) return false;
+    $p['hall'][$key] = $n + 1;
+    return true;
+}
+if ($action === 'hall') {
+    $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
+    $tok = (string)($_POST['tok'] ?? '');
+    $since = max(0, (int)($_POST['since'] ?? 0));
+    $peek = !empty($_POST['peek']);
+    $hasPos = isset($_POST['x'], $_POST['y']);
+    $x = max(0.04, min(0.96, (float)($_POST['x'] ?? 0.5)));
+    $y = max(0, min(1, (float)($_POST['y'] ?? 0.5)));
+    $ev = preg_replace('/[^a-z]/', '', (string)($_POST['ev'] ?? ''));
+    $arg = clean_name_long($_POST['a'] ?? '');
+    $to = preg_replace('/[^a-z0-9]/i', '', $_POST['to'] ?? '');
+    out(db_tx(function (&$db, &$save) use ($pid, $tok, $since, $peek, $hasPos, $x, $y, $ev, $arg, $to, $now) {
+        global $HALL_FILE;
+        $fp = fopen($HALL_FILE, 'c+');
+        if (!$fp) fail('Gian chùa chưa sẵn sàng', 500);
+        flock($fp, LOCK_EX);
+        $raw = stream_get_contents($fp);
+        $h = $raw ? json_decode($raw, true) : null;
+        if (!is_array($h)) $h = ['seq' => 0, 'p' => [], 'ev' => [], 'lan' => []];
+        $dirty = false;
+        foreach ($h['p'] as $k => $v) if ($now - $v['t'] > HALL_SEEN) { unset($h['p'][$k]); $dirty = true; }
+        $h['ev'] = array_values(array_filter($h['ev'], function ($e) use ($now) { return $now - $e['t'] <= HALL_EV_TTL; }));
+        $h['lan'] = array_values(array_filter($h['lan'], function ($l) use ($now) { return $now - $l['t'] <= HALL_LAN_TTL; }));
+        $res = ['ok' => true, 'reward' => 0];
+        $me = ($pid && $tok && check_token($db, $pid, $tok)) ? $pid : '';
+        if ($pid && $tok && !$me) $res['relogin'] = true;
+        $today = date('Ymd', $now);
+        if ($me && !$peek) {
+            $p = &$db['players'][$me];
+            $cur = $h['p'][$me] ?? ['x' => $x, 'y' => $y, 'le' => 0];
+            $h['p'][$me] = ['n' => $p['name'], 'x' => $hasPos ? round($x, 3) : $cur['x'], 'y' => $hasPos ? round($y, 3) : $cur['y'],
+                            't' => $now, 'sc' => round($p['score']), 'le' => $cur['le'] ?? 0];
+            $dirty = true;
+            if ($ev) {
+                $push = function ($e) use (&$h, $me, $p, $now) {
+                    $h['seq']++;
+                    $e = array_merge(['id' => $h['seq'], 'pid' => $me, 'n' => $p['name'], 't' => $now], $e);
+                    $h['ev'][] = $e;
+                    $h['ev'] = array_slice($h['ev'], -80);
+                    return $e;
+                };
+                if ($now - ($h['p'][$me]['le'] ?? 0) < 2) { $res['ok'] = false; $res['error'] = 'Từ từ thôi, tâm tịnh mới linh 🙏'; }
+                elseif ($ev === 'bow') {
+                    $push(['k' => 'bow']);
+                    if (hall_cnt($p, 'bow', $today, HALL_BOW[1])) { $res['reward'] = grant($p, HALL_BOW[0]); $save = true; }
+                } elseif ($ev === 'bell') {
+                    $mates = [];
+                    foreach ($h['ev'] as $e) if ($e['k'] === 'bell' && $e['pid'] !== $me && $now - $e['t'] <= 15) $mates[$e['pid']] = $e['n'];
+                    $combo = count($mates) > 0;
+                    $push(['k' => 'bell', 'c' => $combo ? 1 : 0]);
+                    if ($combo && hall_cnt($p, 'bell', $today, HALL_BELL[1])) {
+                        $res['reward'] = grant($p, HALL_BELL[0]);
+                        foreach ($mates as $mp => $mn) {
+                            if (!isset($db['players'][$mp])) continue;
+                            $q = &$db['players'][$mp];
+                            if (hall_cnt($q, 'bell', $today, HALL_BELL[1])) { $q['gift'] = ($q['gift'] ?? 0) + HALL_BELL[0]; push_news($q, '🔔 Bạn và ' . $p['name'] . ' thỉnh chuông đồng tâm: +' . HALL_BELL[0] . ' $FROG'); }
+                            unset($q);
+                        }
+                        $save = true;
+                    }
+                    $res['combo'] = $combo;
+                } elseif ($ev === 'say') {
+                    if (preg_match('/^p:[1-6]$/', $arg)) $push(['k' => 'say', 'a' => $arg]);
+                    elseif (mb_strlen($arg) < 2) { $res['ok'] = false; $res['error'] = 'Lời chúc quá ngắn'; }
+                    elseif ($why = bad_text($arg)) { $res['ok'] = false; $res['error'] = $why; }
+                    else $push(['k' => 'say', 'a' => mb_substr($arg, 0, 60)]);
+                } elseif ($ev === 'greet') {
+                    if (!$to || $to === $me || !isset($h['p'][$to])) { $res['ok'] = false; $res['error'] = 'Người ấy đã rời chùa'; }
+                    else {
+                        $push(['k' => 'greet', 'to' => $to, 'tn' => $h['p'][$to]['n']]);
+                        if (!isset($p['hall']) || ($p['hall']['d'] ?? '') !== $today) $p['hall'] = ['d' => $today];
+                        $gr = $p['hall']['gr'] ?? [];
+                        if (!in_array($to, $gr, true) && hall_cnt($p, 'greet', $today, HALL_GREET[1]) && isset($db['players'][$to])) {
+                            $p['hall']['gr'] = array_merge($gr, [$to]);
+                            $res['reward'] = grant($p, HALL_GREET[0]);
+                            $db['players'][$to]['gift'] = ($db['players'][$to]['gift'] ?? 0) + HALL_GREET[0];
+                            push_news($db['players'][$to], '🙏 ' . $p['name'] . ' chắp tay chào bạn ở Gian Chùa: +' . HALL_GREET[0] . ' $FROG');
+                            $save = true;
+                        }
+                    }
+                } elseif ($ev === 'lantern') {
+                    if ($arg !== '' && ($why = bad_text($arg))) { $res['ok'] = false; $res['error'] = $why; }
+                    elseif (!hall_cnt($p, 'lan', $today, HALL_LAN[1])) { $res['ok'] = false; $res['error'] = 'Mỗi ngày thả tối đa ' . HALL_LAN[1] . ' đèn sen'; }
+                    else {
+                        $l = ['id' => bin2hex(random_bytes(4)), 'pid' => $me, 'n' => $p['name'], 'a' => mb_substr($arg, 0, 40), 'x' => round(max(0.08, min(0.92, $x)), 3), 't' => $now];
+                        $h['lan'][] = $l;
+                        $h['lan'] = array_slice($h['lan'], -24);
+                        $push(['k' => 'lantern', 'a' => $l['a']]);
+                        $res['reward'] = grant($p, HALL_LAN[0]);
+                        $save = true;
+                    }
+                } else { $res['ok'] = false; $res['error'] = 'Hành động không hợp lệ'; }
+                if ($res['ok']) $h['p'][$me]['le'] = $now;
+            }
+            unset($p);
+        }
+        if ($dirty || $ev) { ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($h, JSON_UNESCAPED_UNICODE)); fflush($fp); }
+        flock($fp, LOCK_UN); fclose($fp);
+        $res['me'] = $me;
+        $res['n'] = count($h['p']);
+        if ($peek) return $res;
+        $res['players'] = [];
+        foreach ($h['p'] as $k => $v) $res['players'][] = ['pid' => $k, 'n' => $v['n'], 'x' => $v['x'], 'y' => $v['y'], 'sc' => $v['sc'] ?? 0];
+        $res['ev'] = array_values(array_filter($h['ev'], function ($e) use ($since, $now) { return $since ? $e['id'] > $since : $now - $e['t'] <= 8; }));
+        $res['seq'] = $h['seq'];
+        $res['lan'] = array_map(function ($l) use ($now) { return ['id' => $l['id'], 'n' => $l['n'], 'a' => $l['a'], 'x' => $l['x'], 'age' => $now - $l['t']]; }, $h['lan']);
+        return $res;
+    }));
+}
+
 /* ---------- Quà mở màn 100 Công Đức: mỗi người chơi (Telegram hoặc web) chỉ nhận 1 lần ---------- */
 if ($action === 'welcome') {
     $pid = preg_replace('/[^a-z0-9]/i', '', $_POST['pid'] ?? '');
