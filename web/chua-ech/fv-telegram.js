@@ -109,7 +109,8 @@
 
     /* ---------- CSS ---------- */
     var css = document.createElement('style');
-    css.textContent = '#fvLangBtn{min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:#2a120e;border:1px solid rgba(232,184,74,.5);color:#fcd34d;font:800 10px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;flex-shrink:0}' +
+    css.textContent = '#audioText{display:none}' +   /* chừa chỗ cho nút ngôn ngữ trên thanh đầu */
+        '#fvLangBtn{min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:#2a120e;border:1px solid rgba(232,184,74,.5);color:#fcd34d;font:800 10px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;flex-shrink:0}' +
         '#fvLangBtn:active{transform:scale(.9)}' +
         '#fvLangMenu{position:fixed;z-index:9950;min-width:190px;background:#1f0c08;border:1px solid rgba(232,184,74,.55);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.6)}' +
         '#fvLangMenu .h{font:700 10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(232,184,74,.75);padding:6px 10px 4px}' +
