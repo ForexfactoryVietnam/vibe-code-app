@@ -60,7 +60,7 @@ function bad_text($t) {
 function lan_load() { global $LAN_FILE; $a = is_file($LAN_FILE) ? json_decode(file_get_contents($LAN_FILE), true) : []; return is_array($a) ? $a : []; }
 function lan_public($l, $pid) {
     return ['id' => $l['id'], 'name' => $l['name'], 'text' => $l['text'], 'likes' => count($l['by'] ?? []), 't' => $l['t'],
-            'mine' => $l['pid'] === $pid, 'liked' => in_array($pid, $l['by'] ?? [], true)];
+            'mine' => $l['pid'] === $pid, 'liked' => in_array($pid, $l['by'] ?? [], true), 'color' => $l['c'] ?? ''];
 }
 
 function out($a, $code = 200) {
@@ -346,7 +346,9 @@ if ($action === 'act' || $action === 'lantern' || $action === 'like') {
             if (($c['lan_n'] ?? 0) >= LAN_DAY) fail('Mỗi ngày thả tối đa ' . LAN_DAY . ' đèn');
             $c['lan_n']++;
             $lans = lan_load();
+            $col = (string)($_POST['c'] ?? '');
             $l = ['id' => bin2hex(random_bytes(5)), 'pid' => $pid, 'name' => $p['name'], 'text' => $text, 't' => $now, 'by' => []];
+            if (in_array($col, ['gold', 'pink', 'white'], true)) $l['c'] = $col;   // màu hoa sen người chơi chọn
             array_unshift($lans, $l);
             file_put_contents($LAN_FILE, json_encode(array_slice($lans, 0, 200), JSON_UNESCAPED_UNICODE), LOCK_EX);
             $res['reward'] = grant($p, 20);
