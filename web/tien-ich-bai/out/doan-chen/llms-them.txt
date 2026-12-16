@@ -1,0 +1,5 @@
+- [Cách kiểm tra mã SHA-256 (checksum) của file tải về trên Windows, Mac và điện thoại](https://frogvu.com/huong-dan/kiem-tra-ma-sha256-file-tai-ve/)
+- [Cách tạo mật khẩu mạnh, dễ nhớ và tự kiểm tra độ mạnh mật khẩu](https://frogvu.com/huong-dan/tao-mat-khau-manh/)
+- [Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu](https://frogvu.com/huong-dan/tao-ma-qr-wifi/)
+- [25 câu lệnh ChatGPT viết bài bán hàng cho chủ shop (chép là dùng)](https://frogvu.com/huong-dan/cau-lenh-chatgpt-ban-hang/)
+- [Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt](https://frogvu.com/huong-dan/dao-bitcoin-la-gi/)

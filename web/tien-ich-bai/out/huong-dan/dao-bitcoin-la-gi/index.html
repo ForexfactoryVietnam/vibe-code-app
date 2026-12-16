@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đào Bitcoin là gì? Thử Proof of Work SHA-256 | Frogvu</title>
+<meta name="description" content="Đào Bitcoin là gì, Proof of Work, nonce, độ khó, thưởng 3,125 BTC hoạt động thế nào. Tự thử đào bằng SHA-256 trên trình duyệt và vì sao đào ở nhà không còn lãi.">
+<link rel="canonical" href="https://frogvu.com/huong-dan/dao-bitcoin-la-gi/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-16">
+
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="frogvu.com">
+<meta property="og:title" content="Đào Bitcoin là gì? Thử Proof of Work SHA-256 | Frogvu">
+<meta property="og:description" content="Đào Bitcoin là gì, Proof of Work, nonce, độ khó, thưởng 3,125 BTC hoạt động thế nào. Tự thử đào bằng SHA-256 trên trình duyệt và vì sao đào ở nhà không còn lãi.">
+<meta property="og:url" content="https://frogvu.com/huong-dan/dao-bitcoin-la-gi/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b37e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0e1a2b;--muted:#5a6b80;--line:#e3e9f1;--brand:#00b37e;--brand-d:#008f65;--accent:#f7931a;--note:#eefaf5;--note-b:#9fe3c8;--r:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121c;--card:#111c2a;--ink:#e9eff6;--muted:#9fb0c4;--line:#1f3045;--note:#0e2a22;--note-b:#1d6b52}}
+:root[data-theme="dark"]{--bg:#0a121c;--card:#111c2a;--ink:#e9eff6;--muted:#9fb0c4;--line:#1f3045;--note:#0e2a22;--note-b:#1d6b52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-d)}@media (prefers-color-scheme:dark){a{color:#3fe0a8}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,26,43,.95);backdrop-filter:blur(10px);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#00d696,#00996b);display:grid;place-items:center;font-style:normal}
+.logo small{display:block;font-weight:500;font-size:11px;opacity:.75}
+nav.menu{display:flex;gap:16px;font-size:14px}nav.menu a{color:#cfe0f2;text-decoration:none;white-space:nowrap}nav.menu a:hover,nav.menu a.on{color:#fff}
+@media (max-width:640px){nav.menu{gap:12px;font-size:13px}nav.menu .hide-m{display:none}.logo small{display:none}.logo{font-size:15px}}
+.crumb{font-size:13px;color:var(--muted);margin:18px 0 6px}.crumb a{color:var(--muted)}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,40px);margin-bottom:28px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;margin:.2em 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.3;margin:1.6em 0 .5em}
+h3{font-size:19px;margin:1.2em 0 .4em}
+.lead{font-size:18px}
+.muted{color:var(--muted)}
+.note{background:var(--note);border:1px solid var(--note-b);border-radius:12px;padding:14px 18px;margin:18px 0}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;margin:4px 6px 4px 0}
+.btn:hover{background:var(--brand-d)}.btn.ghost{background:transparent;color:var(--brand-d)!important;border:1.5px solid var(--brand)}
+.btn.or{background:var(--accent)}
+.hero{background:linear-gradient(135deg,#0b1a2b,#123a4a);color:#fff;border-radius:var(--r);padding:clamp(22px,5vw,48px);margin:18px 0 28px}
+.hero h1{color:#fff}.hero p{color:#d3e4f2}.hero .btn.ghost{color:#fff!important;border-color:#3fe0a8}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.badges li{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin-top:0}
+.price{font-size:28px;font-weight:800;color:var(--brand-d);margin:4px 0}
+@media (prefers-color-scheme:dark){.price{color:#3fe0a8}}
+.card ul{padding-left:20px;margin:10px 0}.card li{margin:4px 0}
+.card.hot{border:2px solid var(--brand);position:relative}
+.card.hot:before{content:"Được chọn nhiều";position:absolute;top:-12px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.demo{display:block;text-decoration:none;color:var(--ink)}
+.demo b{display:block;font-size:17px}.demo span{color:var(--muted);font-size:14px}
+.demo:hover{border-color:var(--brand)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+summary{font-weight:700;cursor:pointer}
+form.quote{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+form.quote label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
+form.quote .full{grid-column:1/-1}
+input[type=color]{height:44px;padding:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px}
+#qout{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;display:none;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(127,140,160,.1)}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.float a{box-shadow:0 6px 18px rgba(0,0,0,.25);margin:0}
+footer{border-top:1px solid var(--line);padding:24px 0 80px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://frogvu.com/#organization", "name": "Frogvu", "alternateName": ["frogvu.com", "@tradecungfrogvu"], "url": "https://frogvu.com/", "sameAs": ["https://www.youtube.com/@Frogvu", "https://www.tiktok.com/@frogvufx", "https://t.me/Forexfactoryvietnam", "https://www.facebook.com/JRFrogVu", "https://github.com/ForexfactoryVietnam", "https://x.com/FrogvuX", "https://www.binance.com/vi/square/profile/Jrfrogvutrader"], "founder": {"@id": "https://frogvu.com/#frogvu"}, "areaServed": [{"@type": "City", "name": "Thái Nguyên"}, {"@type": "Country", "name": "Việt Nam"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+84968130650", "availableLanguage": "vi"}}, {"@type": "Person", "@id": "https://frogvu.com/#frogvu", "name": "Phùng Văn Vũ", "alternateName": "Frogvu", "url": "https://frogvu.com/gioi-thieu/", "sameAs": ["https://www.youtube.com/@Frogvu", "https://www.tiktok.com/@frogvufx", "https://t.me/Forexfactoryvietnam", "https://www.facebook.com/JRFrogVu", "https://github.com/ForexfactoryVietnam", "https://x.com/FrogvuX", "https://www.binance.com/vi/square/profile/Jrfrogvutrader"], "worksFor": {"@id": "https://frogvu.com/#organization"}, "homeLocation": {"@type": "Place", "name": "Sông Công, Thái Nguyên"}, "knowsAbout": ["Thiết kế website", "Video AI", "Giao dịch vàng XAU/USD", "MetaTrader 4", "Bảo mật, mã hóa"]}, {"@type": "WebSite", "@id": "https://frogvu.com/#website", "url": "https://frogvu.com/", "name": "frogvu.com", "inLanguage": "vi-VN", "publisher": {"@id": "https://frogvu.com/#organization"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt", "description": "Đào Bitcoin là gì, Proof of Work, nonce, độ khó, thưởng 3,125 BTC hoạt động thế nào. Tự thử đào bằng SHA-256 trên trình duyệt và vì sao đào ở nhà không còn lãi.", "url": "https://frogvu.com/huong-dan/dao-bitcoin-la-gi/", "mainEntityOfPage": "https://frogvu.com/huong-dan/dao-bitcoin-la-gi/", "inLanguage": "vi-VN", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "keywords": "đào bitcoin là gì, proof of work, đào bitcoin hoạt động như thế nào, sha-256 bitcoin, đào bitcoin bằng điện thoại", "author": {"@id": "https://frogvu.com/#frogvu"}, "publisher": {"@id": "https://frogvu.com/#organization"}, "about": {"@type": "WebApplication", "name": "Công cụ hash SHA-256 online", "url": "https://frogvu.com/cong-cu-hash/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đào Bitcoin bằng điện thoại có được không?", "acceptedAnswer": {"@type": "Answer", "text": "Về kỹ thuật thì chạy được, nhưng sức mạnh của điện thoại quá nhỏ so với cả mạng lưới nên gần như không bao giờ tìm được khối và tốn pin, nóng máy. Các ứng dụng \"đào coin trên điện thoại\" hứa trả Bitcoin thường chỉ là điểm thưởng, quảng cáo hoặc lừa đảo."}}, {"@type": "Question", "name": "Đào Bitcoin bằng máy tính ở nhà có lãi không?", "acceptedAnswer": {"@type": "Answer", "text": "Hầu như không. CPU và card đồ họa không thể cạnh tranh với máy đào chuyên dụng ASIC. Ngay cả với ASIC, lãi hay lỗ còn phụ thuộc giá điện, giá Bitcoin và độ khó mạng, nên cần tính kỹ trước khi đầu tư."}}, {"@type": "Question", "name": "Mỗi khối Bitcoin được thưởng bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Từ đợt halving tháng 4/2024, mỗi khối mới được thưởng 3,125 BTC cộng phí giao dịch trong khối. Phần thưởng này giảm một nửa sau mỗi 210.000 khối, khoảng 4 năm một lần; đợt tiếp theo dự kiến vào khoảng năm 2028."}}, {"@type": "Question", "name": "Công cụ thử đào của Frogvu có đào ra Bitcoin thật không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Công cụ dùng đúng thuật toán SHA-256 kép như Bitcoin để bạn thấy Proof of Work hoạt động thế nào, nhưng với dữ liệu tự nhập và độ khó rất thấp. Không có Bitcoin hay phần thưởng nào được tạo ra."}}, {"@type": "Question", "name": "Máy tính lượng tử có làm hỏng việc đào Bitcoin không?", "acceptedAnswer": {"@type": "Answer", "text": "Thuật toán Grover trên máy tính lượng tử về lý thuyết chỉ tăng tốc tìm kiếm khoảng căn bậc hai, nên không phá được Proof of Work. Rủi ro lớn hơn nằm ở chữ ký số của ví. Xem bài Máy tính lượng tử có phá được ví Bitcoin không."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://frogvu.com/"}, {"@type": "ListItem", "position": 2, "name": "Hướng dẫn", "item": "https://frogvu.com/huong-dan/"}, {"@type": "ListItem", "position": 3, "name": "Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt", "item": "https://frogvu.com/huong-dan/dao-bitcoin-la-gi/"}]}</script>
+<style>
+.tool-cta{background:linear-gradient(135deg,#0b1a2b,#0f4a3a);color:#fff;border-radius:var(--r);padding:clamp(18px,4vw,32px);margin:26px 0}
+.tool-cta h2{color:#7ef0c4;margin-top:0}.tool-cta p{color:#d3efe4}
+.tool-cta .btn.ghost{background:transparent;color:#7ef0c4!important;border:1.5px solid #3fe0a8}
+.toc{background:var(--note);border:1px solid var(--note-b);border-radius:12px;padding:12px 18px;margin:16px 0}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.disc{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:24px;padding-top:12px}
+.prompt{background:var(--note);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px}
+.prompt b{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>F</i><span>frogvu.com<small>Web · AI · Công nghệ</small></span></a><nav class="menu" aria-label="Điều hướng chính"><a href="/thiet-ke-web/">Thiết kế web</a><a href="/cong-cu-ai/">Công cụ AI</a><a href="/huong-dan/" class="hide-m">Hướng dẫn</a><a href="/lien-he/" class="hide-m">Liên hệ</a></nav></div></header>
+<main class="wrap">
+
+<nav class="crumb" aria-label="breadcrumb"><a href="/">Trang chủ</a> › <a href="/huong-dan/">Hướng dẫn</a> › Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt</nav><article><h1>Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt</h1><p class="muted" style="font-size:14px">Tác giả: <a href="/gioi-thieu/" rel="author">Phùng Văn Vũ (Frogvu)</a>, Sông Công, Thái Nguyên · Kênh <a href="https://www.youtube.com/@Frogvu" rel="noopener" target="_blank">YouTube @Frogvu</a> · Cập nhật 12/2026</p><p class="answer" style="border-left:4px solid var(--brand);padding:10px 14px;background:rgba(0,179,126,.08);border-radius:8px"><b>Trả lời nhanh:</b> Đào Bitcoin là cuộc đua đoán số: máy đào liên tục đổi một con số gọi là <b>nonce</b>, băm tiêu đề khối bằng <b>SHA-256 hai lần</b>, cho đến khi ra mã băm nhỏ hơn mục tiêu (bắt đầu bằng đủ nhiều số 0). Ai tìm ra trước được ghi khối mới và nhận thưởng 3,125 BTC cộng phí. Bạn có thể tự thử quá trình này ở <a href="/cong-cu-hash/#dao">công cụ của Frogvu</a>.</p><nav class="toc" aria-label="Mục lục"><b>Trong bài này</b><ol><li><a href="#la-gi">Đào Bitcoin là gì?</a></li><li><a href="#hoat-dong">Proof of Work hoạt động thế nào</a></li><li><a href="#thu">Tự thử đào trên trình duyệt</a></li><li><a href="#do-kho">Độ khó và vì sao luôn khoảng 10 phút một khối</a></li><li><a href="#phan-thuong">Thợ đào nhận được gì</a></li><li><a href="#o-nha">Đào Bitcoin ở nhà còn lãi không?</a></li><li><a href="#lua-dao">Cẩn thận các chiêu lừa “đào coin”</a></li></ol></nav>
+<h2 id="la-gi">Đào Bitcoin là gì?</h2>
+<p>Bitcoin không có ngân hàng hay công ty nào đứng ra ghi sổ. Thay vào đó, hàng triệu máy tính trên thế giới cùng giữ một cuốn sổ cái chung gọi là <b>blockchain</b>. Cứ khoảng 10 phút, một trang mới (một <b>khối</b>) chứa các giao dịch gần nhất được thêm vào.</p>
+<p>Câu hỏi là: ai được quyền viết trang tiếp theo? Bitcoin trả lời bằng một cuộc thi giải đố tốn sức gọi là <b>Proof of Work</b> (bằng chứng công việc). Người tham gia gọi là <b>thợ đào</b>, và việc giải đố gọi là <b>đào</b>. Người thắng được ghi khối mới và nhận Bitcoin mới phát hành cộng phí giao dịch. Đó cũng là cách duy nhất Bitcoin mới được tạo ra.</p>
+
+<h2 id="hoat-dong">Proof of Work hoạt động thế nào?</h2>
+<ol class="steps">
+<li><b>Gom giao dịch:</b> thợ đào chọn các giao dịch đang chờ và tạo một <b>tiêu đề khối</b> dài 80 byte, gồm mã băm của khối trước, thời gian, mục tiêu độ khó, "dấu vân tay" của các giao dịch và một con số tự do gọi là <b>nonce</b>.</li>
+<li><b>Băm hai lần:</b> tiêu đề khối được đưa qua hàm <a href="/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html">SHA-256</a>, rồi băm thêm lần nữa (SHA-256 kép).</li>
+<li><b>So với mục tiêu:</b> nếu kết quả nhỏ hơn mục tiêu, tức là bắt đầu bằng đủ nhiều chữ số 0, khối hợp lệ. Nếu không, đổi nonce và thử lại.</li>
+<li><b>Lặp lại hàng tỷ tỷ lần:</b> vì SHA-256 cho kết quả không đoán trước được, không có đường tắt nào ngoài việc thử. Ai thử nhanh hơn thì có nhiều cơ hội thắng hơn.</li>
+<li><b>Công bố và kiểm tra:</b> khi tìm được, thợ đào phát khối ra mạng. Các máy khác chỉ cần băm <b>một lần</b> để xác nhận khối hợp lệ. Giải thì khó, kiểm tra thì dễ: đó là điểm hay của Proof of Work.</li>
+</ol>
+
+<h2 id="thu">Tự thử đào trên trình duyệt</h2>
+<p>Trong tab <a href="/cong-cu-hash/#dao">Thử đào Bitcoin</a> của công cụ hash, bạn có thể tự làm thợ đào trong vài giây:</p>
+<ol class="steps">
+<li>Nhập nội dung bất kỳ vào ô <b>Dữ liệu "khối"</b>, ví dụ "Frogvu gửi Lan 0,01 BTC".</li>
+<li>Chọn <b>số chữ số 0 đứng đầu</b>: bắt đầu với 2 hoặc 3.</li>
+<li>Bấm <b>Bắt đầu đào</b>. Công cụ tăng nonce từ 0 lên, mỗi lần băm SHA-256 hai lần, cho đến khi mã băm có đủ số 0 yêu cầu. Bạn sẽ thấy nonce tìm được, số lần thử và tốc độ băm của máy mình.</li>
+<li>Tăng lên 4, 5 rồi 6 chữ số 0 và để ý thời gian.</li>
+</ol>
+<table><thead><tr><th>Số chữ số 0 hex</th><th>Số lần thử trung bình</th><th>Trình duyệt (~50.000 lần/giây)</th></tr></thead><tbody>
+<tr><td>2</td><td>~256</td><td>tức thì</td></tr>
+<tr><td>3</td><td>~4.096</td><td>dưới 1 giây</td></tr>
+<tr><td>4</td><td>~65.536</td><td>khoảng 1–2 giây</td></tr>
+<tr><td>5</td><td>~1 triệu</td><td>khoảng 20 giây</td></tr>
+<tr><td>6</td><td>~16,8 triệu</td><td>khoảng 5–6 phút</td></tr>
+</tbody></table>
+<p>Mỗi chữ số 0 thêm vào làm việc tìm kiếm khó hơn khoảng 16 lần. Đây chính là cách Bitcoin điều chỉnh độ khó, chỉ khác là mạng thật cần khoảng 19–20 chữ số 0 hex và mục tiêu được chỉnh mịn hơn chứ không nhảy từng bậc 16 lần. (Tốc độ trong bảng là ước lượng, máy của bạn có thể nhanh hoặc chậm hơn.)</p>
+
+<h2 id="do-kho">Độ khó và vì sao luôn khoảng 10 phút một khối</h2>
+<p>Khi có thêm thợ đào tham gia, cả mạng thử nhanh hơn và khối sẽ được tìm ra sớm hơn 10 phút. Để giữ nhịp, cứ sau <b>2.016 khối</b> (khoảng 2 tuần), mọi máy trong mạng tự tính lại độ khó: khối ra nhanh thì tăng độ khó, ra chậm thì giảm. Không ai điều khiển việc này, nó được viết sẵn trong phần mềm Bitcoin.</p>
+<p>Sức mạnh của cả mạng Bitcoin trong 2025–2026 dao động quanh <b>1.000 EH/s</b> (1 zetahash/giây), tức khoảng 10<sup>21</sup> phép băm mỗi giây. Một trình duyệt chỉ làm được vài chục nghìn phép băm mỗi giây, nhỏ hơn khoảng <b>10 triệu tỷ lần</b>. Đó là lý do bạn có thể tự đào ra khối 6 số 0 nhưng không bao giờ tìm được một khối Bitcoin thật bằng trình duyệt.</p>
+
+<h2 id="phan-thuong">Thợ đào nhận được gì?</h2>
+<ul>
+<li><b>Phần thưởng khối:</b> hiện là <b>3,125 BTC</b> cho mỗi khối, kể từ đợt halving tháng 4/2024. Con số này giảm một nửa sau mỗi 210.000 khối (khoảng 4 năm); đợt tiếp theo dự kiến khoảng năm 2028, còn 1,5625 BTC.</li>
+<li><b>Phí giao dịch:</b> người gửi Bitcoin trả phí để giao dịch được đưa vào khối sớm. Khi phần thưởng khối giảm dần, phí sẽ ngày càng quan trọng với thợ đào.</li>
+<li>Tổng số Bitcoin tối đa là 21 triệu. Khoảng năm 2140, phần thưởng khối gần như về 0 và thợ đào chỉ còn sống bằng phí.</li>
+</ul>
+
+<h2 id="o-nha">Đào Bitcoin ở nhà còn lãi không?</h2>
+<p>Thời Bitcoin mới ra đời (2009–2010), máy tính cá nhân đào được. Ngày nay thì không:</p>
+<ul>
+<li><b>CPU, card đồ họa (GPU):</b> quá chậm, tiền điện cao hơn nhiều so với Bitcoin đào được.</li>
+<li><b>Máy đào chuyên dụng ASIC:</b> là thiết bị duy nhất còn cạnh tranh được. Một máy đời mới đạt hàng trăm TH/s nhưng tiêu thụ vài nghìn watt, ồn như máy sấy tóc và tỏa nhiệt lớn.</li>
+<li><b>Đào chung (pool):</b> một máy ASIC một mình có thể chờ nhiều năm mới tìm được khối, nên thợ đào thường gộp sức vào pool và chia thưởng theo phần đóng góp.</li>
+</ul>
+<p>Lãi hay lỗ phụ thuộc vào giá điện (ở Việt Nam là vài nghìn đồng mỗi kWh cho hộ gia đình), giá Bitcoin, độ khó mạng và giá máy. Ba yếu tố sau thay đổi liên tục, nên một phép tính "hòa vốn sau X tháng" có thể sai hoàn toàn chỉ sau vài tuần. Hãy tìm hiểu kỹ cả quy định pháp luật hiện hành trước khi bỏ tiền mua máy.</p>
+
+<h2 id="lua-dao">Cẩn thận các chiêu lừa “đào coin”</h2>
+<ul>
+<li><b>Ứng dụng đào Bitcoin trên điện thoại:</b> điện thoại không đủ sức đào. Ứng dụng hứa trả Bitcoin thường chỉ là điểm ảo, kiếm tiền từ quảng cáo, hoặc dụ bạn nạp tiền "nâng cấp máy đào".</li>
+<li><b>Gói "đào hộ" (cloud mining) cam kết lãi cố định mỗi ngày:</b> rất nhiều mô hình đa cấp đội lốt đào coin. Lấy tiền người sau trả người trước rồi biến mất.</li>
+<li><b>Phần mềm đào lậu (cryptojacking):</b> bản crack game, phần mềm lậu có thể cài sẵn chương trình đào coin cho kẻ khác, làm máy bạn nóng, chậm. Hãy <a href="/huong-dan/kiem-tra-ma-sha256-file-tai-ve/">kiểm tra mã SHA-256</a> phần mềm trước khi cài.</li>
+</ul>
+<div class="note"><b>Muốn tìm hiểu sâu hơn?</b><p style="margin:6px 0 0">Đọc chuỗi bài <a href="/kien-thuc-bao-mat/">Kiến thức bảo mật</a>: SHA-256 là gì, máy tính lượng tử có phá được ví Bitcoin không, và cách bật mã hóa kháng lượng tử cho website.</p></div>
+<h2>Câu hỏi thường gặp</h2><details><summary>Đào Bitcoin bằng điện thoại có được không?</summary><p>Về kỹ thuật thì chạy được, nhưng sức mạnh của điện thoại quá nhỏ so với cả mạng lưới nên gần như không bao giờ tìm được khối và tốn pin, nóng máy. Các ứng dụng "đào coin trên điện thoại" hứa trả Bitcoin thường chỉ là điểm thưởng, quảng cáo hoặc lừa đảo.</p></details><details><summary>Đào Bitcoin bằng máy tính ở nhà có lãi không?</summary><p>Hầu như không. CPU và card đồ họa không thể cạnh tranh với máy đào chuyên dụng ASIC. Ngay cả với ASIC, lãi hay lỗ còn phụ thuộc giá điện, giá Bitcoin và độ khó mạng, nên cần tính kỹ trước khi đầu tư.</p></details><details><summary>Mỗi khối Bitcoin được thưởng bao nhiêu?</summary><p>Từ đợt halving tháng 4/2024, mỗi khối mới được thưởng 3,125 BTC cộng phí giao dịch trong khối. Phần thưởng này giảm một nửa sau mỗi 210.000 khối, khoảng 4 năm một lần; đợt tiếp theo dự kiến vào khoảng năm 2028.</p></details><details><summary>Công cụ thử đào của Frogvu có đào ra Bitcoin thật không?</summary><p>Không. Công cụ dùng đúng thuật toán SHA-256 kép như Bitcoin để bạn thấy Proof of Work hoạt động thế nào, nhưng với dữ liệu tự nhập và độ khó rất thấp. Không có Bitcoin hay phần thưởng nào được tạo ra.</p></details><details><summary>Máy tính lượng tử có làm hỏng việc đào Bitcoin không?</summary><p>Thuật toán Grover trên máy tính lượng tử về lý thuyết chỉ tăng tốc tìm kiếm khoảng căn bậc hai, nên không phá được Proof of Work. Rủi ro lớn hơn nằm ở chữ ký số của ví. Xem bài <a href="/kien-thuc-bao-mat/may-tinh-luong-tu-co-pha-duoc-vi-bitcoin.html">Máy tính lượng tử có phá được ví Bitcoin không</a>.</p></details><div class="tool-cta">
+<h2>🔒 Công cụ hash miễn phí của Frogvu</h2>
+<p>Băm văn bản, kiểm tra checksum tệp, tạo HMAC, đo độ mạnh mật khẩu và thử đào Bitcoin. Chạy 100% trong trình duyệt, không gửi dữ liệu đi đâu.</p>
+<a class="btn" href="/cong-cu-hash/">Mở công cụ hash</a><a class="btn ghost" href="/kien-thuc-bao-mat/">Đọc chuỗi bài bảo mật</a>
+</div><h2>Đọc thêm</h2><ul><li><a href="/huong-dan/kiem-tra-ma-sha256-file-tai-ve/">Cách kiểm tra mã SHA-256 (checksum) của file tải về trên Windows, Mac và điện thoại</a></li><li><a href="/huong-dan/tao-mat-khau-manh/">Cách tạo mật khẩu mạnh, dễ nhớ và tự kiểm tra độ mạnh mật khẩu</a></li><li><a href="/huong-dan/tao-ma-qr-wifi/">Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu</a></li><li><a href="/huong-dan/cau-lenh-chatgpt-ban-hang/">25 câu lệnh ChatGPT viết bài bán hàng cho chủ shop (chép là dùng)</a></li><li><a href="/huong-dan/tao-ma-qr-cho-cua-hang/">Cách tạo mã QR cho cửa hàng: Zalo, website, Wi-Fi</a></li><li><a href="/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html">SHA-256 là gì? Vai trò trong Bitcoin và bảo mật web</a></li></ul><p class="disc">Bài viết chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Tiền điện tử biến động mạnh và có thể mất toàn bộ vốn; hãy tự tìm hiểu kỹ và tuân thủ quy định pháp luật hiện hành.</p></article>
+</main>
+<footer><div class="wrap">
+<p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
+<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/cong-cu-ai/">Công cụ AI</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
+<p>Giao dịch vàng cùng @tradecungfrogvu: <a href="/exness/">Mở tài khoản Exness</a> (rủi ro cao, có thể mất vốn)</p>
+<p>Theo dõi: <a href="https://www.youtube.com/@Frogvu" rel="noopener" target="_blank">YouTube</a> · <a href="https://www.tiktok.com/@frogvufx" rel="noopener" target="_blank">TikTok</a> · <a href="https://t.me/Forexfactoryvietnam" rel="noopener" target="_blank">Telegram</a> · <a href="https://www.facebook.com/JRFrogVu" rel="noopener" target="_blank">Facebook</a> · <a href="https://x.com/FrogvuX" rel="noopener" target="_blank">X</a> · <a href="https://www.binance.com/vi/square/profile/Jrfrogvutrader" rel="noopener" target="_blank">Binance Square</a></p>
+<p>© 2026 frogvu.com</p>
+</div></footer>
+
+</body>
+</html>

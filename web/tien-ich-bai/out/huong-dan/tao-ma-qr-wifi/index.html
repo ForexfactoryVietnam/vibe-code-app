@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo mã QR Wi-Fi miễn phí, quét là vào mạng | Frogvu</title>
+<meta name="description" content="Tạo mã QR Wi-Fi miễn phí cho quán, cửa hàng: nhập tên và mật khẩu, tải PNG về in, khách quét camera là vào mạng. Kèm cách chia sẻ Wi-Fi bằng QR trên điện thoại.">
+<link rel="canonical" href="https://frogvu.com/huong-dan/tao-ma-qr-wifi/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-16">
+
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="frogvu.com">
+<meta property="og:title" content="Tạo mã QR Wi-Fi miễn phí, quét là vào mạng | Frogvu">
+<meta property="og:description" content="Tạo mã QR Wi-Fi miễn phí cho quán, cửa hàng: nhập tên và mật khẩu, tải PNG về in, khách quét camera là vào mạng. Kèm cách chia sẻ Wi-Fi bằng QR trên điện thoại.">
+<meta property="og:url" content="https://frogvu.com/huong-dan/tao-ma-qr-wifi/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b37e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0e1a2b;--muted:#5a6b80;--line:#e3e9f1;--brand:#00b37e;--brand-d:#008f65;--accent:#f7931a;--note:#eefaf5;--note-b:#9fe3c8;--r:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121c;--card:#111c2a;--ink:#e9eff6;--muted:#9fb0c4;--line:#1f3045;--note:#0e2a22;--note-b:#1d6b52}}
+:root[data-theme="dark"]{--bg:#0a121c;--card:#111c2a;--ink:#e9eff6;--muted:#9fb0c4;--line:#1f3045;--note:#0e2a22;--note-b:#1d6b52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-d)}@media (prefers-color-scheme:dark){a{color:#3fe0a8}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,26,43,.95);backdrop-filter:blur(10px);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#00d696,#00996b);display:grid;place-items:center;font-style:normal}
+.logo small{display:block;font-weight:500;font-size:11px;opacity:.75}
+nav.menu{display:flex;gap:16px;font-size:14px}nav.menu a{color:#cfe0f2;text-decoration:none;white-space:nowrap}nav.menu a:hover,nav.menu a.on{color:#fff}
+@media (max-width:640px){nav.menu{gap:12px;font-size:13px}nav.menu .hide-m{display:none}.logo small{display:none}.logo{font-size:15px}}
+.crumb{font-size:13px;color:var(--muted);margin:18px 0 6px}.crumb a{color:var(--muted)}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,40px);margin-bottom:28px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;margin:.2em 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.3;margin:1.6em 0 .5em}
+h3{font-size:19px;margin:1.2em 0 .4em}
+.lead{font-size:18px}
+.muted{color:var(--muted)}
+.note{background:var(--note);border:1px solid var(--note-b);border-radius:12px;padding:14px 18px;margin:18px 0}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;margin:4px 6px 4px 0}
+.btn:hover{background:var(--brand-d)}.btn.ghost{background:transparent;color:var(--brand-d)!important;border:1.5px solid var(--brand)}
+.btn.or{background:var(--accent)}
+.hero{background:linear-gradient(135deg,#0b1a2b,#123a4a);color:#fff;border-radius:var(--r);padding:clamp(22px,5vw,48px);margin:18px 0 28px}
+.hero h1{color:#fff}.hero p{color:#d3e4f2}.hero .btn.ghost{color:#fff!important;border-color:#3fe0a8}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.badges li{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin-top:0}
+.price{font-size:28px;font-weight:800;color:var(--brand-d);margin:4px 0}
+@media (prefers-color-scheme:dark){.price{color:#3fe0a8}}
+.card ul{padding-left:20px;margin:10px 0}.card li{margin:4px 0}
+.card.hot{border:2px solid var(--brand);position:relative}
+.card.hot:before{content:"Được chọn nhiều";position:absolute;top:-12px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.demo{display:block;text-decoration:none;color:var(--ink)}
+.demo b{display:block;font-size:17px}.demo span{color:var(--muted);font-size:14px}
+.demo:hover{border-color:var(--brand)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+summary{font-weight:700;cursor:pointer}
+form.quote{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+form.quote label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
+form.quote .full{grid-column:1/-1}
+input[type=color]{height:44px;padding:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px}
+#qout{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;display:none;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(127,140,160,.1)}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.float a{box-shadow:0 6px 18px rgba(0,0,0,.25);margin:0}
+footer{border-top:1px solid var(--line);padding:24px 0 80px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://frogvu.com/#organization", "name": "Frogvu", "alternateName": ["frogvu.com", "@tradecungfrogvu"], "url": "https://frogvu.com/", "sameAs": ["https://www.youtube.com/@Frogvu", "https://www.tiktok.com/@frogvufx", "https://t.me/Forexfactoryvietnam", "https://www.facebook.com/JRFrogVu", "https://github.com/ForexfactoryVietnam", "https://x.com/FrogvuX", "https://www.binance.com/vi/square/profile/Jrfrogvutrader"], "founder": {"@id": "https://frogvu.com/#frogvu"}, "areaServed": [{"@type": "City", "name": "Thái Nguyên"}, {"@type": "Country", "name": "Việt Nam"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+84968130650", "availableLanguage": "vi"}}, {"@type": "Person", "@id": "https://frogvu.com/#frogvu", "name": "Phùng Văn Vũ", "alternateName": "Frogvu", "url": "https://frogvu.com/gioi-thieu/", "sameAs": ["https://www.youtube.com/@Frogvu", "https://www.tiktok.com/@frogvufx", "https://t.me/Forexfactoryvietnam", "https://www.facebook.com/JRFrogVu", "https://github.com/ForexfactoryVietnam", "https://x.com/FrogvuX", "https://www.binance.com/vi/square/profile/Jrfrogvutrader"], "worksFor": {"@id": "https://frogvu.com/#organization"}, "homeLocation": {"@type": "Place", "name": "Sông Công, Thái Nguyên"}, "knowsAbout": ["Thiết kế website", "Video AI", "Giao dịch vàng XAU/USD", "MetaTrader 4", "Bảo mật, mã hóa"]}, {"@type": "WebSite", "@id": "https://frogvu.com/#website", "url": "https://frogvu.com/", "name": "frogvu.com", "inLanguage": "vi-VN", "publisher": {"@id": "https://frogvu.com/#organization"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu", "description": "Tạo mã QR Wi-Fi miễn phí cho quán, cửa hàng: nhập tên và mật khẩu, tải PNG về in, khách quét camera là vào mạng. Kèm cách chia sẻ Wi-Fi bằng QR trên điện thoại.", "url": "https://frogvu.com/huong-dan/tao-ma-qr-wifi/", "mainEntityOfPage": "https://frogvu.com/huong-dan/tao-ma-qr-wifi/", "inLanguage": "vi-VN", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "keywords": "tạo mã qr wifi, mã qr wifi, quét mã qr wifi, chia sẻ wifi bằng mã qr, qr wifi cho quán", "author": {"@id": "https://frogvu.com/#frogvu"}, "publisher": {"@id": "https://frogvu.com/#organization"}, "about": {"@type": "WebApplication", "name": "Tạo mã QR miễn phí", "url": "https://frogvu.com/tao-ma-qr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mã QR Wi-Fi có hết hạn không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Mã QR Wi-Fi chứa trực tiếp tên mạng và mật khẩu, không đi qua máy chủ nào nên không bao giờ hết hạn. Chỉ khi bạn đổi tên Wi-Fi hoặc mật khẩu thì phải tạo và in mã mới."}}, {"@type": "Question", "name": "iPhone có quét được mã QR Wi-Fi không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Từ iOS 11 trở lên, mở ứng dụng Camera, hướng vào mã, bấm thông báo \"Kết nối với mạng…\" hiện lên. Không cần cài thêm ứng dụng."}}, {"@type": "Question", "name": "Vì sao quét mã xong không vào được mạng?", "acceptedAnswer": {"@type": "Answer", "text": "Thường do gõ sai tên Wi-Fi (phân biệt chữ hoa, chữ thường, dấu cách), sai mật khẩu, hoặc chọn sai kiểu bảo mật. Hãy thử kết nối bằng tay với đúng thông tin đó trước, rồi tạo lại mã."}}, {"@type": "Question", "name": "Tạo mã QR Wi-Fi ở Frogvu có lưu mật khẩu của tôi không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Mã được tạo ngay trong trình duyệt bằng thư viện chạy trên máy bạn, tên mạng và mật khẩu không gửi lên máy chủ."}}, {"@type": "Question", "name": "Wi-Fi chuẩn WPA3 thì chọn kiểu bảo mật nào?", "acceptedAnswer": {"@type": "Answer", "text": "Chọn WPA/WPA2. Đa số điện thoại đời mới vẫn kết nối được. Nếu máy cũ không vào, hãy bật chế độ WPA2/WPA3 hỗn hợp trong cài đặt router."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://frogvu.com/"}, {"@type": "ListItem", "position": 2, "name": "Hướng dẫn", "item": "https://frogvu.com/huong-dan/"}, {"@type": "ListItem", "position": 3, "name": "Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu", "item": "https://frogvu.com/huong-dan/tao-ma-qr-wifi/"}]}</script>
+<style>
+.tool-cta{background:linear-gradient(135deg,#0b1a2b,#0f4a3a);color:#fff;border-radius:var(--r);padding:clamp(18px,4vw,32px);margin:26px 0}
+.tool-cta h2{color:#7ef0c4;margin-top:0}.tool-cta p{color:#d3efe4}
+.tool-cta .btn.ghost{background:transparent;color:#7ef0c4!important;border:1.5px solid #3fe0a8}
+.toc{background:var(--note);border:1px solid var(--note-b);border-radius:12px;padding:12px 18px;margin:16px 0}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.disc{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:24px;padding-top:12px}
+.prompt{background:var(--note);border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px}
+.prompt b{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>F</i><span>frogvu.com<small>Web · AI · Công nghệ</small></span></a><nav class="menu" aria-label="Điều hướng chính"><a href="/thiet-ke-web/">Thiết kế web</a><a href="/cong-cu-ai/">Công cụ AI</a><a href="/huong-dan/" class="hide-m">Hướng dẫn</a><a href="/lien-he/" class="hide-m">Liên hệ</a></nav></div></header>
+<main class="wrap">
+
+<nav class="crumb" aria-label="breadcrumb"><a href="/">Trang chủ</a> › <a href="/huong-dan/">Hướng dẫn</a> › Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu</nav><article><h1>Cách tạo mã QR Wi-Fi miễn phí: khách quét là vào mạng, không cần đọc mật khẩu</h1><p class="muted" style="font-size:14px">Tác giả: <a href="/gioi-thieu/" rel="author">Phùng Văn Vũ (Frogvu)</a>, Sông Công, Thái Nguyên · Kênh <a href="https://www.youtube.com/@Frogvu" rel="noopener" target="_blank">YouTube @Frogvu</a> · Cập nhật 12/2026</p><p class="answer" style="border-left:4px solid var(--brand);padding:10px 14px;background:rgba(0,179,126,.08);border-radius:8px"><b>Trả lời nhanh:</b> Để tạo mã QR Wi-Fi, mở <a href="/tao-ma-qr/">frogvu.com/tao-ma-qr</a>, chọn loại <b>Wi-Fi</b>, nhập đúng tên mạng và mật khẩu, chọn kiểu bảo mật WPA/WPA2 rồi tải ảnh PNG về in. Khách chỉ cần mở camera điện thoại, quét mã và bấm kết nối. Miễn phí, mã không hết hạn, mật khẩu không gửi đi đâu.</p><nav class="toc" aria-label="Mục lục"><b>Trong bài này</b><ol><li><a href="#loi-ich">Vì sao quán nên có mã QR Wi-Fi</a></li><li><a href="#cach-tao">Cách tạo mã QR Wi-Fi từng bước</a></li><li><a href="#quet">Khách quét mã thế nào</a></li><li><a href="#chia-se">Chia sẻ Wi-Fi bằng QR ngay trên điện thoại</a></li><li><a href="#in-an">Mẹo in và đặt mã QR</a></li><li><a href="#bao-mat">Lưu ý bảo mật</a></li><li><a href="#loi">Sửa lỗi thường gặp</a></li></ol></nav>
+<h2 id="loi-ich">Vì sao quán nên có mã QR Wi-Fi?</h2>
+<p>Câu khách hỏi nhiều nhất ở quán cà phê, quán ăn, tiệm tóc hay nhà nghỉ có lẽ là "Wi-Fi quán tên gì, mật khẩu bao nhiêu?". Một tấm mã QR đặt trên bàn giải quyết chuyện đó:</p>
+<ul>
+<li>Khách tự kết nối trong 3 giây, không phải gọi nhân viên.</li>
+<li>Không còn cảnh gõ sai mật khẩu dài như <code>CafeSongCong@2026</code>.</li>
+<li>Bạn có thể đặt mật khẩu dài và khó hơn mà khách không phàn nàn.</li>
+<li>Trông chuyên nghiệp hơn tờ giấy viết tay dán ở quầy.</li>
+</ul>
+
+<h2 id="cach-tao">Cách tạo mã QR Wi-Fi từng bước</h2>
+<ol class="steps">
+<li>Mở <a href="/tao-ma-qr/">frogvu.com/tao-ma-qr</a> trên điện thoại hoặc máy tính.</li>
+<li>Ở ô <b>Loại mã</b>, chọn <b>Wi-Fi</b>.</li>
+<li>Nhập <b>Tên Wi-Fi</b> (SSID) giống hệt tên hiện trong danh sách Wi-Fi, kể cả chữ hoa, chữ thường và dấu cách. Ví dụ <code>Quan Ca Phe ABC</code> khác với <code>quan ca phe abc</code>.</li>
+<li>Nhập <b>Mật khẩu</b>. Ký tự đặc biệt như <code>;</code> <code>:</code> <code>,</code> <code>"</code> được công cụ tự xử lý đúng chuẩn, bạn cứ gõ bình thường.</li>
+<li>Chọn <b>Bảo mật</b>: hầu hết router gia đình và quán là <b>WPA/WPA2</b>. Chọn <b>Không mật khẩu</b> nếu là mạng mở.</li>
+<li>Kiểm tra mã bằng chính điện thoại của bạn (tắt Wi-Fi rồi quét thử), sau đó bấm tải <b>ảnh PNG</b> để in.</li>
+</ol>
+<p>Bên trong, mã QR chỉ chứa một dòng chữ theo chuẩn chung, dạng <code>WIFI:T:WPA;S:tên mạng;P:mật khẩu;;</code>. Điện thoại đọc dòng chữ đó và tự điền vào phần cài đặt Wi-Fi.</p>
+
+<h2 id="quet">Khách quét mã thế nào?</h2>
+<ul>
+<li><b>iPhone (iOS 11 trở lên):</b> mở ứng dụng <b>Camera</b>, hướng vào mã, bấm dòng "Kết nối với mạng…" hiện ở trên.</li>
+<li><b>Android:</b> mở <b>Camera</b> hoặc <b>Google Lens</b>; một số máy Samsung, Xiaomi, Oppo có nút quét QR ngay trong phần cài đặt Wi-Fi (biểu tượng QR cạnh chữ "Thêm mạng").</li>
+<li>Nếu khách quét bằng ứng dụng khác như Zalo hay ứng dụng ngân hàng, đôi khi chỉ hiện ra dòng chữ chứa mật khẩu chứ không tự kết nối. Khi đó hãy hướng dẫn khách dùng camera gốc của máy.</li>
+</ul>
+
+<h2 id="chia-se">Chia sẻ Wi-Fi bằng QR ngay trên điện thoại</h2>
+<p>Nếu chỉ cần cho một người bạn vào mạng nhà mình, điện thoại của bạn có thể tự tạo mã QR mà không cần công cụ nào:</p>
+<ul>
+<li><b>Android 10 trở lên:</b> vào <b>Cài đặt › Wi-Fi</b>, bấm vào mạng đang kết nối (hoặc biểu tượng bánh răng), chọn <b>Chia sẻ</b> hoặc <b>Mã QR</b>. Máy có thể hỏi vân tay hoặc mã khóa.</li>
+<li><b>iPhone iOS 18 trở lên:</b> mở ứng dụng <b>Mật khẩu</b>, chọn mục <b>Wi-Fi</b>, bấm vào tên mạng và chọn <b>Hiển thị mã QR mạng</b>. Giữa hai iPhone, bạn cũng có thể đưa máy lại gần để chia sẻ mật khẩu.</li>
+</ul>
+<p>Cách này tiện khi ở nhà. Còn ở quán, một tấm mã in sẵn vẫn tiện hơn nhiều vì khách không phải chờ bạn mở máy.</p>
+
+<h2 id="in-an">Mẹo in và đặt mã QR Wi-Fi</h2>
+<ul>
+<li><b>Kích thước:</b> in mã cạnh tối thiểu 3–4 cm cho thẻ đặt bàn, 8–10 cm nếu dán trên tường cách xa 1 mét.</li>
+<li><b>Ghi kèm chữ:</b> "Quét để vào Wi-Fi" cùng tên mạng và mật khẩu nhỏ bên dưới, cho người dùng máy cũ có thể gõ tay.</li>
+<li><b>Chất liệu:</b> ép plastic hoặc in decal để không bị ướt, nhòe. Tránh dán sau mặt kính bóng loáng gây chói.</li>
+<li><b>Vị trí:</b> trên bàn, ở quầy thu ngân và gần chỗ ngồi chờ. Có thể in chung một tấm với <a href="/huong-dan/tao-ma-qr-cho-cua-hang/">mã QR Zalo của quán</a> để khách vừa vào mạng vừa lưu Zalo.</li>
+<li><b>Thử trước khi in nhiều:</b> quét bằng ít nhất một iPhone và một máy Android.</li>
+</ul>
+
+<h2 id="bao-mat">Lưu ý bảo mật</h2>
+<ul>
+<li>Ai có mã QR cũng có mật khẩu Wi-Fi. Hãy dùng <b>mạng khách</b> (Guest) riêng nếu router hỗ trợ, tách với mạng của máy tính thu ngân, camera và máy in.</li>
+<li>Đổi mật khẩu Wi-Fi khách định kỳ nếu thấy mạng chậm vì người ngoài dùng ké, rồi in mã mới.</li>
+<li>Đổi mật khẩu đăng nhập trang quản trị router (thường là admin/admin) để khách không vào chỉnh được.</li>
+<li>Thỉnh thoảng kiểm tra mã QR dán trong quán có bị ai dán đè mã lạ lên không.</li>
+</ul>
+
+<h2 id="loi">Sửa lỗi thường gặp</h2>
+<table><thead><tr><th>Hiện tượng</th><th>Cách xử lý</th></tr></thead><tbody>
+<tr><td>Quét xong báo "Không thể kết nối"</td><td>Kiểm tra lại tên mạng (hoa/thường, dấu cách) và mật khẩu, tạo lại mã</td></tr>
+<tr><td>Camera không nhận ra mã</td><td>In to hơn, đủ sáng, để viền trắng quanh mã, lau camera</td></tr>
+<tr><td>Chỉ hiện dòng chữ WIFI:…</td><td>Khách đang dùng app quét không hỗ trợ, chuyển sang camera gốc</td></tr>
+<tr><td>Mạng 5 GHz và 2.4 GHz tên khác nhau</td><td>Tạo hai mã riêng, hoặc gộp chung một tên trong cài đặt router</td></tr>
+<tr><td>Vừa đổi mật khẩu Wi-Fi</td><td>Mã cũ hết tác dụng, tạo và in mã mới</td></tr>
+</tbody></table>
+<h2>Câu hỏi thường gặp</h2><details><summary>Mã QR Wi-Fi có hết hạn không?</summary><p>Không. Mã QR Wi-Fi chứa trực tiếp tên mạng và mật khẩu, không đi qua máy chủ nào nên không bao giờ hết hạn. Chỉ khi bạn đổi tên Wi-Fi hoặc mật khẩu thì phải tạo và in mã mới.</p></details><details><summary>iPhone có quét được mã QR Wi-Fi không?</summary><p>Được. Từ iOS 11 trở lên, mở ứng dụng Camera, hướng vào mã, bấm thông báo "Kết nối với mạng…" hiện lên. Không cần cài thêm ứng dụng.</p></details><details><summary>Vì sao quét mã xong không vào được mạng?</summary><p>Thường do gõ sai tên Wi-Fi (phân biệt chữ hoa, chữ thường, dấu cách), sai mật khẩu, hoặc chọn sai kiểu bảo mật. Hãy thử kết nối bằng tay với đúng thông tin đó trước, rồi tạo lại mã.</p></details><details><summary>Tạo mã QR Wi-Fi ở Frogvu có lưu mật khẩu của tôi không?</summary><p>Không. Mã được tạo ngay trong trình duyệt bằng thư viện chạy trên máy bạn, tên mạng và mật khẩu không gửi lên máy chủ.</p></details><details><summary>Wi-Fi chuẩn WPA3 thì chọn kiểu bảo mật nào?</summary><p>Chọn WPA/WPA2. Đa số điện thoại đời mới vẫn kết nối được. Nếu máy cũ không vào, hãy bật chế độ WPA2/WPA3 hỗn hợp trong cài đặt router.</p></details><div class="tool-cta">
+<h2>📱 Tạo mã QR miễn phí</h2>
+<p>Wi-Fi, Zalo, website, số điện thoại hay đoạn văn bản: nhập thông tin, tải ảnh PNG về in. Không cần đăng ký, không gắn quảng cáo vào mã.</p>
+<a class="btn" href="/tao-ma-qr/">Tạo mã QR ngay</a><a class="btn ghost" href="/thiet-ke-web/">Làm website cho cửa hàng</a>
+</div><h2>Đọc thêm</h2><ul><li><a href="/huong-dan/kiem-tra-ma-sha256-file-tai-ve/">Cách kiểm tra mã SHA-256 (checksum) của file tải về trên Windows, Mac và điện thoại</a></li><li><a href="/huong-dan/tao-mat-khau-manh/">Cách tạo mật khẩu mạnh, dễ nhớ và tự kiểm tra độ mạnh mật khẩu</a></li><li><a href="/huong-dan/cau-lenh-chatgpt-ban-hang/">25 câu lệnh ChatGPT viết bài bán hàng cho chủ shop (chép là dùng)</a></li><li><a href="/huong-dan/dao-bitcoin-la-gi/">Đào Bitcoin là gì? Tự thử Proof of Work bằng SHA-256 ngay trên trình duyệt</a></li><li><a href="/huong-dan/tao-ma-qr-cho-cua-hang/">Cách tạo mã QR cho cửa hàng: Zalo, website, Wi-Fi</a></li><li><a href="/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html">SHA-256 là gì? Vai trò trong Bitcoin và bảo mật web</a></li></ul></article>
+</main>
+<footer><div class="wrap">
+<p><b>frogvu.com</b> · Thiết kế website cho cửa hàng, doanh nghiệp nhỏ tại Thái Nguyên và toàn quốc. Kênh @tradecungfrogvu: kiến thức Crypto, AI và công nghệ viết dễ hiểu.</p>
+<p><a href="/thiet-ke-web/">Thiết kế web</a> · <a href="/cong-cu-ai/">Công cụ AI</a> · <a href="/huong-dan/">Hướng dẫn</a> · <a href="/tao-ma-qr/">Tạo mã QR</a> · <a href="/kien-thuc-bao-mat/">Kiến thức</a> · <a href="/cong-cu-hash/">Công cụ hash</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></p>
+<p>Giao dịch vàng cùng @tradecungfrogvu: <a href="/exness/">Mở tài khoản Exness</a> (rủi ro cao, có thể mất vốn)</p>
+<p>Theo dõi: <a href="https://www.youtube.com/@Frogvu" rel="noopener" target="_blank">YouTube</a> · <a href="https://www.tiktok.com/@frogvufx" rel="noopener" target="_blank">TikTok</a> · <a href="https://t.me/Forexfactoryvietnam" rel="noopener" target="_blank">Telegram</a> · <a href="https://www.facebook.com/JRFrogVu" rel="noopener" target="_blank">Facebook</a> · <a href="https://x.com/FrogvuX" rel="noopener" target="_blank">X</a> · <a href="https://www.binance.com/vi/square/profile/Jrfrogvutrader" rel="noopener" target="_blank">Binance Square</a></p>
+<p>© 2026 frogvu.com</p>
+</div></footer>
+
+</body>
+</html>
