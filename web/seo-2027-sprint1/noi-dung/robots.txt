@@ -1,0 +1,64 @@
+# robots.txt cho frogvu.com - Sprint 1 SEO 2027 (18/12/2026)
+# Mở toàn bộ nội dung công khai cho Google, Bing, Cốc Cốc và bot tìm kiếm/trợ lý AI.
+# Chặn khu vực hệ thống WordPress, trang tìm kiếm, trang sửa/hồ sơ bbPress, feed và file sao lưu.
+# Lưu ý: robots.txt không phải lớp bảo mật. File nhạy cảm phải xóa khỏi public_html.
+
+User-agent: *
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: CoccocBot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Allow: /wp-admin/admin-ajax.php
+Allow: /wp-content/uploads/
+Allow: /llms.txt
+# WordPress hệ thống
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /wp-signup.php
+Disallow: /wp-activate.php
+Disallow: /wp-includes/
+Disallow: /xmlrpc.php
+Disallow: /wp-json/
+Disallow: /*?rest_route=
+Disallow: /cgi-bin/
+Disallow: /wp-content/upgrade/
+Disallow: /wp-content/cache/
+Disallow: /wp-content/plugins/*/readme.txt
+# Tìm kiếm, feed, tham số trùng lặp
+Disallow: /search/
+Disallow: /*?s=
+Disallow: /*&s=
+Disallow: /feed/
+Disallow: /*/feed/
+Disallow: /trackback/
+Disallow: /*?replytocom=
+Disallow: /*?fv_cu=
+# bbPress: tìm kiếm, hồ sơ thành viên, trang sửa bài
+Disallow: /forums/search/
+Disallow: /*?bbp_search=
+Disallow: /forums/users/
+Disallow: /forums/view/
+Disallow: /forums/topic/*/edit/
+Disallow: /forums/reply/*/edit/
+# API game và file sao lưu/bản nháp
+Disallow: /chua-ech/api.php
+Disallow: /*.backup-
+Disallow: /*.backup.
+Disallow: /*.bak$
+Disallow: /*.zip$
+Disallow: /*.php.txt$
+
+Sitemap: https://frogvu.com/sitemap.xml

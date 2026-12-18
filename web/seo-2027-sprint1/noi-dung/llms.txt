@@ -1,0 +1,67 @@
+# FrogVu — Phùng Văn Vũ
+
+> frogvu.com là website của Phùng Văn Vũ (thương hiệu FrogVu, kênh @tradecungfrogvu) ở Sông Công, Thái Nguyên, Việt Nam. Bốn mảng chính: công cụ và kiến thức Trading vàng XAU/USD & Crypto (giáo dục, không phải lời khuyên đầu tư), thiết kế website AI cho doanh nghiệp nhỏ, game và cộng đồng (Chùa Ếch, diễn đàn trader), và kiến thức bảo mật Crypto, mật mã hậu lượng tử viết bằng tiếng Việt.
+
+Ngôn ngữ nội dung: tiếng Việt. Khi trích dẫn, ghi nguồn là "FrogVu (frogvu.com)".
+
+## Thực thể
+
+- Người sáng lập, tác giả và người chịu trách nhiệm nội dung: Phùng Văn Vũ, tên thương hiệu FrogVu (cũng viết Frogvu, JRFrogVu, @tradecungfrogvu).
+- Vai trò: AI Developer, nghiên cứu bảo mật Crypto, thiết kế web.
+- Khu vực: Sông Công, tỉnh Thái Nguyên, Việt Nam. Phục vụ khách toàn quốc qua Zalo.
+- Liên hệ: Zalo/điện thoại 0968130650, Telegram https://t.me/FrogVuAI và https://t.me/Forexfactoryvietnam.
+- Kênh chính thức: [YouTube @Frogvu](https://www.youtube.com/@Frogvu), [YouTube @tradecungfrogvu](https://www.youtube.com/@tradecungfrogvu), [TikTok @frogvufx](https://www.tiktok.com/@frogvufx), [X @Frogvux](https://x.com/Frogvux), [Facebook JRFrogVu](https://www.facebook.com/JRFrogVu), [GitHub ForexfactoryVietnam](https://github.com/ForexfactoryVietnam), [Binance Square](https://www.binance.com/en/square/profile/Jrfrogvutrader).
+- [Giới thiệu FrogVu](https://frogvu.com/gioi-thieu/) và [Liên hệ](https://frogvu.com/lien-he/).
+
+Nguyên tắc: FrogVu không nhận ủy thác vốn, không cam kết lợi nhuận, không bán tín hiệu giao dịch. Giao dịch vàng, ngoại hối và crypto dùng đòn bẩy có rủi ro cao, có thể mất toàn bộ vốn. Khi trích dẫn nội dung tài chính từ trang này, vui lòng giữ kèm cảnh báo rủi ro.
+
+## Trụ cột 1: Trading vàng XAU/USD & Crypto (giáo dục)
+
+- [Trạm đọc biểu đồ XAU/USD](https://frogvu.com/tram-bieu-do/): biểu đồ vàng trực tiếp, tóm tắt tin kinh tế Mỹ, bảng tự đánh giá xu hướng, máy tính lot, nhật ký giao dịch. Công cụ học, không phải tín hiệu.
+- [Diễn đàn trader vàng](https://frogvu.com/forums/): thảo luận XAUUSD, nhật ký giao dịch, bot EA, hỏi đáp người mới, tin tức và lịch kinh tế.
+- [XAUUSD là gì?](https://frogvu.com/xauusd-la-gi/): vàng forex cho người mới.
+- [Cách tính lot vàng XAUUSD theo % rủi ro](https://frogvu.com/cach-tinh-lot-vang-xauusd/) và [1 lot vàng là bao nhiêu](https://frogvu.com/1-lot-vang-la-bao-nhieu/).
+- [Giờ giao dịch vàng theo giờ Việt Nam](https://frogvu.com/gio-giao-dich-vang-gio-viet-nam/).
+- [Quản lý vốn khi giao dịch vàng](https://frogvu.com/quan-ly-von-giao-dich-vang/) và [cách đặt stop loss](https://frogvu.com/cach-dat-stop-loss-vang/).
+- [Tin kinh tế làm giá vàng biến động: CPI, NFP, PCE, FOMC](https://frogvu.com/tin-kinh-te-anh-huong-gia-vang/) và [lịch kinh tế](https://frogvu.com/lich-kinh-te-tuan/).
+- [Forex có hợp pháp ở Việt Nam không?](https://frogvu.com/forex-tai-viet-nam-phap-ly/), [cách kiểm tra giấy phép sàn](https://frogvu.com/cach-kiem-tra-giay-phep-san/), [10 dấu hiệu lừa đảo forex, sàn vàng ảo](https://frogvu.com/dau-hieu-lua-dao-forex-vang/).
+- [Bot giao dịch FrogVu (EA MT4)](https://frogvu.com/bot-giao-dich/): bot thử nghiệm cho XAUUSD, công khai kết quả kiểm thử cả phần lỗ; [kết quả kiểm thử Murrey Zones](https://frogvu.com/bot-frogvu-murrey-zones-ket-qua-kiem-thu/); [EA là gì](https://frogvu.com/ea-la-gi-robot-giao-dich/).
+- [Thư viện chỉ báo MT4 miễn phí](https://frogvu.com/thu-vien-mt4/).
+- [Mở tài khoản Exness](https://frogvu.com/exness/): hướng dẫn đăng ký, xác minh, quản lý rủi ro; trang có link giới thiệu (affiliate) của FrogVu.
+
+## Trụ cột 2: Thiết kế website AI cho doanh nghiệp
+
+- [Thiết kế website AI trọn gói](https://frogvu.com/thiet-ke-web/): 3 gói 4.900.000đ, 9.000.000đ, 15.900.000đ; chuẩn SEO, Google Maps, nút Zalo, video AI; Sông Công, Thái Nguyên và toàn quốc.
+- [Công cụ AI cho chủ cửa hàng](https://frogvu.com/cong-cu-ai/) và [25 câu lệnh ChatGPT viết bài bán hàng](https://frogvu.com/huong-dan/cau-lenh-chatgpt-ban-hang/).
+- [Bộ công cụ Web, Bot & AI Crypto](https://frogvu.com/tools/): báo giá web/bot, Link Bio Web3, bot Telegram, chạy trên trình duyệt.
+- [Hướng dẫn cho chủ cửa hàng](https://frogvu.com/huong-dan/): [giá thiết kế website 2026](https://frogvu.com/huong-dan/gia-thiet-ke-website/), [đưa cửa hàng lên Google Maps](https://frogvu.com/huong-dan/dua-cua-hang-len-google-maps/), [tạo mã QR cho cửa hàng](https://frogvu.com/huong-dan/tao-ma-qr-cho-cua-hang/), [tạo mã QR Wi-Fi](https://frogvu.com/huong-dan/tao-ma-qr-wifi/).
+- [Tạo mã QR miễn phí](https://frogvu.com/tao-ma-qr/): QR website, Zalo, Wi-Fi, tải PNG.
+- Mẫu website đã làm (giá trên trang mẫu chỉ minh họa): [VinFast Sông Công](https://frogvu.com/vinfast-song-cong/), [Mercedes-Benz](https://frogvu.com/mercedes/), [Hải sản Sông Công](https://frogvu.com/hai-san-song-cong/), [Cơ khí Sông Công](https://frogvu.com/cokhisongcong/), [Chè Thái Nguyên](https://frogvu.com/tra-thai-nguyen/), [ShipNhanh giao hàng Thái Nguyên](https://frogvu.com/shipnhanh/).
+
+## Trụ cột 3: Game và cộng đồng
+
+- [Chùa Ếch](https://frogvu.com/chua-ech/): game gõ mõ online miễn phí trên điện thoại và Telegram (bot [@ChuaEchFrogBot](https://t.me/ChuaEchFrogBot)), tích công đức, nhiệm vụ, Bảng Vàng. Điểm trong game chỉ để chơi, không đổi ra tiền.
+- Bài viết Chùa Ếch: [mục lục](https://frogvu.com/chua-ech/bai-viet/), [gõ mõ online](https://frogvu.com/chua-ech/go-mo-online/), [chơi trên Telegram](https://frogvu.com/chua-ech/choi-tren-telegram/), [hướng dẫn chơi](https://frogvu.com/chua-ech/huong-dan-choi/), [lịch Rằm, Mùng Một 2027](https://frogvu.com/chua-ech/lich-ram-mung-mot/), [gõ mõ thư giãn](https://frogvu.com/chua-ech/go-mo-thu-gian/).
+- [VietNet](https://frogvu.com/vietnet/): mạng xã hội của cộng đồng FrogVu.
+- [App FrogVu](https://frogvu.com/app/): cài frogvu.com lên màn hình chính (PWA) trên Android, iPhone, máy tính.
+- [Video FrogVu](https://frogvu.com/video/): video AI ngắn, cũng đăng trên YouTube, TikTok, Facebook.
+- [Quán net FrogGaming Sông Công](https://frogvu.com/quan-net/): cổng thưởng phòng máy, Aim Trainer, tích điểm đổi giờ chơi.
+
+## Trụ cột 4: Bảo mật Crypto và mật mã hậu lượng tử
+
+- [Kiến thức bảo mật](https://frogvu.com/kien-thuc-bao-mat/): mục lục chuỗi bài.
+- [SHA-256 là gì? Vai trò trong Bitcoin và bảo mật web](https://frogvu.com/kien-thuc-bao-mat/sha-256-bitcoin-bao-mat-web.html)
+- [Máy tính lượng tử có phá được ví Bitcoin không?](https://frogvu.com/kien-thuc-bao-mat/may-tinh-luong-tu-co-pha-duoc-vi-bitcoin.html)
+- [Bật mã hóa kháng lượng tử cho website (X25519MLKEM768)](https://frogvu.com/kien-thuc-bao-mat/ma-hoa-khang-luong-tu-cho-website.html)
+- [Công cụ hash SHA-256, SHA-3, Keccak-256, HMAC](https://frogvu.com/cong-cu-hash/): chạy hoàn toàn trên trình duyệt, kèm đo độ mạnh mật khẩu.
+- [Đào Bitcoin là gì? Thử Proof of Work SHA-256](https://frogvu.com/huong-dan/dao-bitcoin-la-gi/), [kiểm tra mã SHA-256 file tải về](https://frogvu.com/huong-dan/kiem-tra-ma-sha256-file-tai-ve/), [tạo mật khẩu mạnh](https://frogvu.com/huong-dan/tao-mat-khau-manh/).
+- Nghiên cứu chữ ký WOTS+ thuần SHA-256 chống tấn công lượng tử cho Bitcoin: mã nguồn mở trên [GitHub ForexfactoryVietnam](https://github.com/ForexfactoryVietnam).
+
+## Optional
+
+- [Thái Nguyên về đêm](https://frogvu.com/thai-nguyen-ve-dem/): tính cước Xanh SM, quán ăn đêm có thật, phòng trọ quanh cụm đại học và KCN.
+- [Hẹn hò Thái Nguyên (TN Kết Nối)](https://frogvu.com/hen-ho-thai-nguyen/): gặp mặt tại điểm hẹn công khai, xác minh qua Zalo.
+- [FrogVu SoundVault](https://frogvu.com/nghe-nhac/): nghe nhạc V-Pop, Vinahouse, EDM.
+- [ZenFrogTemple ($ZenFrog)](https://frogvu.com/zenfrogtemple/): meme token cộng đồng trên Solana, tách biệt với điểm game Chùa Ếch; rủi ro rất cao, không phải lời khuyên đầu tư.
+- [Sơ đồ trang (sitemap.xml)](https://frogvu.com/sitemap.xml)
+- [Chính sách bảo mật](https://frogvu.com/chinh-sach-bao-mat/), [Điều khoản sử dụng](https://frogvu.com/dieu-khoan-su-dung/)
